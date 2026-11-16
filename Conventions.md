@@ -1,6 +1,6 @@
 # Conventions
 
-How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file - read the [guide for the addon](mods/) instead.
+How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file.
 
 ## Naming
 

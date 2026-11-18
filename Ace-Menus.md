@@ -277,3 +277,59 @@ Where GLS content shows up in the ACE interaction menus. Self-interaction is the
 | Entry | Menu | Shown when | Runs |
 |---|---|---|---|
 | Fast Travel (`gls_foot_travel`) | self | `[_player] call GLS_fnc_footCan` | `[] call GLS_fnc_footSelect` |
+
+---
+
+## gls_mountain
+
+| Entry | Menu | Shown when | Runs |
+|---|---|---|---|
+| Rope (`ACE_Equipment` > `gls_mountain`) | self | `[_player, 'menu'] call GLS_fnc_mountainCan` | `` |
+| Fast Rope (`gls_mountain_heli`) | self | in a helicopter, not pilot / copilot | `[_player, 'heli'] call GLS_fnc_mountainDo` |
+| Rig Rope / Hang Cargo Net | self | near an empty anchor, rope / net in kit (setting) | `[_player, 'rig' / 'net'] call GLS_fnc_mountainDo` |
+| Rig Rope Here / Hang Cargo Net Here | self | facing a building (or terrain) edge or a parapet up to 1.6 m, setting Rig at Any Edge | `[_player, 'edge' / 'edgeNet'] call GLS_fnc_mountainDo` |
+| Rappel / Grab Rope | self | at the top / bottom of a free rigged rope | `[_player, 'rappel' / 'climb'] call GLS_fnc_mountainDo` |
+| Reach for Rope | self | a free rope passing within 2.5 m, part way down, a way to it (window, balcony) | `[_player, 'reach'] call GLS_fnc_mountainDo` |
+| Recover Rope / Recover Cargo Net | self | at a rigged anchor nobody is on | `[_player, 'recover' / 'recoverNet'] call GLS_fnc_mountainDo` |
+| Weapon Ready / Weapon Stowed | self | on a rope, Allow Tactical Mode | `[_player, 'tacOn' / 'tacOff'] call GLS_fnc_mountainDo` |
+| Get Off Rope | self | on a rope, near its top | `[_player, 'off'] call GLS_fnc_mountainDo` |
+| Rope actions on each eyebolt | object | same conditions, per anchor point | `GLS_fnc_mountainCanAt` / `GLS_fnc_mountainDoAt` |
+
+Not ACE: **Step In** is a plain action (amber, priority 10, center-screen prompt) added while riding and shown only
+when an opening with a floor behind it is found (`GLS_fnc_mountainOpening`).
+
+---
+
+## gls_fishing
+
+| Entry | Menu | Shown when | Runs |
+|---|---|---|---|
+| Fish (`gls_fish_cast`) | self > Equipment | carrying a rod, not fishing, Interaction setting includes ACE | `['action'] call GLS_fnc_fishKey` (also the Fish key, default Shift+F) |
+| Reel In (`gls_fish_reel`) | self > Equipment | while the float is out; during a bite it hooks | `['action'] call GLS_fnc_fishKey` |
+| Put Down Fish (`gls_fish_put`) | self > Equipment | carrying a fish | one child per carried fish: `GLS_fnc_fishPutMenu` |
+| Make a Fishing Pole (`gls_fish_pole`) | self > Equipment | allowed (CBA or the Fish Population module) and no rod carried | `[_player] call GLS_fnc_fishPole` (30 s progress bar) |
+| Take Fish | object (fish lying on the ground) | always | `GLS_fnc_fishTake` |
+| Read (`gls_book_read`) | object (the field guide on a table) | GLS Props loaded | `GLS_fnc_bookOpen` |
+
+## gls_sustain
+
+| Entry | Menu | Shown when | Runs |
+|---|---|---|---|
+| Eat (`gls_sustain_eat`) | self > Equipment | carrying food | one child per food |
+| Food Boost (`gls_sustain_status`) | self > Equipment | a boost or sickness running, no food carried | status line |
+| Drink (`gls_sustain_drink`) | self > Equipment | a water container with water | `[_player, true] call GLS_fnc_waterSip` |
+| Pour Water (`gls_sustain_pour`) | self > Equipment | water in one container, room in another | the Pour Water game |
+| Beverages (`gls_sustain_bev`) | self > Equipment | carrying a drink | one child per drink |
+| Clean Fish (`gls_sustain_clean`) | self > Equipment | carrying a fish | one child per fish |
+| Forage (`gls_sustain_forage`) | self > Equipment | foraging allowed here | `GLS_fnc_forage` |
+| Build a Campfire (`gls_sustain_campfire_build`) | self > Equipment | Flint and Steel carried, or Build Without Flint on | placement preview, `GLS_fnc_campPlace` |
+| Set Up Portable Grill (`gls_sustain_burner_setup`) | self > Equipment | packed grill carried | placement preview, `GLS_fnc_campPlace` |
+| Cook (`gls_sustain_cook`) | object (every GLS cooker, vanilla campfires, Extra Fire Classes) | always, lit or not | the cooking window (has its own LIGHT FIRE / PUT OUT button) |
+| Light the Fire / Put Out the Fire | object (GLS cookers) | unlit / lit | server event `gls_sustain_grillReq` |
+| Light the Burner / Turn Off the Burner | object (tabletop propane grill) | unlit / lit | server event `gls_sustain_grillReq` |
+| Open the Lid / Close the Lid | object (square grill, tabletop grill) | lid closed / open | `animateSource` |
+| Pack Up the Grill (`gls_sustain_pack`) | object (tabletop grill) | off and nothing on it | `GLS_fnc_campPack` |
+| Scatter the Fire (`gls_sustain_scatter`) | object (campfire) | built by a player | server event `gls_sustain_campReq` |
+| Clean Fish | object (fish lying on the ground, gls_fishing) | always | `GLS_fnc_fishCleanObj` |
+| Skin and Butcher / Pluck and Butcher | object (dead animal, added when the ACE menu opens) | dead game animal not yet butchered, Hunting on | `GLS_fnc_huntSkin` |
+| Water > Fill Canteens / Drink / Check Water | object (ACE water sources, Lister bag, water can, map wells; added when the ACE menu opens) | a water source with water | `GLS_fnc_waterFill`, `GLS_fnc_waterDrinkSource` |

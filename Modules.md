@@ -3,7 +3,7 @@
 Modules live under **Glass Modules** in the Eden module list (F5) and in the Zeus module tree.
 Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge into one folder.
 
-**17 modules.**
+**19 modules.**
 
 | Module class | Display name | Addon |
 |---|---|---|
@@ -24,6 +24,8 @@ Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge i
 | `gls_extract_module_base` | Support - Extraction Airbase | `gls_support` |
 | `gls_extract_module_dz` | Support - Extraction Drop Zone | `gls_support` |
 | `gls_module_shuttle` | Travel - Air Shuttle Station | `gls_travel` |
+| `gls_module_fishpop` | Fishing - Fish Population | `gls_fishing` |
+| `gls_module_forage` | Foraging Area | `gls_sustain` |
 
 
 ---
@@ -140,3 +142,37 @@ No module-specific Eden attributes; it runs on its defaults or on the addon's CB
 ### `gls_module_shuttle` - Travel - Air Shuttle Station
 
 No module-specific Eden attributes; it runs on its defaults or on the addon's CBA settings.
+
+---
+
+## gls_fishing
+
+
+### `gls_module_fishpop` - Fishing - Fish Population
+
+Which fish bite: pick a region and fresh or salt water, and optionally the oddballs. Whole Mission covers the map; untick it and size the area to set a river, lake or stretch of coast apart (smallest area wins). Without any module, the CBA defaults apply (Addon Options > GLS Fishing > Fish Population). Make a Fishing Pole lets players with no rod cut one (whole mission).
+
+| Attribute | Title | Type | Default | Notes |
+|---|---|---|---|---|
+| `gls_fish_region` | Region | STRING | `'any'` | Which part of the world the fish come from. Anywhere: every region at once. |
+| `gls_fish_water` | Water | STRING | `'b'` | Freshwater: rivers, lakes, paddies. Saltwater: the sea. Both: everything (fish that live in both always count). |
+| `gls_fish_odd` | Oddballs | BOOL | `false` | Adds the oddballs (anglerfish, coelacanth, oarfish, blobfish, axolotl ...). With Anywhere, anything goes. |
+| `gls_fish_whole` | Whole Mission | BOOL | `true` | On: applies everywhere not covered by an area module. Off: applies only inside this module's area. |
+| `gls_fish_pole` | Make a Fishing Pole | NUMBER | `-1` | ACE Self > Equipment > Make a Fishing Pole: players with no rod can cut and rig a branch pole (30 s by default). Use CBA Setting: Addon Options > GLS Fishing > Make a Fishing Pole decides (off by default). Applies to the whole mission. |
+
+
+---
+
+## gls_sustain
+
+
+### `gls_module_forage` - Foraging Area
+
+What players find when they forage (ACE Self > Equipment > Forage): pick a region, how plentiful it is and how many poisonous plants there are. Whole Mission covers the map; untick it and size the area to set a valley, an island or a no-forage zone apart (smallest area wins). Without any module, the CBA defaults apply (Addon Options > GLS Sustain > Foraging).
+
+| Attribute | Title | Type | Default | Notes |
+|---|---|---|---|---|
+| `gls_forage_region` | Region | STRING | `'any'` | What grows here. Anywhere: everything from every region. Nothing: no foraging at all inside the area. |
+| `gls_forage_yield` | Abundance | NUMBER | `1` | How often a search turns something up, on top of the CBA setting. |
+| `gls_forage_poison` | Poisonous Plants | NUMBER | `1` | How common the always-poisonous finds are, against the CBA setting Poisonous Share. |
+| `gls_forage_whole` | Whole Mission | BOOL | `true` | On: applies everywhere not covered by an area module. Off: applies only inside this module's area. |

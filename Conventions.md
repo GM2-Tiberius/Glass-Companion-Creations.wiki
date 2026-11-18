@@ -1,6 +1,6 @@
 # Conventions
 
-How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file.
+How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file - read the [guide for the addon](Readme) instead.
 
 ## Naming
 
@@ -84,7 +84,7 @@ These each cost a debugging round:
 
 One tree, shared by every addon, so they merge into a single folder:
 
-- **Glass Assets** (`gls_cat_assets`) with subcategories `gls_subcat_logistics`, `gls_subcat_signs`, `gls_subcat_brief_boards`, `gls_subcat_cbrn`, `gls_subcat_ply`, `gls_subcat_ply_cmu`, `gls_subcat_cage`, `gls_subcat_targets`, `gls_subcat_breach`, plus the `gls_props` ones (Intel - Vietnam, Special Equipment).
+- **Glass Assets** (`gls_cat_assets`) with subcategories `gls_subcat_logistics`, `gls_subcat_signs`, `gls_subcat_brief_boards`, `gls_subcat_cbrn`, `gls_subcat_ply`, `gls_subcat_ply_cmu`, `gls_subcat_cage`, `gls_subcat_targets`, `gls_subcat_breach`, `gls_subcat_mountain`, plus the `gls_props` ones (Intel - Vietnam, Special Equipment).
 - **Glass Modules** - `category = "GLS_ZeusModules"`, declared in every addon that has a module. Modules are not assets; they never go in Glass Assets.
 - Eden has only two levels, so families of one system share a display-name prefix to sort together ("Walls & Floors: Plywood", "Walls & Floors: Cage").
 
@@ -97,7 +97,30 @@ Also set a vanilla `vehicleClass`. Add a new subcategory as `gls_subcat_<short>`
 - A class with its own `class EventHandlers` bypasses CBA class event handlers, which ACE config drag/carry needs. Such a class sets drag and carry by script on every machine, or keeps XEH explicitly.
 - **Progress actions get an animation**: kneel-and-work while the bar runs. `GLS_fnc_cbrnWorkAnim` does this; reuse it.
 - **Medical items** set `ACE_isMedicalItem = 1`, and treatments in `ACE_Medical_Treatment_Actions` inherit `CheckPulse`. The callback runs on the medic's machine, sends a CBA target event to the patient, whose machine applies it, writes the ACE log and reports back.
-- **Arsenal info lines** for items that differ in function: `class ace_arsenal_stats` reading custom config text, plus self-describing display names ("AN/PDR-27 Radiacmeter (Low Range)").
+- **Every item a player can carry and get from the arsenal has an arsenal description** (design rule, Nov 2026), including items the arsenal does not show by default. Two config lines on the item: `gls_lore` (what it is, one line, period voice) and `gls_effect` (what it actually does in game, concise). Mirror them in `descriptionShort` as `lore<br/>Effect: effect` for the vanilla inventory tooltip. Never weight only.
+- The stats panel reads them through two shared classes, defined identically in every GLS addon that has items (so load order changes nothing), with `ace_arsenal` in `requiredAddons`:
+
+```cpp
+class ace_arsenal_stats {
+    class statBase;
+    class gls_stat_lore: statBase {
+        scope = 2; priority = 2; stats[] = {"gls_lore"}; displayName = "Description"; showText = 1;
+        textStatement = "params ['_stat', '_config']; getText (_config >> (_stat select 0))";
+        condition = "params ['_stat', '_config']; (getText (_config >> (_stat select 0))) != ''";
+        tabs[] = {{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14}, {0,1,2,3,4,5,6,7}};
+    };
+    class gls_stat_effect: gls_stat_lore { priority = 1; stats[] = {"gls_effect"}; displayName = "Effect"; };
+};
+```
+
+  ACE has 15 left tabs (0-14) and 8 right tabs (0-7); any higher index throws "15 elements provided, 18 expected" from `ace_arsenal_fnc_compileStats` at startup. Every GLS addon with items now uses these two classes (`gls_medical` moved off its own `gls_medLore` / `gls_medEffect`, Nov 2026). Exception: `gls_briefing` must load without ACE, so it carries `gls_lore` / `gls_effect` on the pointer stick but no stats block and no `ace_arsenal` requirement; any other GLS addon's stats classes display them.
+- **One source for the text**: `gls_model_kit/tools/arsenal_text.py` holds the Description / Effect of every carried item (`lookup(classname)`). The generators (`build_medical.py`, `build_vice.py`, `build_items.py`, `build_breach.py`) read it, and hand-written configs are kept in step with it. New item: add it there first.
+- **Lore voice**: brief, period, a little dry humor where it fits (Brokhausen). Intel loot gets a short line and the Effect "Intel. Bring it back for S-2." Content written for the whole community: no team names (the unit's own team stays out of item text).
+- Self-describing display names for items that differ in function ("AN/PDR-27 Radiacmeter (Low Range)").
+
+## Third-party assets
+
+Only under a permissive license (MIT, CC-BY, OFL). Vendor the files into the addon renamed to GLS names, ship the license text next to them, and credit the author on the Workshop page. `gls_mountain` does this with the Advanced Urban Rappelling animations.
 
 ## Merging an addon into another
 

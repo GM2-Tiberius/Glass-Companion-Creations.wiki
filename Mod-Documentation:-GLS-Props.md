@@ -42,6 +42,14 @@ A readable book system: bound books with real pages, contents, pagination and pa
 
 If you are writing in-game reading material, this is the delivery mechanism - and the one place where the writing matters more than the config. Players who do not like reading will read something short and good.
 
+Other addons ship books that open in this reader: the fish field guide in `gls_fishing` and the wild edibles guide in `gls_sustain`. Since November 2026 the reader also:
+
+- draws `[[img:]]` pictures properly (centered, in their own colors, sized from the height in the markup; they used to come out as small black squares);
+- puts the writing line under a `[[field:]]` label longer than 26 characters instead of over the end of it;
+- has `[[box:Label|N]]`, a large multi-line box to write in.
+
+How to write a book: [making-a-book.md](How-to-Write-a-Book-in-my-Framework).
+
 ## Contraband
 
 Cigarette and liquor cases, cash briefcases, gold bar stacks, drug pallets, kilo suitcases, bale stacks and a cutting table, under **Glass Assets** contraband subcategories. Containers can show their real contents and swap between open and closed states.
@@ -70,4 +78,4 @@ Props that players can rearrange have ACE drag, carry and cargo set, and anythin
 
 ## Reference
 
-[Classnames](../CLASSNAMES.md#gls_props) - [Functions](../FUNCTIONS.md#gls_props) - [Settings](../SETTINGS.md#gls_props) - [Modules](../MODULES.md#gls_props) - [Eden attributes](../EDEN_ATTRIBUTES.md#gls_props) - [ACE menus](../ACE_MENUS.md#gls_props)
+[Classnames](Classnames#gls_props) - [Functions](Functions#gls_props) - [Settings](Settings#gls_props) - [Modules](Modules#gls_props) - [Eden attributes](3Den-Attributes#gls_props) - [ACE menus](Ace-Menus#gls_props)

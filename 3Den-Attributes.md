@@ -665,3 +665,29 @@ initialises.
 | Invulnerable | `gls_shuttle_safe` |  | `true` | The parked helicopter cannot be damaged. |
 | Helicopter (custom) | `gls_shuttle_classCustom` |  | `` | Any helicopter classname. Wins over the Helicopter list when filled. |
 | Action Color (custom) | `gls_shuttle_colorCustom` |  | `` | Hex color, e.g. #C080FF. Wins over the Action Color list when filled. |
+
+---
+
+## gls_mountain
+
+Structures (`gls_mountain_wall20`, `gls_mountain_tower40`, Metal Construction also on `gls_mountain_netbar`) and anchors (`gls_mountain_anchor`).
+
+| Attribute | Property | Control | Default | Tooltip |
+|---|---|---|---|---|
+| Metal Construction | `gls_mountain_metal` | Checkbox | `false` | Painted steel frame instead of timber. The rappel face stays wood. |
+| Slogan | `gls_mountain_slogan` | Checkbox | `false` | Paint the three lines below across the middle of the rappel face. |
+| Slogan Line 1 | `gls_mountain_l1` | Edit | `'VICTORY'` | Top line. Commas, quotes and brackets are left out. |
+| Slogan Line 2 | `gls_mountain_l2` | Edit | `'STARTS'` | Middle line. Empty: no line. |
+| Slogan Line 3 | `gls_mountain_l3` | Edit | `'HERE'` | Bottom line. Empty: no line. |
+| Slogan Font | `gls_mountain_font` | Combo | `'PuristaBold'` | Font of the slogan. |
+| Slogan Color | `gls_mountain_color` | Combo | `'#000000'` | Paint color of the slogan (no background: it sits on the boards). |
+| Slogan Background | `gls_mountain_bg` | Combo | `'#00000000'` | Clear: only the letters, the boards show through. Boards: letters on a flat panel the color of the boards (use it if Clear shows a black box on your setup). |
+| Image | `gls_mountain_image` | Edit | `''` | Texture path of a unit logo or crest (.paa / .jpg, square; _ca with alpha for a cut-out). Empty: no image. |
+| Image Position | `gls_mountain_imgPos` | Combo | `0` | Center of the face (behind the slogan), or the upper / left or lower / right spot (40 ft: above / below the slogan; 20 ft: left / right of it). |
+| Slogan Font (custom) | `gls_mountain_fontCustom` | Edit | `''` | Any Arma font class name (wins over the dropdown when filled). |
+| Slogan Color (custom) | `gls_mountain_colorCustom` | Edit | `''` | Any hex color, e.g. #2a3b5c (wins over the dropdown when filled). |
+| Net Hung at Start | `gls_mountain_rigStart` | Checkbox | `true` | A cargo net hangs from the spar when the mission starts. Off: players hang their own (needs a Cargo Net unless the CBA setting says otherwise). |
+| Metal Construction | `gls_mountain_metal` | Checkbox | `false` | Steel spar instead of timber. |
+| Ropes Rigged at Start | `gls_mountain_rigStart` | Checkbox | `true` | Every rope lane has its rope hanging when the mission starts. Off: players rig their own (needs a Rappelling Rope unless the CBA setting says otherwise). |
+| Rappel Face | `gls_mountain_type` | Combo | `0` | Wall: the rider stands out from a wall and can push off. Free: the rope hangs clear. Auto: a wall within 1 m behind the rope counts as a wall. |
+| Rigged at Start | `gls_mountain_rigStart` | Combo | `1` | What hangs from the plate when the mission starts. Nothing: players rig a rope or hang a cargo net themselves. |

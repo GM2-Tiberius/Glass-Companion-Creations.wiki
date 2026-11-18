@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**402 settings across 10 addons.**
+**532 settings across 13 addons.**
 
 | Addon | Settings | Categories |
 |---|---:|---|
@@ -20,6 +20,9 @@ a client cannot override it; **client** means each player sets it for himself.
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
+| `gls_mountain` | 23 | Rappelling, Tactical Mode, Helicopters, Ropes |
+| `gls_fishing` | 42 | Fishing, Catch, Fish Population, Rods, Land the Fish, Make a Fishing Pole, Blast Fishing |
+| `gls_sustain` | 65 | Food, Cooking, Fish, Meter, Water, Foraging, Campfires and Portable Grill, Sounds, Hunting, Poison, Beverages |
 | `gls_travel` | 43 | Air Shuttle, Air Shuttle: Presentation, Fast Travel (On Foot), Fast Travel (On Foot): Encounters, Fast Travel (On Foot): Presentation, Fast Travel (On Foot): Time, Light Insertion |
 
 
@@ -723,3 +726,257 @@ a client cannot override it; **client** means each player sets it for himself.
 | `GLS_light_first` | First Light Offset (min) | SLIDER | `[-60, 120, 10, 0]` | global | Minutes after the terrain's sunrise for a first light insertion. |
 | `GLS_light_last` | Last Light Offset (min) | SLIDER | `[-60, 120, 10, 0]` | global | Minutes before the terrain's sunset for a last light insertion. |
 | `GLS_light_who` | Who Can Set It | LIST | `[[0, 1, 2], ["Anyone", "Group Leaders", "Admins and Zeus"...` | global | Players allowed to use a Light Insertion Board. |
+
+---
+
+## gls_mountain
+
+
+### GLS Mountaineering > Rappelling
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_mountain_seatMode` | Swiss Seat Required | LIST | `"Everywhere except helicopters"` | global | Where a man needs a Swiss seat in his kit to rappel. Climbing never needs one; without one a man can still go down a rope hand over hand at climbing speed. |
+| `GLS_mountain_descentSpeed` | Rappel Speed (m/s) | SLIDER | `[0.5, 8, 3, 1]` | global | Top speed with the brake hand open (holding Move Back). |
+| `GLS_mountain_fastRopeSpeed` | Fast Rope Speed (m/s) | SLIDER | `[1, 10, 5, 1]` | global | Top speed down a helicopter rope (holding Move Back). AI go down at this speed. |
+| `GLS_mountain_climbSpeed` | Climb Speed (m/s) | SLIDER | `[0.2, 2, 0.6, 1]` | global | Hand over hand, up or down, and the descent speed of a man without a Swiss seat. |
+| `GLS_mountain_pushOff` | Allow Push-Off | CHECKBOX | `true` | global | On a wall rappel the Push Off key kicks the rider out from the wall for one bound. |
+| `GLS_mountain_pushSpeed` | Push-Off Drop Speed (m/s) | SLIDER | `[1, 10, 5, 1]` | global | Descent speed during a push-off bound (about 1 s). |
+| `GLS_mountain_incap` | Rider Knocked Out | LIST | `"Lowered to the bottom (belayed)"` | global | What happens to a man who goes unconscious on the rope. |
+| `GLS_mountain_lockout` | Weapons Locked on the Rope | CHECKBOX | `true` | global | On the rope a man cannot fire, throw, switch weapons or open his inventory. His weapon comes back to his hands at the bottom. |
+
+### GLS Mountaineering > Tactical Mode
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_mountain_tactical` | Allow Tactical Mode | CHECKBOX | `true` | global | On a rope a man can bring his weapon out and fight: body sideways, feet walking the wall (Equipment > Rope > Weapon Ready, or the Tactical Mode key). Slower on the rope while he does. |
+| `GLS_mountain_tacSpeed` | Tactical Speed (m/s) | SLIDER | `[0.2, 3, 1, 1]` | global | Up and down the rope in tactical mode. |
+| `GLS_mountain_sideReach` | Side Reach (m) | SLIDER | `[0, 4, 1.5, 1]` | global | How far a man on a wall rope can walk sideways along the wall (Step Left / Step Right keys, default A / D), either side of the rope. 0 = off. |
+| `GLS_mountain_windows` | Step In at Openings | CHECKBOX | `true` | global | On a rope, an amber Step In action (scroll menu / Action key) shows at a window, door or other floor in front of him. |
+
+### GLS Mountaineering > Helicopters
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_mountain_heliSpeed` | Helicopter Speed Limit (m/s) | SLIDER | `[0.5, 10, 3, 1]` | global | Anyone in a helicopter but the pilot and copilot can fast rope (Equipment > Rope > Fast Rope) while it moves slower than this. |
+| `GLS_mountain_heliHeight` | Helicopter Rope Length (m) | SLIDER | `[5, 60, 30, 0]` | global | Highest hover to fast rope from: height above the first roof, deck or the ground under the helicopter. |
+| `GLS_mountain_heliCut` | Ropes Cut After (s) | SLIDER | `[5, 120, 20, 0]` | global | The ropes come off when nobody has been on them this long, or when the helicopter flies off or dies. |
+
+### GLS Mountaineering > Ropes
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_mountain_ropeRequired` | Rope / Net Item Required | CHECKBOX | `true` | global | Rigging a rope at an empty anchor uses up a Rappelling Rope, hanging a net uses up a Cargo Net. Off: both are free. |
+| `GLS_mountain_edges` | Rig at Any Edge | LIST | `"Off (anchors only)"` | global | Players can rig a rope or hang a cargo net at an edge with no anchor (ACE: Rig Rope Here, facing the drop). Building edges are found reliably; terrain edges (cliffs, banks) are not, so they are a separate choice. |
+| `GLS_mountain_maxDrop` | Maximum Drop (m) | SLIDER | `[5, 120, 60, 0]` | global | No rope can be rigged over a drop higher than this (rope models go to 120 m). Guards against a cliff face silently becoming rappellable. |
+| `GLS_mountain_rigTime` | Rig Time (s) | SLIDER | `[1, 60, 8, 0]` | global | Progress bar to tie a rope to an anchor and throw it. |
+| `GLS_mountain_recoverTime` | Recover Time (s) | SLIDER | `[1, 120, 15, 0]` | global | Progress bar to haul a rope up and coil it. |
+| `GLS_mountain_recoverRigged` | Pre-Rigged Ropes Can Be Recovered | CHECKBOX | `false` | global | Ropes and nets the mission starts with (towers, Rigged at Start) can be pulled up by players, who keep them. Off: they stay where the mission maker hung them. |
+
+---
+
+## gls_fishing
+
+
+### GLS Fishing > Fishing
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_enabled` | Fishing | CHECKBOX | `true` | global | Players carrying a rod can fish in water in front of them. |
+| `GLS_fish_action` | Interaction | LIST | `0` (ACE Self-Interaction) | global | Where Fish / Reel In appear. The keybind (Configure Addons > GLS Fishing, default Shift+F) works with every choice. |
+| `GLS_fish_mouse` | Left Click Hooks | CHECKBOX | `true` | client | Your own choice (client setting). During a bite, a left click hooks the fish as well as the Fish key. |
+| `GLS_fish_duration` | Cast Duration (s) | SLIDER | `[10, 120, 30, 0]` | global | How long the float sits before the line is reeled in. The bar counts this down. |
+| `GLS_fish_biteMin` | Bite: Earliest (s) | SLIDER | `[1, 110, 5, 0]` | global | Earliest a fish takes the bait after the float lands. |
+| `GLS_fish_biteMid` | Bite: Most Likely (s) | SLIDER | `[1, 110, 20, 0]` | global | Bites cluster around this time (bell curve between earliest and latest). |
+| `GLS_fish_biteMax` | Bite: Latest (s) | SLIDER | `[1, 119, 28, 0]` | global | Latest a fish takes the bait. Kept inside the cast duration. |
+| `GLS_fish_window` | Hook Window (s) | SLIDER | `[0.4, 5, 1.5, 1]` | global | Time after the splash to press the Fish key. Miss it and the fish is gone. |
+| `GLS_fish_pose` | Holding Pose | LIST | `0` (Out in Front) | global | How the angler holds the rod. Out in Front: the right arm holds the rod out ahead (custom gesture). At the Hip: the arms stay at the sides and the rod sits at the hip. |
+
+### GLS Fishing > Catch
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_wFish` | Hooked: Fish (weight) | SLIDER | `[0, 100, 60, 0]` | global | Relative chance a hooked bite is a fish. |
+| `GLS_fish_wJunk` | Hooked: Junk (weight) | SLIDER | `[0, 100, 15, 0]` | global | Relative chance a hooked bite is junk (a boot, a can ...). Junk comes up as an item from the Junk Items list. |
+| `GLS_fish_wGrenade` | Hooked: Grenade (weight) | SLIDER | `[0, 100, 2, 0]` | global | Relative chance a hooked bite is a lost grenade from the Grenade Items list. Live and usable. 0 = never. |
+| `GLS_fish_wEscape` | Hooked: Gets Away (weight) | SLIDER | `[0, 100, 25, 0]` | global | Relative chance a hooked fish gets off the hook anyway. |
+| `GLS_fish_wSmall` | Small Fish (weight) | SLIDER | `[0, 100, 60, 0]` | global | Relative chance a fish is small. |
+| `GLS_fish_wMedium` | Medium Fish (weight) | SLIDER | `[0, 100, 30, 0]` | global | Relative chance a fish is medium. |
+| `GLS_fish_wLarge` | Large Fish (weight) | SLIDER | `[0, 100, 10, 0]` | global | Relative chance a fish is large. |
+| `GLS_fish_wHuge` | Huge Fish (weight) | SLIDER | `[0, 100, 3, 0]` | global | Relative chance a fish is huge (tuna, sharks, giant catfish). Huge fish land at your feet as objects. |
+| `GLS_fish_wCommon` | Common Fish (weight) | SLIDER | `[0, 100, 10, 0]` | global | Multiplies the size weight of common fish. |
+| `GLS_fish_wUncommon` | Uncommon Fish (weight) | SLIDER | `[0, 100, 4, 0]` | global | Multiplies the size weight of uncommon fish. |
+| `GLS_fish_wRare` | Rare Fish (weight) | SLIDER | `[0, 100, 1, 0]` | global | Multiplies the size weight of rare fish. |
+| `GLS_fish_itemsExtra` | Extra Fish Items | EDITBOX | `""` | global | Comma-separated item or magazine classes from other mods that join every catch pool. Classes that don't exist are skipped. |
+| `GLS_fish_itemsJunk` | Junk Items | EDITBOX | `"gls_fish_junk_boot, gls_fish_junk_can, gls_fish_junk_sandal, gls_fish_junk_line, gls_fish_junk_branch, gls_fish_junk_weeds"` | global | Comma-separated item or magazine classes; one is picked at random. Classes that don't exist are skipped. |
+| `GLS_fish_itemsGrenade` | Grenade Items | EDITBOX | `"HandGrenade, MiniGrenade, vn_m61_grenade_mag, vn_rgd5_grenade_mag, vn_chicom_grenade_mag"` | global | Comma-separated grenade magazine classes; one is picked at random. Classes that don't exist are skipped, so SOG Prairie Fire grenades only come up when it is loaded. |
+
+### GLS Fishing > Fish Population
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_defRegion` | Region | LIST | `0` (Anywhere (Random)) | global | Which part of the world the fish come from when no Fish Population module covers the water. |
+| `GLS_fish_defWater` | Water | LIST | `0` (Both) | global | Fresh, salt or both when no module covers the water. Fish that live in both always count. |
+| `GLS_fish_defOdd` | Oddballs | CHECKBOX | `false` | global | Adds the oddballs (anglerfish, coelacanth, oarfish, blobfish, axolotl ...) when no module covers the water. |
+
+### GLS Fishing > Rods
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_rangeBranch` | Branch Pole: Cast Range (m) | SLIDER | `[2, 15, 6, 1]` | global | How far out the branch pole drops the float. |
+| `GLS_fish_rangeSpin` | Spincast Rod: Cast Range (m) | SLIDER | `[4, 40, 18, 1]` | global | How far out the spincast rod casts the float. |
+| `GLS_fish_branchEscape` | Branch Pole: Extra Escapes (%) | SLIDER | `[0, 75, 15, 0]` | global | Chance a fish hooked on the branch pole still throws the hook. No reel, no drag. |
+| `GLS_fish_rangeFly` | Fly Rod: Cast Range (m) | SLIDER | `[4, 50, 24, 1]` | global | How far out the fly rod casts. Longest of the three by default. |
+| `GLS_fish_flyEscape` | Fly Rod: Extra Escapes (%) | SLIDER | `[0, 75, 12, 0]` | global | Chance a fish hooked on the fly rod still gets off. Light line and a small hook. |
+| `GLS_fish_flyBonus` | Fly Rod: Favored Fish Bonus (x) | SLIDER | `[1, 10, 4, 1]` | global | Favored fish are this many times more likely to bite on the fly rod. 1 = no bonus. |
+| `GLS_fish_flyFish` | Fly Rod: Favored Fish | EDITBOX | `"browntrout, rbtrout, salmon, sockeye, char, ayu, bluegill, crappie, perch, lmbass, peacockbass, bonefish, tarpon, snook, redfish, mahseer, tigerfish"` | global | Comma-separated fish that take a fly: catalog keys (browntrout) or full classes (gls_fish_browntrout). They still only bite where the Fish Population allows them. |
+
+### GLS Fishing > Land the Fish
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_qte` | Land the Fish (Quick-Time Event) | CHECKBOX | `false` | global | A hooked fish must be landed by entering an arrow sequence with CBA's quick-time event keys before time runs out. Off: hooked fish land at once. |
+| `GLS_fish_qteLen` | Sequence Length | SLIDER | `[1, 8, 3, 0]` | global | Arrows in the sequence. |
+| `GLS_fish_qteTime` | Time to Land (s) | SLIDER | `[2, 20, 5, 1]` | global | Time to enter the sequence before the fish shakes loose. |
+
+### GLS Fishing > Make a Fishing Pole
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_poleOn` | Make a Fishing Pole | CHECKBOX | `false` | global | ACE Self > Equipment > Make a Fishing Pole: cut and rig a branch pole from nothing, for players who have no rod. A Fish Population module can switch it on or off for its mission. |
+| `GLS_fish_poleTime` | Time (s) | SLIDER | `[5, 120, 30, 0]` | global | How long cutting and rigging the pole takes. |
+
+### GLS Fishing > Blast Fishing
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_fish_blastOn` | Blast Fishing | CHECKBOX | `true` | global | Grenades and other explosives going off in water can throw stunned fish up, toward the nearest shore. |
+| `GLS_fish_blastChance` | Chance (%) | SLIDER | `[0, 100, 70, 0]` | global | Chance an explosion in water brings up any fish at all. |
+| `GLS_fish_blastMax` | Most Fish per Blast | SLIDER | `[1, 3, 3, 0]` | global | Upper limit. A grenade brings up 1, bigger rounds up to 2, satchels and up to 3, never more than this. |
+| `GLS_fish_blastCap` | World Fish Cap | SLIDER | `[1, 40, 15, 0]` | global | Most blast-thrown fish lying around at once; the oldest disappears when a new one lands. Caught and placed fish don't count. |
+
+
+---
+
+## gls_sustain
+
+
+### GLS Sustain > Food
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_enabled` | Food Boosts | CHECKBOX | `true` | global | Eating gives a stamina recovery boost. Off: food can still be eaten and cooked, it just does nothing. |
+| `GLS_sustain_boostHot` | Hot Chow Boost (%) | SLIDER | `[0, 100, 20, 0]` | global | Extra stamina recovery from Hot Chow and ready-to-eat food (junk food, canned fruit, MREs). 20 = 120 %. |
+| `GLS_sustain_boostSquare` | Square Meal Boost (%) | SLIDER | `[0, 200, 40, 0]` | global | Extra stamina recovery from a Square Meal (two or more kinds of food cooked together). 40 = 140 %. |
+| `GLS_sustain_rawFactor` | Raw Food Share | SLIDER | `[0, 1, 0.5, 2]` | global | Share of the Hot Chow boost a raw ingredient gives. 0.5 = half. |
+| `GLS_sustain_duration` | Boost Duration (min) | SLIDER | `[1, 240, 45, 0]` | global | Real minutes a boost lasts after eating (not game time, so time acceleration doesn't eat it). |
+| `GLS_sustain_eatTime` | Eating Time (s) | SLIDER | `[1, 30, 4, 0]` | global | How long eating one item takes. |
+| `GLS_sustain_aceRations` | ACE Rations Count | CHECKBOX | `true` | global | ACE Field Rations food (MREs and anything else with a hunger value) can be eaten here as a ready-to-eat ration and cooked as an ingredient. |
+| `GLS_sustain_extraFood` | Extra Food Classes | EDITBOX | `""` | global | Items from other mods that count as food: class:kind or class:kind:ready, separated by commas. Kinds: meat, produce, grain, junk, ration. Example: vn_prop_food_meal_01:ration:ready |
+
+### GLS Sustain > Cooking
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_flameSize` | Flame Size | SLIDER | `[0.2, 1.5, 0.5, 2]` | global | Size of the flames, smoke and light on GLS grills and campfires. 1 = the original size. |
+| `GLS_sustain_cookTime` | Cooking Time per Item (s) | SLIDER | `[1, 30, 5, 0]` | global | Seconds per item on the grill (two items take twice as long). If the fire goes out first, the food stays raw on the grill. |
+| `GLS_sustain_cookRange` | Cooking Reach (m) | SLIDER | `[2, 10, 4, 1]` | global | How close to the fire or grill you have to stay while cooking. |
+| `GLS_sustain_fireClasses` | Extra Fire Classes | EDITBOX | `""` | global | Object classes you can cook on when they burn (vanilla campfires and the barrel grill are built in), separated by commas. Takes effect at mission start. |
+
+### GLS Sustain > Fish
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_cleanTime` | Cleaning Time per Fish (s) | SLIDER | `[1, 30, 4, 0]` | global | How long cleaning one fish takes. |
+| `GLS_sustain_meatFactor` | Fish Meat per Food Point | SLIDER | `[0.5, 3, 1, 1]` | global | Fish meat per point of a fish's food value (small 1, medium 2, large 3, huge 5). Always at least 1. |
+
+### GLS Sustain > Meter
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_hudAllowed` | Food Meter Allowed | CHECKBOX | `true` | global | Players may show the food, water and beverage meter. Off: nobody sees it. |
+| `GLS_sustain_hudMode` | Show Food Meter | LIST | `0` (Always) | client | Your own choice. Always, only while a boost runs, or never. |
+| `GLS_sustain_hudPos` | Meter Position | LIST | `0` (Bottom Left) | client | Your own choice. Screen corner (or middle left) for the meter. |
+| `GLS_sustain_hudScale` | Meter Size | SLIDER | `[0.5, 2, 1, 1]` | client | Your own choice. 1 = default size. |
+
+### GLS Sustain > Water
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_waterOn` | Water | CHECKBOX | `true` | global | Players sip from their canteens and bottles for a hydration boost on top of the food boost. |
+| `GLS_sustain_waterBoost` | Hydration Boost (%) | SLIDER | `[0, 50, 10, 0]` | global | Extra stamina recovery while hydrated, added to the food boost. 10 = Square Meal 140 % becomes 150 %. |
+| `GLS_sustain_waterDur` | Hydration Lasts (min) | SLIDER | `[1, 120, 15, 0]` | global | Real minutes the hydration boost lasts after a sip. |
+| `GLS_sustain_sipAuto` | Automatic Sips | CHECKBOX | `true` | global | Players take a sip on their own every few minutes, biggest container first. Off: only ACE Drink. |
+| `GLS_sustain_sipEvery` | Sip Every (min) | SLIDER | `[1, 60, 6, 0]` | global | Real minutes between automatic sips (give or take 20 %). |
+| `GLS_sustain_sipText` | Sip Messages | CHECKBOX | `true` | client | Your own choice. Show the little line when you take an automatic sip. |
+| `GLS_sustain_fillTime` | Fill Time per Container (s) | SLIDER | `[1, 20, 2, 0]` | global | How long filling one container at a water source takes. |
+| `GLS_sustain_sourcesFinite` | Sources Run Dry | CHECKBOX | `false` | global | Water sources run out: their ACE water supply in liters, 8 sips a liter (Lister bag 136 L, water can 19 L, or what the ACE Eden attribute sets). Off: unlimited water. |
+| `GLS_sustain_terrainWater` | Terrain Water Sources | CHECKBOX | `true` | global | Wells, pumps and water tanks that are part of the map (the ones ACE Field Rations knows) can be used to fill canteens. |
+| `GLS_sustain_waterClasses` | Extra Water Sources | EDITBOX | `""` | global | Object classes players can fill canteens at besides ACE water sources, separated by commas (they never run dry). |
+| `GLS_sustain_pourSpeed` | Pour Speed (sips/s) | SLIDER | `[1, 8, 3, 1]` | global | How fast water pours in the Pour Water game at full tilt. Higher is harder to stop at the line. |
+
+### GLS Sustain > Foraging
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_forageOn` | Foraging | CHECKBOX | `true` | global | Players can search the brush for wild food (ACE Self > Equipment > Forage). |
+| `GLS_sustain_forageRegion` | Region | LIST | `0` (Anywhere (Everything)) | global | What grows where no Foraging Area module applies. The same regions as GLS Fishing. |
+| `GLS_sustain_forageTime` | Search Time (s) | SLIDER | `[3, 60, 12, 0]` | global | How long one search through the brush takes. |
+| `GLS_sustain_forageYield` | Abundance | SLIDER | `[0.1, 3, 1, 1]` | global | How often a search turns something up. 1 = normal; thick jungle finds more than a trail, a village almost nothing. |
+| `GLS_sustain_forageRegrow` | Spot Regrows (min) | SLIDER | `[1, 240, 30, 0]` | global | Each search picks a 40 m patch clean for this many real minutes. Move on to find more. |
+| `GLS_sustain_foragePoison` | Poisonous Share | SLIDER | `[0, 3, 1, 1]` | global | How common the always-poisonous finds are. 1 = as the table says, 0 = none. |
+
+### GLS Sustain > Campfires and Portable Grill
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_fireFree` | Build Without Flint | CHECKBOX | `false` | global | Anyone can build a campfire (ACE Self > Equipment > Build a Campfire), no Flint and Steel needed: a rock and the back of a knife will do. |
+| `GLS_sustain_fireTime` | Build Time (s) | SLIDER | `[3, 120, 20, 0]` | global | Gathering wood and building a campfire. |
+| `GLS_sustain_fireLit` | Built Fires Start Lit | CHECKBOX | `true` | global | A campfire someone builds is burning when it is finished. Off: light it like any fire. |
+| `GLS_sustain_fireMax` | Most Built Campfires | SLIDER | `[0, 50, 10, 0]` | global | Player-built campfires kept in the world; the oldest is removed past this. 0 = no limit. |
+| `GLS_sustain_burnerTime` | Grill Setup Time (s) | SLIDER | `[1, 60, 6, 0]` | global | Setting up or packing up the portable propane grill. |
+
+### GLS Sustain > Sounds
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_sounds` | Eating and Drinking Sounds | CHECKBOX | `true` | global | Opening a can or bottle, swallowing, chewing. Quiet, heard within 10 m. |
+| `GLS_sustain_soundVol` | Volume | SLIDER | `[0.1, 2, 1, 1]` | global | Volume of those sounds. |
+
+### GLS Sustain > Hunting
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_huntOn` | Hunting | CHECKBOX | `true` | global | Dead animals (rabbits, chickens, snakes, goats, sheep, Prairie Fire's water buffalo ...) can be skinned and butchered with ACE for game meat and skins. |
+| `GLS_sustain_huntTime` | Time Factor | SLIDER | `[0.1, 3, 1, 1]` | global | Multiplies how long butchering takes (rabbit 12 s, goat 25 s, buffalo 45 s at 1). |
+| `GLS_sustain_huntMeat` | Meat Factor | SLIDER | `[0.5, 3, 1, 1]` | global | Multiplies the game meat an animal gives (rabbit 1, goat 2, buffalo 5 at 1). Always at least 1. |
+| `GLS_sustain_huntSkins` | Skins | CHECKBOX | `true` | global | Animals also give their skin (small pelt, rolled hide, snakeskin) as a trade good. |
+| `GLS_sustain_huntExtra` | Extra Game Animals | EDITBOX | `""` | global | Animals from other mods: class:meat:skin, comma separated, e.g. some_deer_F:3:gls_hunt_hide. The class or any class it inherits from. |
+
+### GLS Sustain > Poison
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_poisonOn` | Poison | CHECKBOX | `true` | global | Poisonous food makes you sick. Off: it is just food. |
+| `GLS_sustain_poisonDur` | Sick For (min) | SLIDER | `[1, 60, 8, 0]` | global | Real minutes the sickness lasts. Never lethal. |
+| `GLS_sustain_poisonMult` | Stamina Recovery While Sick (%) | SLIDER | `[20, 100, 60, 0]` | global | Stamina recovery while sick. 60 = 60 % of normal. No food boost while sick. |
+| `GLS_sustain_poisonRetch` | Retching | CHECKBOX | `true` | global | Every minute or two you drop to a knee and retch (everyone sees it). Off: only the slower stamina. |
+
+### GLS Sustain > Beverages
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_sustain_bevOn` | Beverages | CHECKBOX | `true` | global | Soft drinks, energy drinks and booze do something. Off: they can't be drunk. |
+| `GLS_sustain_bevTime` | Drinking Time (s) | SLIDER | `[1, 10, 3, 0]` | global | How long one drink or swig takes. |
+| `GLS_sustain_sodaBuzz` | Dr. Glass PhD: Buzz (min) | SLIDER | `[1, 30, 5, 0]` | global | Stamina doesn't run down for this long. |
+| `GLS_sustain_sodaCrash` | Dr. Glass PhD: Crash (min) | SLIDER | `[0, 30, 2, 0]` | global | Then stamina recovers slower for this long. |
+| `GLS_sustain_energyBuzz` | POWER THIRST: Buzz (min) | SLIDER | `[1, 30, 10, 0]` | global | Stamina doesn't run down for this long. |
+| `GLS_sustain_energyCrash` | POWER THIRST: Crash (min) | SLIDER | `[0, 30, 3, 0]` | global | Then stamina recovers slower for this long. |
+| `GLS_sustain_crashPenalty` | Crash / Hangover Penalty (%) | SLIDER | `[0, 80, 20, 0]` | global | Stamina recovery lost during a caffeine crash or a hangover. |
+| `GLS_sustain_boozeWindow` | Booze: Each Drink Lasts (min) | SLIDER | `[2, 60, 10, 0]` | global | How long one drink counts toward speed and blur. |
+| `GLS_sustain_boozeSpeed` | Booze: Speed per Drink (%) | SLIDER | `[0, 10, 3, 0]` | global | Every move and animation (reloads too) gets this much faster per drink still counting (a beer or a swig). Five drinks at once at most: then you are cut off. |
+| `GLS_sustain_boozeSpeedMax` | Booze: Most Speed (%) | SLIDER | `[0, 30, 15, 0]` | global | Speed boost cap. |
+| `GLS_sustain_boozeBlur` | Booze: Blur Strength | SLIDER | `[0, 2, 1, 1]` | global | How blurry five beers make you (hard liquor blurs half again as hard). 0 = no blur. |
+| `GLS_sustain_beerHang` | Beer: Hangover (min) | SLIDER | `[0, 30, 3, 0]` | global | Hangover after Glassweiser once the drinks wear off. |
+| `GLS_sustain_liquorHang` | Liquor: Hangover (min) | SLIDER | `[0, 60, 6, 0]` | global | Hangover after the flask or the aquavit once the drinks wear off. |
+| `GLS_sustain_nordicBuzz` | Aquavit: Warmth (min) | SLIDER | `[0, 10, 2, 0]` | global | Each swig of Nordic Nice Aquavit also keeps stamina from running down for this long. |

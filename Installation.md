@@ -6,7 +6,7 @@
 |---|---|
 | Arma 3 2.14 or later | `requiredVersion = 2.14` in every addon |
 | CBA_A3 | Required by every addon except `gls_markers`. `cba_main`, `cba_xeh`, `cba_settings`, and `cba_keybinding` for the addons with keybinds |
-| ACE3 | Required by most addons. `gls_briefing` and `gls_markers` do not need it. See the dependency table in the [root README](../README.md) |
+| ACE3 | Required by most addons. `gls_briefing` and `gls_markers` do not need it. See the dependency table in the [root README](Readme) |
 | SOG Prairie Fire | Only for `gls_signals_vn`. Every other addon works without it |
 
 ## Load order
@@ -28,12 +28,16 @@ The same applies to `GLS_csgas` (now in `gls_cbrn`), `gls_vs17_panels` and `GLS_
 
 Everything here is built for a dedicated server, but two settings decide how it behaves:
 
-1. **Global settings.** Any CBA setting with `isGlobal = 1` is decided by the server and pushed to clients; a client cannot override it. Persistent storage, radio requirements, and anything that has to be the same for everyone are global. Set them server-side in `userconfig` or through the in-game Addon Options as admin. The [settings reference](SETTINGS.md) marks the scope of every setting.
+1. **Global settings.** Any CBA setting with `isGlobal = 1` is decided by the server and pushed to clients; a client cannot override it. Persistent storage, radio requirements, and anything that has to be the same for everyone are global. Set them server-side in `userconfig` or through the in-game Addon Options as admin. The [settings reference](Settings) marks the scope of every setting.
 2. **Persistent storage.** `gls_armory` writes rack and locker contents to the **server profile**. On a dedicated server that is the profile named by `-name=` in the server's command line. If racks come up empty between missions, that profile is where to look.
 
 ### Time acceleration
 
-Anything in these addons that runs over a session - decay, countdowns, cooldowns, extraction timers, drug onset and crash - uses `serverTime` rather than game time, so heavy time acceleration and day/night skips do not distort it. Drug and vice timings in `gls_medical` are documented in real seconds for that reason.
+Anything in these addons that runs over a session - decay, countdowns, cooldowns, extraction timers, drug onset and crash - uses `serverTime` rather than game time, so heavy time acceleration and day/night skips do not distort it. Drug and vice timings in `gls_medical` are documented in real seconds for that reason, and so are the food, hydration, beverage and sickness timers in `gls_sustain`.
+
+## Packing
+
+Pack each addon folder as it is, unbinarized, with the `prefix` header taken from its `$PBOPREFIX$` file (`gls_model_kit/src/pack_pbo.py <addon> <out.pbo>` does exactly that). A PBO without the prefix header loads its config but cannot find any of its own files: missing textures, models and scripts everywhere.
 
 ## Verifying an install
 

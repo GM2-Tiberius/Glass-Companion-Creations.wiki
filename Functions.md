@@ -906,3 +906,175 @@ server function on a client (or the reverse) is the usual cause of "it works in 
 | `GLS_fnc_shuttlePreview` | client/local, Eden | Eden only (module Eden event handlers: registered, attributes changed, connection changed, removed). Rebuilds one station module's preview: a local simple object of its helicopter class standing where the parked helicopter will be spawned, and a green direction arrow at the arrival point. A synced helicopter means no helicopter preview (that helicopter is used); a synced other object becomes th... | `functions/shuttle/fn_shuttlePreview.sqf` |
 | `GLS_fnc_shuttleServer` | server, postInit | CfgFunctions postInit, server only. Spawned so it can wait for mission start (every module initialized). 1. Every "Travel - Air Shuttle Station" module becomes a station: - helicopter: a synced helicopter, otherwise one spawned at the module's position and heading (attribute class, custom class wins), empty, engine off, optionally locked / invulnerable - arrival point: a synced object that is n... | `functions/shuttle/fn_shuttleServer.sqf` |
 | `GLS_fnc_shuttleSettings` | client/local, preInit, Eden | CBA XEH preInit, every machine and Eden. CBA settings for the Air Shuttle. All global (isGlobal = 1). Stations themselves (names, helicopters, arrival points, links) are set on the Eden modules. 1. Access: switch, interaction, condition 2. Presentation: service name, warm-up, film length, cinematic, pad engines | `functions/shuttle/fn_shuttleSettings.sqf` |
+
+---
+
+## gls_mountain
+
+
+### core
+
+| Function | Where | What it does | File |
+|---|---|---|---|
+| `GLS_fnc_mountainSettings` | any | CBA XEH preInit, every machine and Eden (Extended_PreInit_EventHandlers in config.cpp). Only CBA_fnc_addSetting. All global (isGlobal = 1): the server decides, clients read the same values. 1. Rappelling: harness rule, speeds, push-off, incapacitated rider, weapon lockout 2. Helicopters: speed li... | `functions/core/fn_mountainSettings.sqf` |
+| `GLS_fnc_mountainEvents` | any, preInit | CfgFunctions preInit = 1, every machine. CBA event listeners and the plain state they write to (listeners must exist before CBA replays stored JIP events, so never in postInit). 1. State 2. Server: rig / recover requests (re-validated in GLS_fnc_mountainRigRequest / GLS_fnc_mountainRecover) 3. Wh... | `functions/core/fn_mountainEvents.sqf` |
+| `GLS_fnc_mountainPostInit` | any, postInit | CfgFunctions postInit = 1, every machine. 0. Every machine: register every anchor object already in the mission (backup for the init handler) 1. Server: ready flag one frame after postInit, then rig the anchors queued during mission load 2. Every machine: pose holder (puts the rope pose back on r... | `functions/core/fn_mountainPostInit.sqf` |
+| `GLS_fnc_mountainRegister` | any | Every machine, from the anchor class init handler, the PostInit scan, or GLS_fnc_mountainAddAnchor. Remembers the object as an anchor carrier for the ACE scan (no world scan needed), and on the server queues it for "Rope Rigged at Start". Server work waits: queued until the ready flag (mission lo... | `functions/core/fn_mountainRegister.sqf` |
+| `GLS_fnc_mountainAddAnchor` | any | Mission maker API: turns any object (a building, a wall, a ship's rail) into a rope anchor. Call it from the object's init field so it runs on every machine, JIP included: [this, [[0, -2.1, 6.4, 180, 0]], false] call GLS_fnc_mountainAddAnchor; Anchor format (SQF model coordinates): [x, y, z, head... | `functions/core/fn_mountainAddAnchor.sqf` |
+| `GLS_fnc_mountainAnchors` | any | Every machine. World data of an object's anchor points, in index order. Source: object variable gls_mountain_anchors (GLS_fnc_mountainAddAnchor), else config gls_mountain_anchors[]. Face: the Eden "Rappel Face" attribute (server-local gls_mountain_type) wins over the config value when set. Params... | `functions/core/fn_mountainAnchors.sqf` |
+| `GLS_fnc_mountainHangClass` | any | Every machine. Model for a drop (must match the build): rope: 0.5 m steps to 60 m, 1 m steps to 120 m (build.py hang_lengths); the end lands within 0.25 m (0.5 m above 60 m) of the floor net : 0.5 m steps, 1 .. 20 m (build_towers.py); nothing longer exists Params: [drop m, "rope" / "net"] Returns... | `functions/core/fn_mountainHangClass.sqf` |
+| `GLS_fnc_mountainSeatNeeded` | any | Every machine. Does rappelling here need a Swiss seat (CBA "Swiss Seat Required")? Params: [context] "static" (towers, anchors, buildings) or "heli" Returns: bool | `functions/core/fn_mountainSeatNeeded.sqf` |
+| `GLS_fnc_mountainEdge` | any | Every machine (client to offer the action, server to check it again). Finds a drop-off edge in front of a man. Walks forward from his feet along his facing in 0.1 m steps (0.2 .. 2.5 m) and looks for the surface under each step (ROADWAY / GEOM of objects, and the terrain): - a surface within 0.45... | `functions/core/fn_mountainEdge.sqf` |
+| `GLS_fnc_mountainSkin` | any | Metal Construction (Eden / Zeus checkbox gls_mountain_metal): the "frame" hidden selection (posts, decks, rails, stairs, ladders) turns to painted steel. The "face" selection (rappel boards) is always wood. Eden   : local setObjectTexture from the attribute (live preview: attributesChanged3DEN, r... | `functions/core/fn_mountainSkin.sqf` |
+| `GLS_fnc_mountainSlogan` | any | Painted slogan and unit image on a rappel structure's face (Eden attributes; not editable in game). Slogan (checkbox, off by default), Lines 1-3 (VICTORY / STARTS / HERE), Font (Purista Bold), Color (black), Image (texture path) at Image Position (center / upper-left / lower-right), (custom) font... | `functions/core/fn_mountainSlogan.sqf` |
+| `GLS_fnc_mountainHeliCan` | any | Every machine. Can this man fast rope from the aircraft he is in? A helicopter, alive, and he is not flying it: the pilot and the copilot never get the action. (Speed and height: GLS_fnc_mountainHeliCheck, on use.) Params: [unit] Returns: bool | `functions/core/fn_mountainHeliCan.sqf` |
+| `GLS_fnc_mountainHeliCheck` | any | Every machine (client for the message, server to decide). Is the helicopter steady and low enough to rope? speed : under CBA "Helicopter Speed Limit" (a hover or a crawl) height: the first walkable surface or the ground under it (roofs count) no further down than CBA "Helicopter Rope Length", and... | `functions/core/fn_mountainHeliCheck.sqf` |
+| `GLS_fnc_mountainHeliPoints` | any | Every machine. Where the fast ropes hang from a helicopter (model [x, forward, up]), the same chain as gls_support's GLS_fnc_extractRigData (no dependency on it): 1. Helicopter variable gls_mountain_ropePoints (mission maker: this setVariable ["gls_mountain_ropePoints", [[-1.1, 0.4, -0.6], [1.1, ... | `functions/core/fn_mountainHeliPoints.sqf` |
+
+### server
+
+| Function | Where | What it does | File |
+|---|---|---|---|
+| `GLS_fnc_mountainFloor` | server | Server (also usable anywhere). Where a rope hanging straight down from a point ends: the first walkable surface below it (ROADWAY LOD: roofs, floors, bridges, decks; never tree tops), else the ground, or the sea surface. The bottom-finding logic of the old gls_support fast rope (GLS_fnc_supportRa... | `functions/server/fn_mountainFloor.sqf` |
+| `GLS_fnc_mountainRig` | server | Server only. Hangs a rope or a cargo net from one anchor point of an object (one engine: a net is the same hung object with a different model; it is climbed, never ridden). 1. Checks: the anchor exists and is free, the rope point overhangs the edge, there is a drop and it is within the CBA maximu... | `functions/server/fn_mountainRig.sqf` |
+| `GLS_fnc_mountainRigRequest` | server | Server (CBA server event GLS_mountain_rig from GLS_fnc_mountainDo). Re-checks everything the client checked: the unit is alive, on foot and at the anchor, carries the rope / cargo net when the mission requires one. Then rigs, and only on success tells the unit's machine to take the item (target e... | `functions/server/fn_mountainRigRequest.sqf` |
+| `GLS_fnc_mountainAutoRig` | server | Server. "Rigged at Start": hangs a rope or a cargo net from every anchor point of the object. Eden attribute (gls_mountain_rigStart, server-local: checkbox true / false, or 0 nothing / 1 rope / 2 net) wins, else config gls_mountain_rigged (0 / 1 / 2). Points of a fixed kind (rope lanes, net spars... | `functions/server/fn_mountainAutoRig.sqf` |
+| `GLS_fnc_mountainRecover` | server | Server (CBA server event GLS_mountain_recover from GLS_fnc_mountainDo). Re-checks: the unit is alive at the rope top, nobody is on the rope, pre-rigged ropes / nets only when the CBA setting allows. Deletes it, frees the anchor point, gives the coil (or net roll) to the unit (target event GLS_mou... | `functions/server/fn_mountainRecover.sqf` |
+| `GLS_fnc_mountainRopesOf` | server | Every machine. The ropes currently rigged on an object's anchor points. Params: [anchor object] Returns: [rope, ...] | `functions/server/fn_mountainRopesOf.sqf` |
+| `GLS_fnc_mountainRigEdge` | server | Server (CBA server event GLS_mountain_rigEdge from GLS_fnc_mountainDo). Phase 5: a rope or cargo net rigged at any edge, no anchor. Re-checks: CBA "Rig at Any Edge" allows it (buildings only, or buildings and terrain), the unit is alive, on foot, at the edge, carries the item when required, and t... | `functions/server/fn_mountainRigEdge.sqf` |
+| `GLS_fnc_mountainHeliRope` | server | Server (CBA server event GLS_mountain_heliRope from GLS_fnc_mountainDo). Fast roping from any helicopter, no support call needed: friends fly you in. 1. Re-check: the man is in this helicopter, not its pilot / copilot, it is steady and low enough (GLS_fnc_mountainHeliCheck) 2. Ropes: real physics... | `functions/server/fn_mountainHeliRope.sqf` |
+
+### client
+
+| Function | Where | What it does | File |
+|---|---|---|---|
+| `GLS_fnc_mountainScan` | client/local | Client (ACE action conditions). What rope work is within reach of the unit, cached 0.3 s so the menu's many conditions share one scan. anchor : nearest FREE anchor point within 2.5 m of the feet (registered anchor objects only, no world scan) top    : nearest hung rope or net whose top is within ... | `functions/client/fn_mountainScan.sqf` |
+| `GLS_fnc_mountainAnchorActions` | client/local | Every player machine, once per anchor object (from GLS_fnc_mountainRegister). ACE interaction on each anchor point itself (the eyebolt): a root "Anchor Point" at the eye, 2.5 m reach, with Rig Rope / Hang Cargo Net / Rappel / Recover Rope / Recover Cargo Net for THAT point. The same work as the s... | `functions/client/fn_mountainAnchorActions.sqf` |
+| `GLS_fnc_mountainCanAt` | client/local | Client. Conditions of the ACE actions on one anchor point (GLS_fnc_mountainAnchorActions). Modes: any (the point's root: shown while the man is on foot and off the rope), rig, net, rappel, recover, recoverNet: same rules as GLS_fnc_mountainCan, for this point only. Params: [unit, anchor object, p... | `functions/client/fn_mountainCanAt.sqf` |
+| `GLS_fnc_mountainDoAt` | client/local | Client. Statements of the ACE actions on one anchor point: GLS_fnc_mountainDo with that point as the target instead of the nearest one. Params: [unit, mode, anchor object, point index] | `functions/client/fn_mountainDoAt.sqf` |
+| `GLS_fnc_mountainCan` | client/local | Client. Conditions of the ACE "Rope" self-actions (read local or public state only). menu    : any action below is available rig        : on foot, not on a rope, a free anchor point that takes a rope (item checked on use, so the action is found) net        : the same, for a point that takes a car... | `functions/client/fn_mountainCan.sqf` |
+| `GLS_fnc_mountainDo` | client/local | Client. Statements of the ACE "Rope" self-actions. rig     : rope item check, kneel-and-work progress bar, then CBA server event GLS_mountain_rig (the server re-checks, rigs, and takes the item) rappel  : Swiss seat check (CBA "Swiss Seat Required"), then onto the rope from the top climb   : onto... | `functions/client/fn_mountainDo.sqf` |
+| `GLS_fnc_mountainRide` | client/local | Where the rider is local (player: his client; AI: its owner). The rider state machine: one per-frame handler, one direction at a time, the same for rappelling, climbing hand over hand and fast roping. 1. Mount: the rope's public data (top, outward, bottom, wall), claim the rope (public gls_mounta... | `functions/client/fn_mountainRide.sqf` |
+| `GLS_fnc_mountainRideEnd` | client/local | Where the rider is local. Leaves the rope. bottom : feet on the floor under him top    : onto the deck, 0.9 m in from the edge (walkable surface found with ROADWAY), else level with the edge window : Step In (amber action): onto the floor found behind the opening in front of him (GLS_fnc_mountain... | `functions/client/fn_mountainRideEnd.sqf` |
+| `GLS_fnc_mountainRideHeli` | client/local | Where the passenger is local. Fast rope from a hovering helicopter on the shared rope engine: out of the cabin, then GLS_fnc_mountainRide in "heli" mode (player-controlled descent at the CBA Fast Rope Speed, AI go straight down, weapon lockout, rope pose, bottom = first walkable surface under the... | `functions/client/fn_mountainRideHeli.sqf` |
+| `GLS_fnc_mountainLock` | client/local | Where the rider is local. Weapon lockout on the rope: no firing, no throwing, no weapon switching, no inventory. There is no single engine command for this and disableUserInput would kill the descent controls, so it is layered, each layer catching what the one before misses: 1. holster on mount (... | `functions/client/fn_mountainLock.sqf` |
+| `GLS_fnc_mountainPose` | client/local | Where the rider is local. THE ONE PLACE the rope animation is chosen. Swapping the pose here can never touch descent, mounting, dismounting or the weapon lockout: those live in GLS_fnc_mountainRide / RideEnd / Lock and only call this with a state name. States ride    : on the rope. First of these... | `functions/client/fn_mountainPose.sqf` |
+| `GLS_fnc_mountainWorkAnim` | client/local | Client. Kneel-and-work animation for the player during an ACE progress bar (rig, recover). Same behavior as GLS_fnc_cbrnWorkAnim (kept local so gls_mountain depends on no other GLS addon). "start": kneel and work (rifle-in-hand or empty-hand variant), repeated every 6 s while the bar runs "stop" ... | `functions/client/fn_mountainWorkAnim.sqf` |
+| `GLS_fnc_mountainTactical` | client/local | Where the rider is local. Tactical mode on a rope (CBA "Allow Tactical Mode"), done the way Advanced Urban Rappelling does it: no rotation, no attachment. The man stays a normal player moved by the ride loop every frame (so he turns, aims and fires freely) and plays the rope states (gls_rope_*, A... | `functions/client/fn_mountainTactical.sqf` |
+| `GLS_fnc_mountainOpening` | client/local | Where the rider is local (ride loop, 4 times a second). Is there an opening in the wall in front of him that he can step through: a window, a door, a gap onto another floor? Tried straight in, then 0.5 / 1.0 / 1.5 m to his left and right (the rope often hangs beside a window), each at 1.3 / 1.9 /... | `functions/client/fn_mountainOpening.sqf` |
+| `GLS_fnc_mountainRopeVis` | client/local | Every player machine, every frame (PostInit), while anyone is on a static rope within 500 m. The rope runs through his hands: the rigged rope (a straight line at the edge) is hidden here (hideObject, local) and two local rope pieces are drawn instead, edge -> his hands -> straight down to the bot... | `functions/client/fn_mountainRopeVis.sqf` |
+
+---
+
+## gls_fishing
+
+| Function | Area | Runs | What it does |
+|---|---|---|---|
+| `GLS_fnc_fishSettings` | fishing |  | CBA settings (XEH preInit, every machine and Eden) |
+| `GLS_fnc_fishEvents` | fishing | every machine | state + CBA event listener for rod / line / float visuals |
+| `GLS_fnc_fishInit` | fishing | client | keybind, Draw3D, left-click hook, player unit handler |
+| `GLS_fnc_fishUnit` | fishing | client | scroll actions on the current player unit |
+| `GLS_fnc_fishRod` | fishing | any | best rod a unit carries ("" for none) |
+| `GLS_fnc_fishCan` | fishing | client | why a unit can't start fishing ("" = it can) |
+| `GLS_fnc_fishKey` | fishing | client | keybind / scroll / ACE / left-click entry point |
+| `GLS_fnc_fishStart` | fishing | client, scheduled | put the weapon away, find water, cast |
+| `GLS_fnc_fishWater` | fishing | any | landing point on water ahead of a unit |
+| `GLS_fnc_fishTick` | fishing | client, per frame while fishing | bite timing, cancel checks, bar |
+| `GLS_fnc_fishHook` | fishing | client | the key was pressed during the bite: roll the catch |
+| `GLS_fnc_fishQte` | fishing | client | optional CBA quick-time event to land the fish |
+| `GLS_fnc_fishEnd` | fishing | client | end of a session: result, sounds, item, visuals |
+| `GLS_fnc_fishGive` | fishing | client | put the catch in the inventory or on the ground |
+| `GLS_fnc_fishUi` | fishing | client | the fishing bar (show / update / prompt / result) |
+| `GLS_fnc_fishVis` | fishing | every client | rod / float objects for one angler (CBA event) |
+| `GLS_fnc_fishDraw` | fishing | every client, Draw3D | rod animation, float, line, splashes |
+| `GLS_fnc_fishSplash` | fishing | every client | local water spray particles at the float |
+| `GLS_fnc_fishModule` | fishing | server | Eden module "Fishing - Fish Population" -> GLS_fish_zones (public) |
+| `GLS_fnc_fishCatalog` | fishing | any | every catchable fish class from config (scanned once) |
+| `GLS_fnc_fishZone` | fishing | any | region / water / oddballs at a position |
+| `GLS_fnc_fishPick` | fishing | client | weighted random fish for a position |
+| `GLS_fnc_fishTake` | fishing | client | ACE Take Fish on a physics fish -> server event |
+| `GLS_fnc_fishPut` | fishing | client | carried fish -> physics object in front of the unit |
+| `GLS_fnc_fishPutMenu` | fishing | client | ACE insertChildren, one Put Down entry per carried fish |
+| `GLS_fnc_fishBlastInit` | fishing | every machine | watch explosive projectiles made here |
+| `GLS_fnc_fishBlastWatch` | fishing | where the projectile is local | Explode handler -> server |
+| `GLS_fnc_fishBlast` | fishing | server | an explosion in the water throws up 1-3 fish |
+| `GLS_fnc_fishFuse` | fishing | every client | burning fuse on thrown dynamite (light, sparks, hiss) |
+| `GLS_fnc_fishPole` | fishing | client | ACE Make a Fishing Pole (30 s progress bar) |
+| `GLS_fnc_fishPoleOn` | fishing | any | is Make a Fishing Pole allowed (module, else CBA setting) |
+| `GLS_fnc_fishWorkAnim` | fishing | client | kneel-and-work animation during a progress bar |
+| `GLS_fnc_fishHold` | fishing | angler's client | holding gesture on / off |
+
+
+---
+
+## gls_sustain
+
+| Function | Area | Runs | What it does |
+|---|---|---|---|
+| `GLS_fnc_sustainEvents` | sustain_core |  | CBA event listeners (every machine) and the food tables |
+| `GLS_fnc_sustainPostInit` | sustain_core |  | ACE actions on fire classes, the boost loop, grills lit in Eden |
+| `GLS_fnc_sustainNotify` | sustain_core |  |  |
+| `GLS_fnc_sustainGive` | sustain_core |  |  |
+| `GLS_fnc_sustainWorkAnim` | sustain_core |  |  |
+| `GLS_fnc_sustainFood` | sustain_food |  |  |
+| `GLS_fnc_foodCarried` | sustain_food |  |  |
+| `GLS_fnc_eatMenu` | sustain_food |  |  |
+| `GLS_fnc_eatLabel` | sustain_food |  |  |
+| `GLS_fnc_eat` | sustain_food |  |  |
+| `GLS_fnc_buffApply` | sustain_buff |  |  |
+| `GLS_fnc_buffMult` | sustain_buff |  |  |
+| `GLS_fnc_buffTick` | sustain_buff |  |  |
+| `GLS_fnc_hudUpdate` | sustain_buff |  |  |
+| `GLS_fnc_fishCleanMenu` | sustain_fish |  |  |
+| `GLS_fnc_fishClean` | sustain_fish |  |  |
+| `GLS_fnc_fishCleanObj` | sustain_fish |  |  |
+| `GLS_fnc_fishCleanServer` | sustain_fish |  |  |
+| `GLS_fnc_fishCarried` | sustain_fish |  |  |
+| `GLS_fnc_cookFireLit` | sustain_cook |  |  |
+| `GLS_fnc_cookOpen` | sustain_cook |  |  |
+| `GLS_fnc_cookDialog` | sustain_cook |  |  |
+| `GLS_fnc_cookResult` | sustain_cook |  |  |
+| `GLS_fnc_waterCarried` | sustain_water |  |  |
+| `GLS_fnc_waterSet` | sustain_water |  |  |
+| `GLS_fnc_waterSip` | sustain_water |  |  |
+| `GLS_fnc_waterTick` | sustain_water |  |  |
+| `GLS_fnc_waterCanFill` | sustain_water |  |  |
+| `GLS_fnc_waterFill` | sustain_water |  |  |
+| `GLS_fnc_waterFillGive` | sustain_water |  |  |
+| `GLS_fnc_drinkLabel` | sustain_water |  |  |
+| `GLS_fnc_waterSupply` | sustain_water |  |  |
+| `GLS_fnc_waterScan` | sustain_water |  |  |
+| `GLS_fnc_waterDrinkSource` | sustain_water |  |  |
+| `GLS_fnc_pourCan` | sustain_water |  |  |
+| `GLS_fnc_pourOpen` | sustain_water |  |  |
+| `GLS_fnc_pourDialog` | sustain_water |  |  |
+| `GLS_fnc_grillServer` | sustain_grill |  |  |
+| `GLS_fnc_grillFx` | sustain_grill |  |  |
+| `GLS_fnc_grillSlotServer` | sustain_grill |  |  |
+| `GLS_fnc_grillSlotsFx` | sustain_grill |  |  |
+| `GLS_fnc_forageCan` | sustain_forage |  |  |
+| `GLS_fnc_forage` | sustain_forage |  |  |
+| `GLS_fnc_forageZone` | sustain_forage |  |  |
+| `GLS_fnc_forageModule` | sustain_forage |  |  |
+| `GLS_fnc_forageServer` | sustain_forage |  |  |
+| `GLS_fnc_forageResult` | sustain_forage |  |  |
+| `GLS_fnc_poison` | sustain_poison |  |  |
+| `GLS_fnc_poisonTick` | sustain_poison |  |  |
+| `GLS_fnc_retchFx` | sustain_poison |  |  |
+| `GLS_fnc_bevCarried` | sustain_bev |  |  |
+| `GLS_fnc_bevMenu` | sustain_bev |  |  |
+| `GLS_fnc_bevDrink` | sustain_bev |  |  |
+| `GLS_fnc_bevApply` | sustain_bev |  |  |
+| `GLS_fnc_bevTick` | sustain_bev |  |  |
+| `GLS_fnc_bevCoef` | sustain_bev |  |  |
+| `GLS_fnc_huntGame` | sustain_hunt | any | what a dead animal gives (cached) |
+| `GLS_fnc_huntScan` | sustain_hunt | client | ACE menu opened -> action on nearby dead game |
+| `GLS_fnc_huntSkin` | sustain_hunt | client | progress bar, then server (or local for ambient animals) |
+| `GLS_fnc_huntServer` | sustain_hunt | server | one butcher, carcass removed, meat and skins to the butcher |
+| `GLS_fnc_campCan` | sustain_camp | any | may this unit build a campfire (Flint and Steel, or CBA Build Without Flint) |
+| `GLS_fnc_campPlace` | sustain_camp | client | placement preview (ghost, left click place, right click cancel, wheel turns) |
+| `GLS_fnc_campPlaceEnd` | sustain_camp | client | end the preview, start the build |
+| `GLS_fnc_campBuild` | sustain_camp | client | progress bar, then the server makes it |
+| `GLS_fnc_campPack` | sustain_camp | client | pack up a portable grill |
+| `GLS_fnc_campServer` | sustain_camp | server | place / pack / scatter |
+| `GLS_fnc_sustainSound` | sustain_sound | eater's / drinker's client | open, gulp, chew / crunch (playSound3D, 10 m) |

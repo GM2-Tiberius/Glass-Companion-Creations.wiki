@@ -129,16 +129,24 @@ wrapped lines become two separate blocks with a gap between them.
 | `\| text` | tight line — a list line with no paragraph gap after it |
 | `- text` | bullet |
 | `> text` | indented block, for quotations, stories, marginal notes |
-| `[[img:path\|WxH]]` | image. Mission-relative path, `.jpg` or `.paa` |
-| `[[field:Label]]` | a line the reader can write on and keep |
+| `[[img:path\|WxH]]` | image, centered, in its own colors. Mission-relative path, `.jpg` or `.paa`. H sets the height (H / 22 text lines: 300 is about 40 % of a page); the width follows the picture's own shape, W is kept for older files |
+| `[[field:Label]]` | a line the reader can write on and keep. Labels over 26 characters put the line on its own row under the label, full width |
+| `[[box:Label\|N]]` | a large box the reader can write in, N rows tall, full width; Enter starts a new line. The label is optional: `[[box:\|12]]`. About 13 rows fit under a section heading on one page |
 | `---` | page break |
 
 Arma structured text tags pass straight through, so `<t color='#aa0000'>` works
 if you want it. Everything else is plain text.
 
-**Two things that will bite you.** Don't put a bare `<` or `>` inside body text —
-structured text reads them as tags. And keep `[[field:` labels to 24 characters
-or they run under the writable box.
+**One thing that will bite you.** Don't put a bare `<` or `>` inside body text —
+structured text reads them as tags. (Long `[[field:` labels used to run under the
+writable line; since November 2026 the reader moves the line under a label over 26
+characters.)
+
+**Covers.** `cover` (in `description.ext`, the addon's `gls_books` class or `@cover`) is
+the picture on the first page and on a placed book prop. Draw it at the page's shape
+(0.74 wide to 1 tall) and save it stretched to a square power-of-two texture
+(1024 x 1024): the reader stretches it back over the page. Without one the first
+page is blank.
 
 ---
 
@@ -210,7 +218,7 @@ of either page turns pages. Home and End jump to the cover and the last page.
 **T** opens the contents, built from your `#` and `##` headings and clickable.
 **Esc** closes. Nothing is bound to W, A, S or D.
 
-Each page has a pencil line in its footer, and `[[field:]]` lines are writable.
+Each page has a pencil line in its footer, and `[[field:]]` lines and `[[box:]]` boxes are writable.
 Both are saved to the player's own profile: they survive a mission restart, follow
 him between missions, and nobody else sees them. The book also reopens on the page
 he left it on.

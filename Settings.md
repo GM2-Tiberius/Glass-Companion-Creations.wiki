@@ -7,7 +7,39 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**619 settings across 16 addons.**
+**637 settings across 16 addons.**
+
+## Master switches
+
+Every category starts with a **Master Switch** (checkbox, global, default on, needs a mission restart). CBA lists
+settings without a sub-category first, so it is always the top line. Off: none of that addon's actions, loops,
+modules or effects run. Its items stay in the arsenal and its objects in the editor (Arma cannot unload config
+classes), they just do nothing. The finer switches below it (Food Boosts, Water, CS Gas ...) still work as before
+while the master is on.
+
+| Addon | Variable | Category |
+|---|---|---|
+| `gls_armory` | `GLS_armory_master` | GLS Armory |
+| `gls_briefing` | `GLS_briefing_master` | GLS Briefing |
+| `gls_cbrn` | `GLS_cbrn_master` | GLS CBRN |
+| `gls_fauna` | `GLS_fauna_master` | GLS Fauna |
+| `gls_fauna` | `GLS_xb_master` | GLS Crossbow |
+| `gls_fishing` | `GLS_fishing_master` | GLS Fishing |
+| `gls_landnav` | `GLS_landnav_master` | GLS Land Nav |
+| `gls_medical` | `GLS_medical_master` | GLS Medical |
+| `gls_mountain` | `GLS_mountain_master` | GLS Mountaineering |
+| `gls_props` | `GLS_props_master` | GLS Props |
+| `gls_recondo` | `GLS_recondo_master` | GLS Recondo |
+| `gls_signals` | `GLS_signals_master` | GLS Signals (also gls_signals_vn) |
+| `gls_support` | `GLS_support_master` | GLS Support |
+| `gls_support` | `GLS_extract_master` | GLS Extraction |
+| `gls_sustain` | `GLS_sustain_master` | GLS Sustain |
+| `gls_tracker` | `GLS_tracker_master` | GLS Tracker |
+| `gls_trade` | `GLS_trade_master` | GLS Trade |
+| `gls_travel` | `GLS_travel_master` | GLS Travel |
+
+`gls_markers` has no switch: it is markers only, and markers cannot be hidden from the editor list by script.
+`gls_fauna_ace` only turns ACE medical off on animals, so it has nothing to switch.
 
 | Addon | Settings | Categories |
 |---|---:|---|

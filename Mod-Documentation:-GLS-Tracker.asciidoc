@@ -1,0 +1,53 @@
+# gls_tracker - Sign and Trackers
+
+Everyone leaves sign. Players read it and brush it out. Enemy trackers follow it, signal each other, and bring dogs.
+
+- 14 classes, 21 functions, 33 CBA settings, 1 module
+- Needs CBA. ACE is used when loaded: the Read Sign and Brush Out actions, and ACE wounds for dog bites
+
+## Sign
+
+Moving units leave footprints every Sign Spacing meters: their side's footwear, and animal tracks if Animals Leave Sign is on. Sign lasts a set number of game hours and rain washes it out. It is drawn only within Visible Within of a player.
+
+- **ACE Interact > Sign > Read Sign:** how many, which way, how old, and what they wore. Reading Accuracy blurs this; Trackers Read Exactly is set per unit.
+- **ACE Interact > Sign > Brush Out:** erase a stretch of trail (Brush Out Time).
+- **Walking backwards** flips the prints. A fair or exact reader notices.
+- **Cut for Sign helper:** an optional hint toward fresh sign within range.
+
+## Tracker Area (module)
+
+Glass Modules. Spawns tracker teams that follow the sign of players inside the area.
+
+| Attribute | Choices |
+|---|---|
+| Starting Alert | Unaware, Suspicious, Alerted, Full Pursuit |
+| Group Numbers | Light, Standard, Heavy, Swarming |
+| Unit Cap, Spawn Distance Closest / Farthest | dropdowns |
+| Tracker Dogs | 0-100 % of groups (one dog per group); Dog Classes |
+| Despawn, Delay, Unit Classes, Spawn Condition | free text |
+
+Hunters plan on what they know, not on where players really are (Hunt Update, Hunt Guess, Hunt Persistence). Gunfire raises the alert, which cools over time.
+
+## Signals between trackers
+
+Trackers signal each other with real bamboo clackers (two strikes, a three-strike answer, a rattle on contact) or a short volley of 2-5 rounds (Signal Type, Signal Chance, Clacker Range, Clacker Answers).
+
+## Tracker dogs
+
+Dogs heel, bark (two voices), chase within Dog Release Range and bite: an ACE stab wound, applied where the victim is local (Dog Bite Damage). Bloodied Dogs gives some of them a battle-worn look (dog textures by johhnnyjboy, in `gls_fauna`).
+
+## Settings
+
+| Section | Settings |
+|---|---|
+| GLS Tracker > Sign | Leave Sign, Sign Spacing (m), Sign Lasts (game hours), Rain Washout, Sign Limit, AI Leave Sign, Animals Leave Sign, BLUFOR Footwear, OPFOR Footwear, Independent Footwear, Civilian Footwear, Visible Within (m) |
+| GLS Tracker > Reading | Reading Accuracy, Trackers Read Exactly, Cut for Sign Helper, Cut for Sign Range (m), Reading Time (s), Brush Out, Brush Out Time (s) |
+| GLS Tracker > Hunters | Gunfire Alert, Alert Cools (minutes per level), Signal Chance, Signal Type, Clacker Range (m), Clacker Answers, Dog Release Range (m), Dog Bark Range (m), Bloodied Dogs, Dog Bite Damage, Hunt Update (s), Hunt Guess, Hunt Persistence (s), Dynamic Simulation |
+
+## Locality
+
+Prints are local simple objects drawn on each machine near players. A small local grass cutter per patch carries the ACE actions. Hunters run on the server. Dog barks and clacker signals play from the server (`playSound3D`, global, not JIP).
+
+## Credits
+
+Dog sounds from Freesound: "Medium Dog Growl.wav" by lukofinc (CC0), "dog barking" by monster_1999_kyle, "german shepherd" by reg7783. All cut and high-passed. Licenses and links: [CREDITS.md](Credits).

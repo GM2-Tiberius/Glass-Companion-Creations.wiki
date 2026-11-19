@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**649 settings across 16 addons.**
+**648 settings across 16 addons.**
 
 ## Master switches
 
@@ -48,7 +48,7 @@ while the master is on.
 | `gls_medical` | 32 | Drugs, Hallucinations, Medical Era, Vices, Vices: AI |
 | `gls_recondo` | 83 | Hearing Loss, Stop and Listen, Stop and Listen: Friendly Echoes, Stop and Listen: Scent, Stop and Listen: Signatures, Wildlife: Jungle Goes Quiet, Wildlife: Snakes, Wildlife: Startled Birds |
 | `gls_cbrn` | 71 | CS Gas, Radiation, Radiation Medical, SADM, SADM Effects |
-| `gls_landnav` | 19 | Clinometer, Course, Map Measuring, Pace Count |
+| `gls_landnav` | 18 | Clinometer, Course, Map Measuring, Pace Count |
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
@@ -459,7 +459,6 @@ while the master is on.
 |---|---|---|---|---|---|
 | `GLS_ln_clinoOn` | Clinometer | CHECKBOX | `true` | global | The sighting clinometer can be held to the eye. |
 | `GLS_ln_clinoScale` | Clinometer Right Scale | LIST | Percent | client | Percent grade (civilian) or mils, 6400 (military). MODE switches it while sighting. |
-| `GLS_ln_clinoWobble` | Hand Wobble (deg) | SLIDER | `[0, 1.5, 0.3, 2]` | global | Standing still; less crouched, least prone, 3x walking. |
 | `GLS_ln_clinoReadout` | Show Numbers | CHECKBOX | `false` | global | Exact readout under the eyepiece. Off: read the card. |
 
 ### GLS Land Nav > Course

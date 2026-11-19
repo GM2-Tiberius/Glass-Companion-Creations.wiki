@@ -1,0 +1,68 @@
+# Montagnard Crossbow (part of gls_fauna)
+
+The crossbow ships inside `gls_fauna` (Nov 2026; the separate gls_crossbow addon is gone). Classnames are unchanged. Files: `data\crossbow\`, `sounds\crossbow\`, `functions\crossbow\`, config in `cfgCrossbow.hpp`, `cfgArsenalStats_crossbow.hpp`, `cfgVehicles_crossbow.hpp`, `cfgFunctions_crossbow.hpp`. Build: `gls_model_kit/src/gls_crossbow_src/build.py <kit> <gls_fauna folder>`, then `cut_crossbow.py <recording> <gls_fauna>\sounds\crossbow`.
+
+A silent hunting weapon for big game: the hardwood crossbow of the Central Highlands, with bamboo bolts that fly slow, drop fast and stick where they land.
+
+- 8 classes, 11 functions, 7 CBA settings (part of gls_fauna's 41), no module
+- Needs CBA and ACE: `ace_arsenal`, `ace_interaction`, `ace_interact_menu`
+- Pairs with the `gls_fauna` game it ships with (poison drops it) and `gls_sustain` (Skin and Butcher gives back the bolts in the carcass). Neither is required.
+
+## The weapon
+
+| Item | Class | Notes |
+|---|---|---|
+| Crossbow (Montagnard) | `gls_crossbow` | primary weapon, one bolt, about 4 s to span and load |
+| Crossbow Bolt (Bamboo) | `gls_xb_bolt` | magazine of 1 |
+| Crossbow Bolt (Poisoned) | `gls_xb_bolt_poison` | magazine of 1: big game it hits goes down within a minute or so |
+
+Based on 1960s Degar crossbows (Bowers Museum, Australian War Memorial): dark-stained hardwood stock with an incised butt and brass wire bands, a hardwood prod through a lashed mortise, a bamboo-fiber string, a horn catch and peg trigger, dyed tassels at the prod tips. The model shows the prod drawn with a bolt in the groove when loaded, and braced at rest when empty.
+
+- **Quiet.** AI do not hear the release (`audibleFire` 0); players hear the snap of the string within about 40 m. No muzzle flash, no smoke, no supersonic crack.
+- **Slow.** 70 m/s. Zero 50 m (default), 100, 150 or 200 m with Page Up / Page Down. Past 100 m it is a lob.
+- **Hits like a rifle up close** (hit 10 at its own speed), stops in wood, earth and bodies, never goes through a wall.
+- **The bolt is seen in flight** (drawn as its tracer model).
+- **Sights:** a low rear notch and the oversized, upturned fin of the bolt's arrowhead as the front sight. Put the tip of the fin on the target.
+- **No attachment slots.**
+- 20 % larger than a real Degar crossbow, so it reads at a distance.
+- ACE overheating and jamming are off for it.
+
+## Bolts stick and come back
+
+A bolt that hits the ground, a tree, a wall or a vehicle stays there, along its line of flight. A bolt that hits an animal or a body rides on it. Pick bolts up with **ACE Self > Equipment > Recover Bolts (n)** within Recover Reach, or with the bolt's own **ACE Interact > Recover Bolt**. Some break (Break Chance, doubled on stone, concrete and metal). A bolt in a live man is lodged and lost.
+
+When a carcass is butchered (or a body cleaned up), the bolts it carried drop to the ground where it lay. A poisoned bolt that hit a body is spent and comes back plain.
+
+## Settings (GLS Crossbow)
+
+| Setting | Default | |
+|---|---|---|
+| Bolts > Bolts Stick Where They Land | on | off: every shot is a lost bolt |
+| Bolts > Break Chance | 0.25 | doubled on hard surfaces |
+| Bolts > Stuck Bolt Lifetime (min) | 30 | session time; 0 = never removed |
+| Bolts > Most Stuck Bolts | 80 | the oldest go first |
+| Bolts > Recover Reach (m) | 3 | |
+| Poison > Time to Drop (s) | 40 | each animal varies by up to a third |
+| Poison > People | Nothing more | or ACE pain, or pain then unconscious |
+
+## Eden and Zeus
+
+- `weapon_gls_crossbow`: the crossbow on the ground with six bolts (Weapons > Assault Rifles).
+- `gls_xb_quiver_holder` Crossbow Supply (Bolts): a crate with a crossbow, 24 bolts and 6 poisoned (Glass Assets > Logistics).
+
+## Locality
+
+The bolt is local to the shooter's machine, which reports where it landed (`gls_xb_hit`). The server places the stuck bolt, rolls breakage and poison and hands recovered bolts back to the player's machine (`gls_xb_give`). Poison effects on people run where the person is local.
+
+## Engine notes
+
+- Arma holds a weapon with its muzzle along model -X; the model is built that way.
+- On the back the engine lays every rifle muzzle down the spine with its side against the back, which would put the prod through the chest. So when the crossbow is put away it is swapped for `gls_crossbow_slung` (same item, model lying flat across the back, prod across the shoulders, never in the arsenal) and swapped back the moment it is raised, with the bolt still loaded. The ACE Arsenal always sees the real `gls_crossbow`.
+- It is held with the SDAR hand pose (`\A3\weapons_f\Rifles\SDAR\data\Anim\SDAR.rtm`): custom hand animations cannot be made in the kit, so the grip on the model is placed for that pose.
+- Reloading plays the rifle reload gesture.
+- Recoil is a weapon-level `CfgRecoils` class (`gls_xb_recoil`); the old mode-level array format is not used.
+- The drawn prod and bolt hide on `isEmpty` (`isEmptyNoReload` is not a valid source).
+
+## Sounds and credit
+
+Shot and reload are cut from "SFX_Bow_&_Arrow_Attacks" by Marcus Dellicompagni (PoundSoundUK), [freesound.org/s/717823](https://freesound.org/s/717823/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: the release cut out and gated; the draw slowed to 0.62x and pitched down 10 %; both normalized and faded. The dry-fire click is synthesized (no recording). Cutting script: `gls_crossbow_src/cut_crossbow.py`.

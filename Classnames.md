@@ -1905,6 +1905,7 @@ These are the classes the engine advertises to Zeus and the editor.
 
 - `gls_pacerock`
 - `gls_lnkit`
+- `item_gls_curvimeter`
 - `gls_lnpoint`
 - `gls_sign_board`
 - `gls_sign_plaque`
@@ -1951,6 +1952,7 @@ These are the classes the engine advertises to Zeus and the editor.
 
 <details><summary><code>weapons[]</code> - 36 entries</summary>
 
+- `gls_curvimeter`
 - `gls_beads_od_black`
 - `gls_beads_od_steel`
 - `gls_beads_od_glow`
@@ -1998,6 +2000,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
 | `gls_lnkit` | Land Navigation Kit | ReammoBox_F | 2 | gls_subcat_logistics |
+| `item_gls_curvimeter` | Curvimeter | Item_Base_F | 2 | gls_subcat_logistics |
 | `gls_lnpoint` | Land Nav Point Marker | NonStrategic | 2 | gls_subcat_signs |
 | `gls_modulelnstation` | Land Nav Station | Module_F | 2 |  |
 | `gls_pacerock` | Pace Rock | ThingX | 2 | gls_subcat_logistics |
@@ -2148,6 +2151,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_beads_grey_steel` | Ranger Beads (Gray / Steel) | gls_beads_base | 2 |  |
 | `gls_beads_grey_white` | Ranger Beads (Gray / White) | gls_beads_base | 2 |  |
 | `gls_beads_grey_yellow` | Ranger Beads (Gray / Yellow) | gls_beads_base | 2 |  |
+| `gls_curvimeter` | Curvimeter | ACE_ItemCore | 2 |  |
 | `gls_beads_od_black` | Ranger Beads (OD Green / Black) | gls_beads_base | 2 |  |
 | `gls_beads_od_glow` | Ranger Beads (OD Green / Glow) | gls_beads_base | 2 |  |
 | `gls_beads_od_red` | Ranger Beads (OD Green / Red) | gls_beads_base | 2 |  |

@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**532 settings across 13 addons.**
+**619 settings across 16 addons.**
 
 | Addon | Settings | Categories |
 |---|---:|---|
@@ -23,6 +23,9 @@ a client cannot override it; **client** means each player sets it for himself.
 | `gls_mountain` | 23 | Rappelling, Tactical Mode, Helicopters, Ropes |
 | `gls_fishing` | 42 | Fishing, Catch, Fish Population, Rods, Land the Fish, Make a Fishing Pole, Blast Fishing |
 | `gls_sustain` | 65 | Food, Cooking, Fish, Meter, Water, Foraging, Campfires and Portable Grill, Sounds, Hunting, Poison, Beverages |
+| `gls_fauna` | 41 | Wildlife: Behavior, Senses, Toughness, Dogs; Tiger: Behavior, Hunting, Attack, Toughness; Crossbow: Bolts, Poison |
+| `gls_tracker` | 33 | Sign, Reading, Hunters |
+| `gls_trade` | 13 | Prices, Traders, Players, Intel |
 | `gls_travel` | 43 | Air Shuttle, Air Shuttle: Presentation, Fast Travel (On Foot), Fast Travel (On Foot): Encounters, Fast Travel (On Foot): Presentation, Fast Travel (On Foot): Time, Light Insertion |
 
 
@@ -980,3 +983,193 @@ a client cannot override it; **client** means each player sets it for himself.
 | `GLS_sustain_beerHang` | Beer: Hangover (min) | SLIDER | `[0, 30, 3, 0]` | global | Hangover after Glassweiser once the drinks wear off. |
 | `GLS_sustain_liquorHang` | Liquor: Hangover (min) | SLIDER | `[0, 60, 6, 0]` | global | Hangover after the flask or the aquavit once the drinks wear off. |
 | `GLS_sustain_nordicBuzz` | Aquavit: Warmth (min) | SLIDER | `[0, 10, 2, 0]` | global | Each swig of Nordic Nice Aquavit also keeps stamina from running down for this long. |
+
+---
+
+## gls_fauna
+
+
+### GLS Fauna > Wildlife: Behavior
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_game_enabled` | Wildlife Behavior | CHECKBOX | `true` | global | Off: animals stand where placed. |
+| `GLS_game_roam` | Roam Radius (m) | SLIDER | `[20, 2000, 150, 0]` | global | An animal wanders, grazes and beds down within this distance of where it was placed. |
+| `GLS_game_bed` | Bed Down Chance | SLIDER | `[0, 1, 0.08, 2]` | global | Chance that a calm animal lies down for a while when it picks its next thing to do. 0 = never. |
+| `GLS_game_fleeRun` | Flight Distance (m) | SLIDER | `[30, 600, 160, 0]` | global | How far a spooked animal runs before it stops to look back. |
+| `GLS_game_calmTime` | Calm Down Time (s) | SLIDER | `[5, 300, 40, 0]` | global | After running, an animal stays alert this long before it grazes again. |
+| `GLS_game_herd` | Herd Alarm | CHECKBOX | `true` | global | A fleeing animal sends the others nearby running too. |
+| `GLS_game_sounds` | Animal Sounds | CHECKBOX | `true` | global | Alarm snorts and calls when spooked, the odd call while calm, and a cry when hit. |
+| `GLS_game_activeRange` | Active Range (m) | SLIDER | `[300, 5000, 1500, 0]` | global | Animals farther than this from every player stand still and cost nothing. |
+
+### GLS Fauna > Wildlife: Senses
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_game_alertDist` | Alert Distance (m) | SLIDER | `[5, 300, 70, 0]` | global | A standing person this close makes an animal stop and stare. Crouched counts as half as close, prone as a third, running as half again farther. Vehicles count double. |
+| `GLS_game_fleeDist` | Flee Distance (m) | SLIDER | `[3, 200, 30, 0]` | global | Measured the same way: this close and the animal bolts. |
+| `GLS_game_shotFlee` | Gunshots Spook | CHECKBOX | `true` | global | A shot fired near an animal (the engine reports shots up to about 70 m) sends it running. |
+| `GLS_game_fearTigers` | Fear Tigers | CHECKBOX | `true` | global | Prey treat GLS tigers as a threat and run from them. |
+
+### GLS Fauna > Wildlife: Toughness
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_game_toughness` | Toughness | SLIDER | `[0.2, 10, 1, 1]` | global | Damage an animal takes is divided by this times the species' own (deer 1, gazelle 0.6, ibex 1.2, boar 1.6, sambar 1.8). 1 = about what kills a man kills a deer. |
+
+### GLS Fauna > Wildlife: Dogs
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_dog_wounds` | Dogs Show Wounds | CHECKBOX | `true` | global | A dog that is shot shows bullet holes in its coat. |
+| `GLS_dog_mean` | Bloodied Dogs | SLIDER | `[0, 1, 0.25, 2]` | global | Chance that a dog placed by the Animal Population module starts bloodied around the neck and muzzle. |
+
+### GLS Fauna > Tiger: Behavior
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_tiger_enabled` | Tiger Behavior | CHECKBOX | `true` | global | Off: tigers stand where placed and only walk when ordered. |
+| `GLS_tiger_wild` | Who Tigers Attack | LIST | `Civilian Tigers Are Wild` | global | Side Enemies: a tiger hunts the enemies of its side (a BLUFOR tiger hunts OPFOR). Wild tigers attack everyone and every side shoots them. |
+| `GLS_tiger_boldness` | Boldness | LIST | `Bold` | global | Cautious: freezes when watched, gives up after the stare-down time, never charges a group. Bold: freezes but never gives up, charges if watched up close, only big groups deter it, re-stalks after a missed charge. Relentless: ignores being watched and groups, trots straight in and charges from farther out, always hunts. |
+| `GLS_tiger_territory` | Territory Radius (m) | SLIDER | `[50, 3000, 400, 0]` | global | A tiger roams within this distance of where it was placed. |
+
+### GLS Fauna > Tiger: Hunting
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_tiger_detect` | Detection Range (m) | SLIDER | `[25, 600, 150, 0]` | global | How far a tiger senses prey. Scent and sound: no line of sight needed. |
+| `GLS_tiger_huntChance` | Hunt Chance | SLIDER | `[0, 1, 0.35, 2]` | global | Chance, every 10 seconds, that a tiger starts stalking prey it can sense. 1 = always. |
+| `GLS_tiger_stalkTime` | Stalk Time Limit (s) | SLIDER | `[15, 900, 180, 0]` | global | A stalk that has not reached charge distance by then is abandoned. |
+| `GLS_tiger_creepDist` | Creep Distance (m) | SLIDER | `[10, 200, 30, 0]` | global | Farther out the tiger trots in; inside this it drops into the crouched stalk. |
+| `GLS_tiger_chargeDist` | Charge Distance (m) | SLIDER | `[5, 60, 20, 0]` | global | The tiger breaks cover and charges from this close. |
+| `GLS_tiger_watchAngle` | Stare-Down Cone (deg) | SLIDER | `[0, 90, 30, 0]` | global | Prey looking at the tiger within this angle, with line of sight, freezes the stalk. 0 = the tiger ignores being watched. |
+| `GLS_tiger_watchRange` | Stare-Down Range (m) | SLIDER | `[10, 200, 60, 0]` | global | Being looked at only counts this close. |
+| `GLS_tiger_watchBreak` | Stare-Down Time (s) | SLIDER | `[0, 120, 8, 0]` | global | Watched this long without a break and the tiger gives up the hunt. 0 = it waits forever. |
+| `GLS_tiger_groupDeter` | Group Deterrent | SLIDER | `[0, 12, 3, 0]` | global | This many of the prey's own side within 10 m stop the tiger from charging: it shadows instead. 0 = groups do not deter. |
+| `GLS_tiger_cooldown` | Hunt Cooldown (s) | SLIDER | `[10, 1800, 240, 0]` | global | Rest after an attack or a broken-off hunt before the tiger hunts again. |
+
+### GLS Fauna > Tiger: Attack
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_tiger_bites` | Bites per Attack | SLIDER | `[1, 8, 2, 0]` | global | Bites before the tiger lets go and withdraws. |
+| `GLS_tiger_biteDamage` | Bite Severity | SLIDER | `[0.05, 3, 0.6, 2]` | global | ACE damage per bite (vanilla: a quarter of this, as damage). |
+| `GLS_tiger_knockdown` | Knockdown (s) | SLIDER | `[0, 120, 10, 0]` | global | The first bite knocks the victim unconscious for at least this long (ACE) or this long (vanilla). 0 = no knockdown. |
+
+### GLS Fauna > Tiger: Toughness
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_tiger_toughness` | Toughness | SLIDER | `[0.5, 30, 5, 1]` | global | Damage a tiger takes is divided by this. 5 = about five times what kills a man. |
+| `GLS_tiger_fleeDamage` | Flee When Wounded | SLIDER | `[0.05, 1, 0.5, 2]` | global | Damage (0-1) at which a tiger gives up hunting for good and leaves its territory. Any hit breaks off the current hunt. |
+
+### GLS Crossbow > Bolts
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_xb_stick` | Bolts Stick Where They Land | CHECKBOX | `true` | global | Bolts stay in the ground, trees, walls and animals they hit, and can be recovered (ACE Self > Equipment > Recover Bolts). Off: every shot is a lost bolt. |
+| `GLS_xb_break` | Break Chance | SLIDER | `[0, 1, 0.25, 2, true]` | global | Chance a bolt breaks on impact and cannot be recovered. Doubled on stone, concrete and metal. |
+| `GLS_xb_life` | Stuck Bolt Lifetime (min) | SLIDER | `[0, 180, 30, 0]` | global | Unrecovered bolts are removed after this many minutes of session time. 0 = never. |
+| `GLS_xb_max` | Most Stuck Bolts | SLIDER | `[10, 400, 80, 0]` | global | When there are more stuck bolts than this, the oldest are removed. |
+| `GLS_xb_reach` | Recover Reach (m) | SLIDER | `[1.5, 6, 3, 1]` | global | How close a player must be to recover a bolt with ACE Self > Equipment > Recover Bolts. |
+
+### GLS Crossbow > Poison
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_xb_poisonTime` | Poison: Time to Drop (s) | SLIDER | `[5, 300, 40, 0]` | global | Average time until big game hit by a poisoned bolt goes down (each animal varies by up to a third either way). |
+| `GLS_xb_poisonPeople` | Poison: People | LIST | `Nothing more` | global | What a poisoned bolt does to a person it hits, on top of the wound. Animals always go down. |
+
+---
+
+## gls_tracker
+
+
+### GLS Tracker > Sign
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trk_enabled` | Leave Sign | CHECKBOX | `true` | global | Everyone on foot leaves prints. Off: no sign, and AI trackers have nothing to follow. |
+| `GLS_trk_spacing` | Sign Spacing (m) | SLIDER | `[10, 80, 20, 0]` | global | A group leaves one patch of prints every this many meters. |
+| `GLS_trk_life` | Sign Lasts (game hours) | SLIDER | `[1, 96, 24, 0]` | global | Prints older than this are gone. Game time: time acceleration ages sign as fast as it ages the day. |
+| `GLS_trk_rain` | Rain Washout | SLIDER | `[0, 12, 4, 1]` | global | Each hour of rain counts as this many hours of age. 0 = rain does nothing. |
+| `GLS_trk_max` | Sign Limit | SLIDER | `[100, 3000, 800, 0]` | global | Most patches of sign in the whole mission; the oldest go first. |
+| `GLS_trk_aiSign` | AI Leave Sign | CHECKBOX | `true` | global | AI groups on foot leave prints too, so players can track the enemy. |
+| `GLS_trk_animalSign` | Animals Leave Sign | CHECKBOX | `true` | global | GLS Fauna animals leave hoof prints and pugs. |
+| `GLS_trk_feetW` | BLUFOR Footwear | LIST | `Boots` | global | What BLUFOR's prints look like. |
+| `GLS_trk_feetE` | OPFOR Footwear | LIST | `Tire-Tread Sandals` | global | What OPFOR's prints look like. |
+| `GLS_trk_feetI` | Independent Footwear | LIST | `Tire-Tread Sandals` | global | What Independent's prints look like. |
+| `GLS_trk_feetC` | Civilian Footwear | LIST | `Bare Feet` | global | What civilians' prints look like. |
+| `GLS_trk_show` | Visible Within (m) | SLIDER | `[15, 100, 40, 0]` | client | Prints are drawn this close to you. Further off they are not there at all, which is what keeps sign cheap. |
+
+### GLS Tracker > Reading
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trk_accuracy` | Reading Accuracy | LIST | `Fair` | global | How well an ordinary soldier reads sign. Rough: several, roughly northeast, today. Fair: five or six, northeast, a few hours. Exact: six, north-northeast, about three hours. |
+| `GLS_trk_trackers` | Trackers Read Exactly | CHECKBOX | `true` | global | A unit set as a tracker reads sign exactly whatever the accuracy above. In its init: this setVariable ['gls_trk_tracker', true, true]; |
+| `GLS_trk_cut` | Cut for Sign Helper | LIST | `Crouched or Prone` | global | A faint ring on the ground over prints near you. Crouched or Prone: only while you are low and moving slowly, looking for them (stand up or run and it goes away). Always: whenever you are on foot. Off: find them by eye. |
+| `GLS_trk_cutRange` | Cut for Sign Range (m) | SLIDER | `[3, 30, 12, 0]` | global | How far from you the helper marks prints. It fades out toward this distance. |
+| `GLS_trk_readTime` | Reading Time (s) | SLIDER | `[1, 30, 5, 0]` | global | How long it takes to read a patch of sign. |
+| `GLS_trk_brush` | Brush Out | CHECKBOX | `true` | global | Players can brush out their own side's sign. It erases that stretch of trail: hunters following it lose it there and have to search. |
+| `GLS_trk_brushTime` | Brush Out Time (s) | SLIDER | `[2, 40, 10, 0]` | global | How long brushing out a stretch takes. |
+
+### GLS Tracker > Hunters
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trk_noise` | Gunfire Alert | SLIDER | `[0, 3, 1, 1]` | global | How much a shot heard in a Tracker Area raises its alert. 0 = gunfire does not raise it. Suppressed shots carry a fifth as far. |
+| `GLS_trk_cool` | Alert Cools (minutes per level) | SLIDER | `[0, 120, 12, 0]` | global | With nothing to set them off, the hunters calm down one alert level in this many minutes. 0 = never. |
+| `GLS_trk_signal` | Signal Chance | SLIDER | `[0, 1, 0.25, 2]` | global | Chance, every 10 s, that a group on the trail or searching for it signals the others (patrols: a third of this). A group signals at most every 45 s. 0 = never. |
+| `GLS_trk_signalType` | Signal Type | LIST | `Both` | global | How they signal. Clackers: bamboo knocked together, and on first sight of you a fast rattle. Shots: one man fires 2 to 5 rounds. Both: either. |
+| `GLS_trk_clackRange` | Clacker Range (m) | SLIDER | `[100, 2000, 800, 0]` | global | How far bamboo clackers carry. |
+| `GLS_trk_clackAnswer` | Clacker Answers | SLIDER | `[0, 1, 0.6, 2]` | global | Chance that another group within reach clacks back a few seconds later. |
+| `GLS_trk_dogRange` | Dog Release Range (m) | SLIDER | `[15, 200, 60, 0]` | global | A tracker dog goes for a player this close: when its group is hunting or knows about him and the dog can see him, or in plain sight a little closer. Within 15 m it always does. |
+| `GLS_trk_dogBarkRange` | Dog Bark Range (m) | SLIDER | `[50, 1000, 300, 0]` | global | How far a tracker dog's barking carries (a growl a third as far). |
+| `GLS_trk_dogMean` | Bloodied Dogs | SLIDER | `[0, 1, 0.5, 2]` | global | Needs GLS Fauna. Chance that a tracker dog comes out bloodied around the neck and muzzle. With GLS Fauna every dog also shows bullet holes when shot. |
+| `GLS_trk_dogBite` | Dog Bite Damage | SLIDER | `[0.05, 1, 0.35, 2]` | global | ACE: wound size of each bite (a stab wound on a limb, mostly the legs). Without ACE a quarter of this as damage. A dog bites every 2 s while it is on you. |
+| `GLS_trk_huntUpdate` | Hunt Update (s) | SLIDER | `[10, 180, 45, 0]` | global | Hunters re-plan where to go this often (or when they reach their mark). Seeing you makes them re-plan at once. |
+| `GLS_trk_huntGuess` | Hunt Guess | SLIDER | `[0, 1, 0.35, 2]` | global | With no sight of you and no fresh sign to follow, hunters guess where you are, off by this share of the distance (at least 80 m, at most 400 m). |
+| `GLS_trk_huntTime` | Hunt Persistence (s) | SLIDER | `[60, 1200, 240, 0]` | global | Hunters who have not seen you for this long give up: they search the area, then go back to patrolling until they make contact again. |
+| `GLS_trk_dynSim` | Dynamic Simulation | CHECKBOX | `true` | global | Spawned groups use dynamic simulation (they freeze when no player is near). Needs dynamic simulation on in the mission. |
+
+---
+
+## gls_trade
+
+
+### GLS Trade > Prices
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trade_margin` | Trader Margin | SLIDER | `[0, 2, 1, 2]` | global | Scales every trader's mood: 0 = traders pay and ask exactly what goods are worth, 1 = as the mood says, 2 = twice as greedy. |
+| `GLS_trade_cigCash` | Cigarettes Are Currency | CHECKBOX | `true` | global | Cigarettes, packs, cartons, notes and cash trade at face value with every trader, whatever it buys or its mood. |
+| `GLS_trade_valCash` | Valuables Are Currency | CHECKBOX | `true` | global | Gold, gems, diamonds and bearer bonds are money: every trader (even a vending machine) takes them at full value. Off: only traders that buy valuables or anything. |
+| `GLS_trade_bmPremium` | Black Market Premium | SLIDER | `[1, 3, 1.5, 2]` | global | The black market pays (and asks) this many times the value of gold, gems, diamonds and bearer bonds. |
+| `GLS_trade_anyItem` | Trade Any Item | CHECKBOX | `true` | global | Items without a set value (other mods, vanilla) trade at a value from their weight and kind. Off: only goods in the value table. |
+| `GLS_trade_otherMul` | Value of Other Items | SLIDER | `[0.1, 3, 1, 2]` | global | Multiplies the weight-and-kind value of items without a set value (a rifle is about 200 cigarettes at 1). |
+
+### GLS Trade > Traders
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trade_range` | Trade Range (m) | SLIDER | `[2, 10, 4, 1]` | global | How close a player must stand to a trader (or another player) to trade. |
+| `GLS_trade_combat` | AI Traders Refuse Under Fire | CHECKBOX | `true` | global | AI traders in combat or fleeing will not trade. |
+
+### GLS Trade > Players
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trade_p2p` | Players Trade With Each Other | CHECKBOX | `true` | global | ACE Interact > Trade on another player: make an offer they can accept or decline. |
+| `GLS_trade_p2pTimeout` | Offer Timeout (s) | SLIDER | `[10, 120, 30, 0]` | global | An offer to another player is withdrawn if not answered in this time. |
+
+### GLS Trade > Intel
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_trade_intelPrice` | Intel Price (cigarettes) | SLIDER | `[5, 500, 60, 0]` | global | What Word on the Trail costs at a Fair trader (mood and margin apply; a pack is 20). |
+| `GLS_trade_intelRadius` | Intel Radius (m) | SLIDER | `[100, 3000, 600, 0]` | global | The trader knows about enemy groups this far from where it stands. |
+| `GLS_trade_intelError` | Intel Accuracy (m) | SLIDER | `[0, 400, 100, 0]` | global | Each reported position is off by up to this much; the map shows a circle of this size. |
+| `GLS_trade_intelLife` | Intel Lasts (min) | SLIDER | `[1, 60, 10, 0]` | global | The map marks fade after this many minutes (real time): the enemy moves on. |
+| `GLS_trade_buyIntel` | Traders Buy Intel | CHECKBOX | `false` | global | Off: traders sell intel items but never pay for them, so recon can't be sold for mangos. On: the Black Market and Fence buy them. |
+| `GLS_trade_intelPlayers` | Intel Reports Enemy Players | CHECKBOX | `false` | global | Off: only AI groups are reported (PvP missions may want this off). |

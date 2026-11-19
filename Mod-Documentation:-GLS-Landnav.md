@@ -58,6 +58,17 @@ The Glass Werks sighting clinometer (`gls_clinometer`, Signals and Navigation fo
 
 It goes away when the map opens or the clinometer leaves your inventory. Settings: **GLS Land Nav > Clinometer**.
 
+## Tally counter
+
+The Glass Werks tally counter (`gls_tally_counter`, Signals and Navigation folder, five in the Land Navigation Kit) is a 4-digit mechanical clicker: black body, chrome finger ring and thumb lever, four number wheels and a knurled reset knob. It goes with the pace count.
+
+- **Clicks with the pace count**: while the Pace Count runs (ACE Self > Pace Count > Start Counting), a carried counter clicks once for every 100 m counted, pace error included, alongside the beads. You hear the click; the counter comes up on screen if **Show on Auto-Click** is on.
+- **ACE Self > Pace Count > Tally Counter**: **Click** (+1, for counting anything else: legs, bounds, men through a gap), **Look** (bring it up or put it away), **Reset (Knob)** (all wheels spin home to 0000).
+- Keybinds (unbound by default, GLS Land Nav): **Tally Counter: Click**, **Tally Counter: Look**.
+- It counts to 9999 and rolls over to 0000. The count is your own and stays when the pace count is reset, the same as the real thing: turn the knob yourself.
+
+Settings: **GLS Land Nav > Tally Counter** (on/off and auto-click for the mission; pop-up, time on screen and position for each player).
+
 ## Signs
 
 Custom-text sign board and plaque under **Glass Assets > Base Signs**: `gls_sign_board` and `gls_sign_plaque`. Type the text in the Eden attributes or edit it in game.
@@ -84,6 +95,7 @@ Dialog `idd` block is 731xx-732xx.
 | `gls_curvimeter`, `item_gls_curvimeter` | Curvimeter (map measurer) and its ground item |
 | `gls_curvimeter_digital`, `item_gls_curvimeter_digital` | Digital curvimeter and its ground item |
 | `gls_clinometer`, `item_gls_clinometer` | Sighting clinometer and its ground item |
+| `gls_tally_counter`, `item_gls_tally_counter` | Tally counter and its ground item |
 
 ## Reference
 

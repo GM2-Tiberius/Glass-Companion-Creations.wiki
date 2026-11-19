@@ -1,0 +1,43 @@
+# Credits
+
+Glass Companion Creations is made by **GM² Glass** and released under the [Arma Public License Share Alike](https://www.bohemia.net/community/licenses/arma-public-license-share-alike). The work of other people that it uses is credited here.
+
+## Textures
+
+| Used in | What | By |
+|---|---|---|
+| `gls_fauna` | Dog textures: the wounded and bloodied looks for the vanilla Alsatian and Fin (`data\dog\`) | **johhnnyjboy** |
+
+## Animations
+
+| Used in | What | By | License |
+|---|---|---|---|
+| `gls_mountain` | Tactical rappel animations, from Advanced Urban Rappelling | Mcruppert / Seth Duda | MIT |
+
+## Sounds
+
+Recordings from [Freesound](https://freesound.org). Every one was edited for the game: cut into single sounds, gated so no background noise is left, faded, and normalized. Some were also slowed, pitched or compressed, as noted. The cutting scripts are in the build kit (`cut_*.py`).
+
+| Used in | Sound | Title | Author | License | Changes |
+|---|---|---|---|---|---|
+| `gls_fauna` (crossbow) | Shot, reload | [SFX_Bow_&_Arrow_Attacks](https://freesound.org/s/717823/) | Marcus Dellicompagni (PoundSoundUK) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Release cut; draw slowed to 0.62x and pitched down 10 % |
+| `gls_signals` | Lip whistle | [whistle.wav](https://freesound.org/s/39548/) | THE_bizniss | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | Cut into short, double, triple and long blasts |
+| `gls_signals` | "Hey, Over Here" lure | [Wolf Whistle](https://freesound.org/s/320150/) | Ashe Kirk / Owlish Media (OwlStorm) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cut |
+| `gls_tracker` | Dog growls | [Medium Dog Growl.wav](https://freesound.org/s/246227/) | lukofinc | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cut, high-passed |
+| `gls_signals`, `gls_landnav` | Pea (coach) whistle | [coach_whistle_35_long](https://freesound.org/s/495367/) | kirkpatrick.live (kylekirkpatrick) | **check license** | Cut |
+| `gls_signals` | Alarm gong (bronze) | [gong2_96khz24bit](https://freesound.org/s/194433/) | psuess | **check license** | Cut |
+| `gls_signals` | Alarm gong (shell casing) | [pot gong](https://freesound.org/s/679051/) | komitwav | **check license** | Cut, compressed and driven louder |
+| `gls_tracker` | Tracker dog barks, voice A | [dog barking](https://freesound.org/s/653306/) | monster_1999_kyle | **check license** | Cut, high-passed |
+| `gls_tracker` | Tracker dog barks, voice B | [german shepherd](https://freesound.org/s/431354/) | reg7783 | **check license** | Cut, high-passed |
+
+Recordings from other sources:
+
+| Used in | Sound | Source |
+|---|---|---|
+| `gls_signals`, `gls_tracker` | Bamboo clappers and clackers | **add source** |
+| `gls_signals` | Cricket clicker | **add source** |
+| `gls_signals` | Bugle calls (German army signal calls) | **add source** |
+
+## AI disclosure
+
+Code, configs, models, textures, sounds and documentation were made with Anthropic's Claude from GM² Glass's designs, and tested in game before release. Some icons were made with ChatGPT.

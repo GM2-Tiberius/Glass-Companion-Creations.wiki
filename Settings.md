@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**637 settings across 16 addons.**
+**644 settings across 16 addons.**
 
 ## Master switches
 
@@ -48,7 +48,7 @@ while the master is on.
 | `gls_medical` | 32 | Drugs, Hallucinations, Medical Era, Vices, Vices: AI |
 | `gls_recondo` | 83 | Hearing Loss, Stop and Listen, Stop and Listen: Friendly Echoes, Stop and Listen: Scent, Stop and Listen: Signatures, Wildlife: Jungle Goes Quiet, Wildlife: Snakes, Wildlife: Startled Birds |
 | `gls_cbrn` | 71 | CS Gas, Radiation, Radiation Medical, SADM, SADM Effects |
-| `gls_landnav` | 7 | Course, Pace Count |
+| `gls_landnav` | 14 | Course, Map Measuring, Pace Count |
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
@@ -462,6 +462,18 @@ while the master is on.
 | `GLS_ln_legMin` | Leg Distance Min (m) | SLIDER | `[100, 2000, 300, 0]` | global | Shortest distance between consecutive points in a lane (start = station). |
 | `GLS_ln_radius` | Default Course Radius (m) | SLIDER | `[300, 5000, 1500, 0]` | global | Field radius around the station when no area marker is given. |
 | `GLS_ln_spacing` | Min Post Spacing (m) | SLIDER | `[20, 300, 75, 0]` | global | No two posts (lane or decoy) closer than this. |
+
+### GLS Land Nav > Map Measuring
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_ln_measureOn` | Map Measuring | CHECKBOX | `true` | global | Paper Strip and Curvimeter buttons on the map. |
+| `GLS_ln_stripNeedsMap` | Paper Strip Needs a Map | CHECKBOX | `true` | global | The strip only works with a map in the map slot. |
+| `GLS_ln_stripError` | Paper Strip Error (%) | SLIDER | `[0, 10, 3, 1]` | global | How far off each leg can be; errors partly cancel over many legs. |
+| `GLS_ln_curviError` | Curvimeter Error (%) | SLIDER | `[0, 5, 1, 1]` | global | One error per measurement. |
+| `GLS_ln_measureRound` | Reading Rounded To | LIST | Tool default | global | Tool default (strip 25 m, curvimeter 10 m), 10, 50 or 100 m. |
+| `GLS_ln_stripColor` | Paper Strip Line Color | COLOR | dark gray | client | |
+| `GLS_ln_curviColor` | Curvimeter Line Color | COLOR | red | client | |
 
 ### GLS Land Nav > Pace Count
 

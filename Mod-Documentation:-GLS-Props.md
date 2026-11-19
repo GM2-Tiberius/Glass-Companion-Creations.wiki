@@ -52,6 +52,8 @@ How to write a book: [making-a-book.md](How-to-Write-a-Book-in-my-Framework).
 
 ## Contraband
 
+Single cash notes (`gls_cash_note_*`: US $1, MPC $1, EUR 5, CHF 10, RUB 100, CNY 10, COP 5,000; weightless, each about a pack of cigarettes in trade; models and textures from `gls_props_src/build_notes.py`), each also placeable on the ground (`item_gls_cash_note_*`).
+
 Cigarette and liquor cases, cash briefcases, gold bar stacks, drug pallets, kilo suitcases, bale stacks and a cutting table, under **Glass Assets** contraband subcategories. Containers can show their real contents and swap between open and closed states.
 
 ## Nightingale firefight simulator
@@ -79,3 +81,16 @@ Props that players can rearrange have ACE drag, carry and cargo set, and anythin
 ## Reference
 
 [Classnames](Classnames#gls_props) - [Functions](Functions#gls_props) - [Settings](Settings#gls_props) - [Modules](Modules#gls_props) - [Eden attributes](3Den-Attributes#gls_props) - [ACE menus](Ace-Menus#gls_props)
+
+## Arsenal folders
+
+GLS folders on the ACE Arsenal right panel (`gls_arsenalTab`; magazines carry `ACE_asItem = 1` so ACE lists them as items). Never also `ACE_isFieldRationItem`: one sort per item.
+
+| Folder | Items |
+|---|---|
+| Intel and Contraband (`gls_intel`) | every intel item (`gls_intel_*`), documents (`gls_doc_*`), drugs (`gls_drug_*`), cash stacks and bricks (`gls_cash_stack_*`, `gls_cash_brick_*`), valuables (`gls_val_*`), forged documents (`gls_bm_documents`) |
+| Personal Effects (`gls_personal`) | every lighter (`gls_lighter_*`), Glass cigarettes (`gls_cigs_glass_20`, `gls_cigs_glass_5`), the "Love, Dad" photo (`gls_photo_dad`), the Recon Team Leader's Handbook (`gls_book_rtlh`), the Sedang bracelet (`gls_bracelet`) |
+| Provisions and Barter (`gls_barter`) | cigarette brands (`gls_cigs_<brand>_20`, `_5`), the carton (`gls_bm_cigs`), black-market liquor (`gls_bm_gin`, `gls_bm_whisky`, `gls_bm_rum`, `gls_bm_vodka`), single cash notes (`gls_cash_note_<usd|mpc|eur|chf|rub|cny|cop>`) |
+| Fieldcraft (`gls_fieldcraft`) | sensors and the receiver (`gls_sensor_turd`, `gls_sensor_minisid`, `gls_sensor_relay`, `gls_sensor_receiver`) |
+
+`gls_props_src/build_items.py` writes these tags for the lighters and packs; the bracelet, book, sensors, intel, documents and contraband are tagged in the hand-written configs.

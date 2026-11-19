@@ -53,7 +53,7 @@ The Glass Werks sighting clinometer (`gls_clinometer`, Signals and Navigation fo
 
 - Left scale: **degrees**, for everyone.
 - Right scale: **percent grade** (civilian, the default) or **mils**, 6400 to the circle (military). **Percent / Mils** in the menu, the MODE keybind or the **Clinometer Right Scale** setting switches it.
-- The card swims a little in your hand (**Hand Wobble**): least prone, more crouched, a lot walking. **Show Numbers** adds an exact readout under the eyepiece if the mission wants it.
+- **Show Numbers** (a mission setting) adds an exact readout under the eyepiece.
 - Height of a thing at a known distance: distance x tan(angle). At 100 m, 20 percent is 20 m.
 
 It goes away when the map opens or the clinometer leaves your inventory. Settings: **GLS Land Nav > Clinometer**.

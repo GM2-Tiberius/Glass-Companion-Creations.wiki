@@ -5,7 +5,7 @@ Addons for MACV-SOG era Arma 3, built under the GLS tag (Glass). Everything here
 than `remoteExec`, and anything that runs over a session uses `serverTime` so heavy time acceleration
 does not break it.
 
-**15 addons - 2523 classes, 713 functions, 532 CBA settings, 19 Eden/Zeus modules.**
+**19 addons - 2618 classes, 790 functions, 619 CBA settings, 22 Eden/Zeus modules.**
 
 ## The addons
 
@@ -25,6 +25,10 @@ does not break it.
 | **`gls_mountain`** | Mountaineering: rappel, climb and fast rope on ropes that stay rigged; 20 ft rappel wall and 40 ft tower, eyebolt anchors, edge rigging, cargo nets, fast rope from any slow helicopter, tactical mode with Step In. | 228 | 37 | 23 | [guide](Mod-Documentation:-GLS-Mountain) |
 | **`gls_fishing`** | Fishing: branch pole, spincast and fly rods, 92 fish, junk and lost grenades, a Fish Population module, blast fishing, dynamite and an illustrated field guide. | 220 | 33 | 42 | [guide](Mod-Documentation:-GLS-Fishing) |
 | **`gls_sustain`** | Food, water, cooking, foraging and hunting as stamina buffs (never penalties): five cookers, Flint and Steel campfires, a packable propane grill, water containers, beverages with buzz and crash, poison, skinning game, a food meter and the Wild Food guide. | 215 | 67 | 65 | [guide](Mod-Documentation:-GLS-Sustain) |
+| **`gls_fauna`** | Wildlife and the Montagnard crossbow: deer, gazelle, boar and ibex that graze, bed down and bolt; tigers, cougars and black panthers that stalk and charge; wounded and bloodied dogs; an Animal Population module; a silent crossbow with bolts that stick and can be recovered. | 76 | 34 | 41 | [guide](Mod-Documentation:-GLS-Fauna), [crossbow](Mod-Documentation:-GLS-Fauna,-Montagnard-Crossbow) |
+| **`gls_fauna_ace`** | ACE compatibility for gls_fauna: no ACE medical points on animals. Skipped automatically without ACE. | 0 | 0 | 0 | [guide](Mod-Documentation:-GLS-Fauna) |
+| **`gls_tracker`** | Sign and trackers: footprints that age and wash out, Read Sign and Brush Out, a Tracker Area module whose hunters follow sign, signal with bamboo clackers and bring dogs. | 14 | 21 | 33 | [guide](Mod-Documentation:-GLS-Tracker) |
+| **`gls_trade`** | Trade and barter: a Trader module for any AI or object, a market stall, trade cart and vending machine for Eden and Zeus, player to player offers, prices in cigarettes with trader mood, and intel for sale. | 5 | 22 | 13 | [guide](Mod-Documentation:-GLS-Trade) |
 | **`gls_markers`** | APP-6 map marker set under "Advanced Markers". Pure config addon - no scripts, no locality cost. | 35 | 0 | 0 | [guide](Mod-Documentation:-GLS-Markers) |
 
 ## Start here
@@ -61,6 +65,10 @@ and `gls_markers` do not need ACE at all.
 | `gls_travel` | yes | common, interact_menu, interaction | - | no |
 | `gls_mountain` | yes | arsenal, common, interact_menu, interaction | - | no |
 | `gls_markers` | no | - | - | no |
+| `gls_fauna` | yes | arsenal, interact_menu, interaction (medical optional) | - | no |
+| `gls_fauna_ace` | yes | interaction, medical_gui | `gls_fauna` | no |
+| `gls_tracker` | yes | optional: interact_menu, interaction, medical | - | no |
+| `gls_trade` | yes | interact_menu, interaction | - | no |
 | `gls_fishing` | yes | arsenal, cargo, common, dragging, interact_menu, interaction | - | no |
 | `gls_sustain` | yes | arsenal, common, interact_menu, interaction | - | no |
 
@@ -71,6 +79,8 @@ Notes
   nothing when SOG Prairie Fire is absent.
 - `gls_support` uses `gls_mountain` for fast rope insertions when it is loaded, and falls back to its own rope otherwise.
 - `gls_fishing` and `gls_sustain` work alone and together: fish are cleaned and cooked with `gls_sustain`, the two field guides are read with `gls_props`, and `gls_medical` stimulants show on the `gls_sustain` meter. None of these is a hard dependency.
+- `gls_fauna`, `gls_tracker`, `gls_trade` and `gls_sustain` work alone and together: game is skinned and butchered with `gls_sustain` (and gives back crossbow bolts), meat, skins and fish sell through `gls_trade`, tracker dogs use the `gls_fauna` dog looks. None is a hard dependency.
+- `gls_crossbow` is retired: the crossbow is inside `gls_fauna`, classnames unchanged. Delete the old `gls_crossbow.pbo`.
 - `gls_support` replaces SOG Prairie Fire's radio support and does **not** require SOG to work.
 - `gls_extract` is retired. `gls_support` contains it, classnames and functions unchanged. Do not load both.
 - `GLS_csgas`, `gls_vs17_panels` and `GLS_VS17_*` are retired the same way, merged into `gls_cbrn` and
@@ -89,6 +99,8 @@ Notes
 
 ## Third-party content
 
+- `gls_fauna` dog textures are by **johhnnyjboy**.
+- Sounds from Freesound (crossbow, whistles, gongs, dog barks and growls) are credited with title, author, link and license in [docs/CREDITS.md](Credits).
 - `gls_mountain` ships the Advanced Urban Rappelling animations (Mcruppert / Seth Duda, MIT license), renamed `gls_rope_*`; the license is in `gls_mountain\anims\LICENSE_AUR.txt` and the Workshop page credits them.
 
 ## Conventions worth knowing before you script against these
@@ -100,4 +112,3 @@ Notes
   `gls_breach_charge` (the magazine) and `item_gls_breach_charge` (the ground object). The inventory
   tables list both.
 - Settings marked **global** are decided by the server and pushed to clients. A client cannot override them.
-

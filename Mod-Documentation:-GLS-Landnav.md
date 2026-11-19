@@ -40,7 +40,8 @@ A separate mode using stakes (`gls_pacestake`): a measured course for calibratin
 Two tools for measuring a route along a road, trail or stream. With the map open: **ACE Self > Map Measuring**. You measure on the map itself; each tool also shows as a fixed-size gadget on the screen, the way ACE shows its map compass. One tool is in hand at a time (the other stays on screen). Readings are never exact: that is the point of the exercise.
 
 - **Paper Strip** (field expedient, anyone with a map): **Paper Strip: Measure**, then click the start of the route and each bend after it. A faint line runs from your last tick to the mouse and the gadget already shows what the next leg adds, so you see the click before you make it. The strip along the bottom of the screen gets a pencil tick per bend and shows the length. Backspace takes a tick back, Enter (or **Done**) stops, Delete wipes. Each leg can be off by up to 3% by default; the errors partly cancel over many legs. Reads to 25 m.
-- **Curvimeter** (`gls_curvimeter`, Signals and Navigation folder, five in the Land Navigation Kit): **Curvimeter: Use**, then hold the left mouse button and trace the route; let go and press again to carry on. The dial at the right edge of the screen turns as you trace (one turn = 5 km) with the reading under it. One error per measurement, about 1% by default. Reads to 10 m. **Reset to Zero** (or Delete) starts over. Drag the dial to move it out of the way (the spot is kept in your profile); **Curvimeter Dial Position** in the settings picks a corner and puts it back.
+- **Curvimeter** (`gls_curvimeter`, the Glass Werks Map Measure: chrome bezel, black dial; Signals and Navigation folder, five in the Land Navigation Kit): **Curvimeter: Use**, then hold the left mouse button and trace the route; let go and press again to carry on. The dial at the right edge of the screen turns as you trace (one turn = 5 km) with the reading under it. One error per measurement, about 1% by default. Reads to 10 m. **Reset to Zero** (or Delete) starts over. Drag the dial to move it out of the way (the spot is kept in your profile); **Curvimeter Dial Position** in the settings picks a corner and puts it back.
+- **Digital Curvimeter** (`gls_curvimeter_digital`, the Glass Werks Digital Map Measure): **Digital Curvimeter: Use**. Measures the same way; the gadget is a black body with red LED digits. Click **MODE** on it to switch between meters and kilometers (remembered in your profile) and **RESET** to zero it. Not in the Land Navigation Kit (it is the period kit); get it from the arsenal.
 
 Shift and Ctrl clicks stay the map's own (waypoints, vanilla line drawing). Everything is local: nobody else sees your tools or lines. Settings: **GLS Land Nav > Map Measuring**.
 
@@ -68,6 +69,7 @@ Dialog `idd` block is 731xx-732xx.
 | `gls_sign_board`, `gls_sign_plaque` | custom-text signs |
 | `gls_beads_<cord>_<bead>` | 36 pace bead variants |
 | `gls_curvimeter`, `item_gls_curvimeter` | Curvimeter (map measurer) and its ground item |
+| `gls_curvimeter_digital`, `item_gls_curvimeter_digital` | Digital curvimeter and its ground item |
 
 ## Reference
 

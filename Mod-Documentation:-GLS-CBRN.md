@@ -4,6 +4,7 @@ Chemical, radiological and nuclear threats with real protective gear and real co
 
 - 80 classes, 64 functions, 71 CBA settings, 1 module
 - Needs CBA and a lot of ACE: `ace_common`, `ace_medical`, `ace_medical_treatment`, `ace_medical_gui`, `ace_interaction`, `ace_interact_menu`, `ace_dragging`, `ace_cargo`, `ace_arsenal`
+- With **ACE No Medical** (no `ace_medical`) Arma skips this addon quietly (`skipWhenMissingDependencies`): no error, and none of it loads. Missions that place its classes will report them missing.
 - Absorbed the retired `GLS_csgas` addon; classnames, function names and setting variables are unchanged, and the settings now live under **GLS CBRN**
 
 ## CS gas

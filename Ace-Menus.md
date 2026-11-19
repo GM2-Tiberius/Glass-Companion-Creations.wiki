@@ -207,6 +207,10 @@ Where GLS content shows up in the ACE interaction menus. Self-interaction is the
 | Reset Count (`gls_beadsreset`) | self | `(missionNamespace getVariable ['GLS_beads_state', 'off']) != 'off'` | `[_player] call GLS_fnc_beadsReset` |
 | Start Counting (`gls_beadsstart`) | self | `(missionNamespace getVariable ['GLS_beads_state', 'off']) == 'off'` | `[_player, 'start'] call GLS_fnc_beadsSetState` |
 | Stop Counting (`gls_beadsstop`) | self | `(missionNamespace getVariable ['GLS_beads_state', 'off']) == 'running'` | `[_player, 'stop'] call GLS_fnc_beadsSetState` |
+| Tally Counter (`gls_tally`) | self, under Pace Count | `['can'] call GLS_fnc_tallyUse` | `['look'] call GLS_fnc_tallyUse` |
+| Click (`gls_tally_click`) | self, under Tally Counter | `true` | `['click'] call GLS_fnc_tallyUse` |
+| Look (`gls_tally_look`) | self, under Tally Counter | `true` | `['look'] call GLS_fnc_tallyUse` |
+| Reset (Knob) (`gls_tally_reset`) | self, under Tally Counter | `(missionNamespace getVariable ['GLS_ln_tallyN', 0]) > 0` | `['reset'] call GLS_fnc_tallyUse` |
 
 
 ---

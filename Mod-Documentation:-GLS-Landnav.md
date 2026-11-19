@@ -37,12 +37,12 @@ A separate mode using stakes (`gls_pacestake`): a measured course for calibratin
 
 ## Measuring on the map
 
-Two tools for measuring a route along a road, trail or stream, used like ACE's Map Tools: with the map open, **ACE Self > Map Measuring**. They lie on the map at their real size for the mission's map scale (1:50,000 by default, where the curvimeter is about 4 km long), and you push them around with the mouse. Readings are never exact: that is the point of the exercise.
+Two tools for measuring a route along a road, trail or stream. With the map open: **ACE Self > Map Measuring**. You measure on the map itself; each tool also shows as a fixed-size gadget on the screen, the way ACE shows its map compass. One tool is in hand at a time (the other stays on screen). Readings are never exact: that is the point of the exercise.
 
-- **Paper Strip** (field expedient, anyone with a map): **Lay It Out**, then click the start of the route. Every click is a tick: the strip swings on its last tick toward the mouse, the way you pivot a strip of paper at each bend, and the earlier ticks ride along on it. Backspace takes a tick back, Enter (or **Done Ticking**) stops. Drag the strip to move it, Alt + drag to turn it: lay it along a scale bar or the grid squares and count, or read the length written at the last tick if the mission shows it. Each leg can be off by up to 3% by default; the errors partly cancel over many legs. **New Measurement** wipes the ticks.
-- **Curvimeter** (`gls_curvimeter`, Signals and Navigation folder, five in the Land Navigation Kit): **Take Out**, grab the wheel and roll it along the route: the needle runs (one turn = 50 km) and the reading shows beside the dial. Grab the dial or nose to move it without rolling, Alt + drag to turn it. Lift and set it down again to carry on. One error per measurement, about 1% by default. **Reset to Zero** starts over.
+- **Paper Strip** (field expedient, anyone with a map): **Paper Strip: Measure**, then click the start of the route and each bend after it. A faint line runs from your last tick to the mouse and the gadget already shows what the next leg adds, so you see the click before you make it. The strip along the bottom of the screen gets a pencil tick per bend and shows the length. Backspace takes a tick back, Enter (or **Done**) stops, Delete wipes. Each leg can be off by up to 3% by default; the errors partly cancel over many legs. Reads to 25 m.
+- **Curvimeter** (`gls_curvimeter`, Signals and Navigation folder, five in the Land Navigation Kit): **Curvimeter: Use**, then hold the left mouse button and trace the route; let go and press again to carry on. The dial at the right edge of the screen turns as you trace (one turn = 5 km) with the reading under it. One error per measurement, about 1% by default. Reads to 10 m. **Reset to Zero** (or Delete) starts over.
 
-Delete wipes both. Shift and Ctrl clicks stay the map's own (waypoints, vanilla line drawing). Everything is local: nobody else sees your tools or lines. Settings: **GLS Land Nav > Map Measuring**.
+Shift and Ctrl clicks stay the map's own (waypoints, vanilla line drawing). Everything is local: nobody else sees your tools or lines. Settings: **GLS Land Nav > Map Measuring**.
 
 ## Signs
 

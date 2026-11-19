@@ -63,6 +63,13 @@ class Extended_PreInit_EventHandlers {
 };
 ```
 
+**Every addon has a Master Switch** (Nov 2026): `GLS_<addon>_master`, CHECKBOX, global, default on, needs restart,
+registered with no sub-category so CBA lists it first. Off, it stops the addon's postInit functions, module functions,
+object init / XEH handlers and every ACE action condition in config. preInit listeners, settings, arsenal folders and
+3DEN handlers stay. `gls_model_kit/tools/add_master_switch.py <Mods>` adds and gates all of it and is safe to re-run:
+run it after adding new postInit functions, modules or ACE actions. Scripted ACE actions made in a gated postInit are
+covered by the gate; ones made anywhere else need the check by hand.
+
 **Textures** that change often or differ per player are drawn locally by each client (`setObjectTexture`, never the Global variant) from public variables or a JIP event; the dedicated server skips drawing entirely. A texture set rarely, like sign text, may instead be set by the server with the Global commands one frame after the object exists.
 
 **Time that runs over a session** uses `serverTime`, not game time.

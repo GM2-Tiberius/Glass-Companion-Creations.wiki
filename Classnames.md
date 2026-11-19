@@ -128,6 +128,13 @@ These are the classes the engine advertises to Zeus and the editor.
 - `item_gls_cash_brick_cny`
 - `item_gls_cash_brick_chf`
 - `item_gls_cash_brick_mpc`
+- `item_gls_cash_note_usd`
+- `item_gls_cash_note_mpc`
+- `item_gls_cash_note_eur`
+- `item_gls_cash_note_chf`
+- `item_gls_cash_note_rub`
+- `item_gls_cash_note_cny`
+- `item_gls_cash_note_cop`
 - `gls_drug_suitcase`
 - `gls_drug_suitcase_open`
 - `gls_cash_briefcase`
@@ -230,6 +237,13 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | CA_Magazine | 2 |  |
 | `gls_cash_brick_eur` | Cash Brick (Euros) | CA_Magazine | 2 |  |
 | `gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | CA_Magazine | 2 |  |
+| `gls_cash_note_usd` | Cash Note (US Dollars, $1) | CA_Magazine | 2 |  |
+| `gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | CA_Magazine | 2 |  |
+| `gls_cash_note_eur` | Cash Note (Euros, EUR 5) | CA_Magazine | 2 |  |
+| `gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | CA_Magazine | 2 |  |
+| `gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | CA_Magazine | 2 |  |
+| `gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | CA_Magazine | 2 |  |
+| `gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | CA_Magazine | 2 |  |
 | `gls_cash_brick_rub` | Cash Brick (Russian Rubles) | CA_Magazine | 2 |  |
 | `gls_cash_brick_usd` | Cash Brick (US Dollars) | CA_Magazine | 2 |  |
 | `gls_cash_stack_chf` | Cash Stack (Swiss Francs) | CA_Magazine | 2 |  |
@@ -394,6 +408,13 @@ These are the classes the engine advertises to Zeus and the editor.
 | `item_gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_eur` | Cash Brick (Euros) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_usd` | Cash Note (US Dollars, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_eur` | Cash Note (Euros, EUR 5) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_rub` | Cash Brick (Russian Rubles) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_usd` | Cash Brick (US Dollars) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_stack_chf` | Cash Stack (Swiss Francs) | Item_Base_F | 2 | gls_subcat_contra_cash |

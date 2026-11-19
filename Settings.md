@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**644 settings across 16 addons.**
+**647 settings across 16 addons.**
 
 ## Master switches
 
@@ -48,7 +48,7 @@ while the master is on.
 | `gls_medical` | 32 | Drugs, Hallucinations, Medical Era, Vices, Vices: AI |
 | `gls_recondo` | 83 | Hearing Loss, Stop and Listen, Stop and Listen: Friendly Echoes, Stop and Listen: Scent, Stop and Listen: Signatures, Wildlife: Jungle Goes Quiet, Wildlife: Snakes, Wildlife: Startled Birds |
 | `gls_cbrn` | 71 | CS Gas, Radiation, Radiation Medical, SADM, SADM Effects |
-| `gls_landnav` | 14 | Course, Map Measuring, Pace Count |
+| `gls_landnav` | 17 | Course, Map Measuring, Pace Count |
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
@@ -467,13 +467,16 @@ while the master is on.
 
 | Variable | Title | Type | Default | Scope | Notes |
 |---|---|---|---|---|---|
-| `GLS_ln_measureOn` | Map Measuring | CHECKBOX | `true` | global | Paper Strip and Curvimeter buttons on the map. |
+| `GLS_ln_measureOn` | Map Measuring | CHECKBOX | `true` | global | Paper Strip and Curvimeter on the map (ACE Self while the map is open > Map Measuring). |
 | `GLS_ln_stripNeedsMap` | Paper Strip Needs a Map | CHECKBOX | `true` | global | The strip only works with a map in the map slot. |
 | `GLS_ln_stripError` | Paper Strip Error (%) | SLIDER | `[0, 10, 3, 1]` | global | How far off each leg can be; errors partly cancel over many legs. |
 | `GLS_ln_curviError` | Curvimeter Error (%) | SLIDER | `[0, 5, 1, 1]` | global | One error per measurement. |
 | `GLS_ln_measureRound` | Reading Rounded To | LIST | Tool default | global | Tool default (strip 25 m, curvimeter 10 m), 10, 50 or 100 m. |
-| `GLS_ln_stripColor` | Paper Strip Line Color | COLOR | dark gray | client | |
-| `GLS_ln_curviColor` | Curvimeter Line Color | COLOR | red | client | |
+| `GLS_ln_mapScale` | Map Scale | LIST | 1:50,000 | global | The sheet the tools are drawn against (1:25,000, 1:50,000, 1:100,000); they keep their real size. |
+| `GLS_ln_stripTotal` | Show Paper Strip Length | CHECKBOX | `true` | global | Off: read the strip against a scale bar or the grid, as in the field. |
+| `GLS_ln_showRoute` | Show Measured Route | CHECKBOX | `true` | client | Faint pencil line along what you measured. |
+| `GLS_ln_stripColor` | Pencil Line Color | COLOR | dark gray | client | |
+| `GLS_ln_curviColor` | Curvimeter Trace Color | COLOR | red | client | |
 
 ### GLS Land Nav > Pace Count
 

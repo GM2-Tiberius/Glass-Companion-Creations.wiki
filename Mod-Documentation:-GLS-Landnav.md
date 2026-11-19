@@ -35,6 +35,15 @@ By default only an instructor can run the course; `GLS_ln_anyoneSetup` opens it 
 
 A separate mode using stakes (`gls_pacestake`): a measured course for calibrating a pace count rather than navigating between points.
 
+## Measuring on the map
+
+Two ways to measure a route along a road, trail or stream on the main map, both from buttons on the left edge of the map screen. Readings are never exact: that is the point of the exercise.
+
+- **Paper Strip** (field expedient, anyone with a map): click each bend of the route to tick the strip. Every leg is a straight line, so a winding road reads short unless you tick the bends. Each leg can be off by up to the **Paper Strip Error** (3% by default); the errors partly cancel over many legs. Backspace takes the last tick back. Reads to 25 m.
+- **Curvimeter** (`gls_curvimeter`, Signals and Navigation folder, five in the Land Navigation Kit): hold the left mouse button and roll it along the route; lift it and set it down again to carry on. One error per measurement, about 1% by default. Reads to 10 m.
+
+**Clear** (or Delete) wipes both. Shift, Ctrl and Alt clicks stay the map's own (waypoints, vanilla line drawing). Everything is local: nobody else sees your lines. Settings: **GLS Land Nav > Map Measuring**.
+
 ## Signs
 
 Custom-text sign board and plaque under **Glass Assets > Base Signs**: `gls_sign_board` and `gls_sign_plaque`. Type the text in the Eden attributes or edit it in game.
@@ -45,7 +54,7 @@ Custom-text sign board and plaque under **Glass Assets > Base Signs**: `gls_sign
 
 The station and grading run on the server; student records live there, keyed by UID. Course start and turn-in go through CBA target events, so the client is told what to strip and issue rather than deciding for itself. Point marker and stake text is set by the server with the Global commands one frame after the object exists.
 
-Dialog `idd` block is 731xx-732xx.
+Dialog `idd` block is 731xx-732xx. The map measuring buttons use idc 73220-73224 on the main map display (12).
 
 ## Key classnames
 
@@ -58,6 +67,7 @@ Dialog `idd` block is 731xx-732xx.
 | `gls_pacerock` | Pace Rock |
 | `gls_sign_board`, `gls_sign_plaque` | custom-text signs |
 | `gls_beads_<cord>_<bead>` | 36 pace bead variants |
+| `gls_curvimeter`, `item_gls_curvimeter` | Curvimeter (map measurer) and its ground item |
 
 ## Reference
 

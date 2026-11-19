@@ -4,6 +4,7 @@ Period medical gear for ACE medical, field pharmacology with real onset and cras
 
 - 116 classes, 38 functions, 32 CBA settings, 1 module
 - Needs CBA (including `cba_keybinding`) and ACE (`ace_medical`, `ace_medical_treatment`, `ace_medical_status`, `ace_interaction`, `ace_interact_menu`, `ace_captives`, `ace_arsenal`)
+- With **ACE No Medical** (no `ace_medical`) Arma skips this addon quietly (`skipWhenMissingDependencies`): no error, and none of it loads. Missions that place its classes will report them missing.
 
 ## Period medical items
 

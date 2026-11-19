@@ -493,6 +493,13 @@ Use this when you want a classname to paste into `createVehicle`, an arsenal whi
 | `gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | 2 |
 | `gls_cash_brick_eur` | Cash Brick (Euros) | 2 |
 | `gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | 2 |
+| `gls_cash_note_usd` | Cash Note (US Dollars, $1) | 2 |
+| `gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | 2 |
+| `gls_cash_note_eur` | Cash Note (Euros, EUR 5) | 2 |
+| `gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | 2 |
+| `gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | 2 |
+| `gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | 2 |
+| `gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | 2 |
 | `gls_cash_brick_rub` | Cash Brick (Russian Rubles) | 2 |
 | `gls_cash_brick_usd` | Cash Brick (US Dollars) | 2 |
 | `gls_cash_stack_chf` | Cash Stack (Swiss Francs) | 2 |
@@ -643,6 +650,13 @@ Use this when you want a classname to paste into `createVehicle`, an arsenal whi
 | `item_gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | 2 |
 | `item_gls_cash_brick_eur` | Cash Brick (Euros) | 2 |
 | `item_gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | 2 |
+| `item_gls_cash_note_usd` | Cash Note (US Dollars, $1) | 2 |
+| `item_gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | 2 |
+| `item_gls_cash_note_eur` | Cash Note (Euros, EUR 5) | 2 |
+| `item_gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | 2 |
+| `item_gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | 2 |
+| `item_gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | 2 |
+| `item_gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | 2 |
 | `item_gls_cash_brick_rub` | Cash Brick (Russian Rubles) | 2 |
 | `item_gls_cash_brick_usd` | Cash Brick (US Dollars) | 2 |
 | `item_gls_cash_stack_chf` | Cash Stack (Swiss Francs) | 2 |

@@ -15,7 +15,7 @@ Arma is case sensitive. Classnames are lowercase unless the table says otherwise
 | `gls_medical` | 116 | [inventory](#gls_medical) |
 | `gls_recondo` | 7 | [inventory](#gls_recondo) |
 | `gls_cbrn` | 80 | [inventory](#gls_cbrn) |
-| `gls_landnav` | 148 | [inventory](#gls_landnav) |
+| `gls_landnav` | 150 | [inventory](#gls_landnav) |
 | `gls_armory` | 478 | [inventory](#gls_armory) |
 | `gls_briefing` | 262 | [inventory](#gls_briefing) |
 | `gls_support` | 110 | [inventory](#gls_support) |
@@ -1901,13 +1901,14 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 These are the classes the engine advertises to Zeus and the editor.
 
-<details><summary><code>units[]</code> - 43 entries</summary>
+<details><summary><code>units[]</code> - 44 entries</summary>
 
 - `gls_pacerock`
 - `gls_lnkit`
 - `item_gls_curvimeter`
 - `item_gls_curvimeter_digital`
 - `item_gls_clinometer`
+- `item_gls_tally_counter`
 - `gls_lnpoint`
 - `gls_sign_board`
 - `gls_sign_plaque`
@@ -1952,11 +1953,12 @@ These are the classes the engine advertises to Zeus and the editor.
 
 </details>
 
-<details><summary><code>weapons[]</code> - 36 entries</summary>
+<details><summary><code>weapons[]</code> - 37 entries</summary>
 
 - `gls_curvimeter`
 - `gls_curvimeter_digital`
 - `gls_clinometer`
+- `gls_tally_counter`
 - `gls_beads_od_black`
 - `gls_beads_od_steel`
 - `gls_beads_od_glow`
@@ -2007,6 +2009,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `item_gls_curvimeter` | Curvimeter | Item_Base_F | 2 | gls_subcat_logistics |
 | `item_gls_curvimeter_digital` | Curvimeter (Digital) | item_gls_curvimeter | 2 | gls_subcat_logistics |
 | `item_gls_clinometer` | Clinometer | item_gls_curvimeter | 2 | gls_subcat_logistics |
+| `item_gls_tally_counter` | Tally Counter | item_gls_curvimeter | 2 | gls_subcat_logistics |
 | `gls_lnpoint` | Land Nav Point Marker | NonStrategic | 2 | gls_subcat_signs |
 | `gls_modulelnstation` | Land Nav Station | Module_F | 2 |  |
 | `gls_pacerock` | Pace Rock | ThingX | 2 | gls_subcat_logistics |
@@ -2160,6 +2163,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_curvimeter` | Curvimeter | ACE_ItemCore | 2 |  |
 | `gls_curvimeter_digital` | Curvimeter (Digital) | gls_curvimeter | 2 |  |
 | `gls_clinometer` | Clinometer | ACE_ItemCore | 2 |  |
+| `gls_tally_counter` | Tally Counter | ACE_ItemCore | 2 |  |
 | `gls_beads_od_black` | Ranger Beads (OD Green / Black) | gls_beads_base | 2 |  |
 | `gls_beads_od_glow` | Ranger Beads (OD Green / Glow) | gls_beads_base | 2 |  |
 | `gls_beads_od_red` | Ranger Beads (OD Green / Red) | gls_beads_base | 2 |  |

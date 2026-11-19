@@ -105,7 +105,7 @@ Five drinks in ten minutes cuts you off, with a word from the safety briefing. E
 
 ## The meter
 
-A small meter (bottom left by default) with three bars: the food boost, hydration, and a third bar for the beverage state - blue while buzzed (minutes left) or drinking (drinks out of five), red while crashing or hung over. **GLS Medical stimulants** (Green Hornets, Benzedrine, Pervitin, Modafinil, Captagon) show on that same bar: "..." while it kicks in, blue through the high, red through the crash. GLS Medical still runs their effects; the meter only shows them. Position, size and when it shows are each player's own settings.
+A small meter (bottom left by default) with three bars: the food boost, hydration, and a third bar for the beverage state - blue while buzzed (minutes left) or drinking (drinks out of five), red while crashing or hung over. **GLS Medical stimulants** (Green Hornets, Benzedrine, Pervitin, Modafinil, Captagon) show on that same bar: "..." while it kicks in, blue through the high, red through the crash. GLS Medical still runs their effects; the meter only shows them. Position, size and when it shows are each player's own settings. Each bar follows its own system: the food bar needs **Food Boosts** or **Poison** on, the water bar **Water**, the third bar **Beverages** (or GLS Medical loaded, and then it only shows while a stimulant is working). A bar whose system is off is not drawn and the others close up; with all of them off there is no meter at all, whatever **Show Food Meter** says. The **Master Switch** at the top of GLS Sustain turns the whole addon, meter included, off.
 
 ## Sounds
 

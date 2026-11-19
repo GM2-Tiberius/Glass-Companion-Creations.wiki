@@ -1,6 +1,6 @@
 # Conventions
 
-How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file - read the [guide for the addon](Readme) instead.
+How these addons are built, so a change fits the rest and does not break on a dedicated server. If you are only using the mods, you do not need this file - read the [guide for the addon](mods/) instead.
 
 ## Naming
 
@@ -31,7 +31,7 @@ gls_<addon>/
 
 Build scripts stay **outside** the addon folder, in a separate `gls_<addon>_src`, so they never get packed into the PBO.
 
-Dialog `idd`/`idc` blocks are allocated per addon to avoid collisions: land nav 731xx-732xx, briefing 733xx-734xx, CBRN 735xx-736xx, armory 737xx, support console 738xx, support crate builder 739xx. Next free block is 740xx.
+Dialog `idd`/`idc` blocks are allocated per addon to avoid collisions: land nav 731xx-732xx, briefing 733xx-734xx, CBRN 735xx-736xx, armory 737xx, support console 738xx, support crate builder 739xx, fishing 740xx, sustain 741xx-742xx, trade 743xx. Next free block is 744xx.
 
 ## Locality - the part that matters on a dedicated server
 
@@ -84,7 +84,7 @@ These each cost a debugging round:
 
 One tree, shared by every addon, so they merge into a single folder:
 
-- **Glass Assets** (`gls_cat_assets`) with subcategories `gls_subcat_logistics`, `gls_subcat_signs`, `gls_subcat_brief_boards`, `gls_subcat_cbrn`, `gls_subcat_ply`, `gls_subcat_ply_cmu`, `gls_subcat_cage`, `gls_subcat_targets`, `gls_subcat_breach`, `gls_subcat_mountain`, plus the `gls_props` ones (Intel - Vietnam, Special Equipment).
+- **Glass Assets** (`gls_cat_assets`) with subcategories `gls_subcat_logistics`, `gls_subcat_signs`, `gls_subcat_brief_boards`, `gls_subcat_cbrn`, `gls_subcat_ply`, `gls_subcat_ply_cmu`, `gls_subcat_cage`, `gls_subcat_targets`, `gls_subcat_breach`, `gls_subcat_mountain`, `gls_subcat_trade`, plus the `gls_props` ones (Intel - Vietnam, Special Equipment).
 - **Glass Modules** - `category = "GLS_ZeusModules"`, declared in every addon that has a module. Modules are not assets; they never go in Glass Assets.
 - Eden has only two levels, so families of one system share a display-name prefix to sort together ("Walls & Floors: Plywood", "Walls & Floors: Cage").
 

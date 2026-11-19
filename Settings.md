@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**648 settings across 16 addons.**
+**653 settings across 16 addons.**
 
 ## Master switches
 
@@ -48,7 +48,7 @@ while the master is on.
 | `gls_medical` | 32 | Drugs, Hallucinations, Medical Era, Vices, Vices: AI |
 | `gls_recondo` | 83 | Hearing Loss, Stop and Listen, Stop and Listen: Friendly Echoes, Stop and Listen: Scent, Stop and Listen: Signatures, Wildlife: Jungle Goes Quiet, Wildlife: Snakes, Wildlife: Startled Birds |
 | `gls_cbrn` | 71 | CS Gas, Radiation, Radiation Medical, SADM, SADM Effects |
-| `gls_landnav` | 18 | Clinometer, Course, Map Measuring, Pace Count |
+| `gls_landnav` | 23 | Clinometer, Course, Map Measuring, Pace Count, Tally Counter |
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
@@ -490,6 +490,17 @@ while the master is on.
 |---|---|---|---|---|---|
 | `GLS_beads_driftEnabled` | Pace Count Error | CHECKBOX | `true` | global | Beads drift from true map distance (personal pace bias, stance, slope). |
 | `GLS_beads_driftMax` | Max Personal Pace Bias (%) | SLIDER | `[0, 15, 5, 0]` | global | Each player's pace count is off by up to this percentage. |
+
+### GLS Land Nav > Tally Counter
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_ln_tallyOn` | Tally Counter | CHECKBOX | `true` | global | The tally counter works (ACE Self > Pace Count > Tally Counter, or its keybinds). |
+| `GLS_ln_tallyAuto` | Clicks With the Pace Count | CHECKBOX | `true` | global | A carried counter clicks once per 100 m the Pace Count counts. Off: manual clicks only. |
+| `GLS_ln_tallyPop` | Show on Auto-Click | CHECKBOX | `true` | client | The counter comes up on screen when the pace count clicks it. |
+| `GLS_ln_tallyTime` | Time on Screen (s) | SLIDER | `[2, 15, 5, 0]` | client | How long it stays up after a click or a look. |
+| `GLS_ln_tallyCorner` | Counter Position | LIST | Bottom Right | client | Bottom Right, Middle Right, Bottom Left, Middle Left. |
+
 
 
 ---

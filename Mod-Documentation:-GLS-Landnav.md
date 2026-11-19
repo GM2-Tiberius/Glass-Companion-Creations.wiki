@@ -45,6 +45,19 @@ Two tools for measuring a route along a road, trail or stream. With the map open
 
 Shift and Ctrl clicks stay the map's own (waypoints, vanilla line drawing). Everything is local: nobody else sees your tools or lines. Settings: **GLS Land Nav > Map Measuring**.
 
+## Sighting clinometer
+
+The Glass Werks sighting clinometer (`gls_clinometer`, Signals and Navigation folder, two in the Land Navigation Kit) measures how steep something is: a slope you are about to climb, the angle to a ridge line, the top of a tree or a cliff for its height, or a mortar's elevation.
+
+**ACE Self > Equipment > Clinometer: Sight** (or its keybind, unbound by default under GLS Land Nav). An eyepiece comes up left of the screen center with the scale card behind its window; a red hairline runs from the window to a small mark in the middle of the screen. Put the mark on the target and read the card where the hairline crosses it, both eyes open as with the real thing.
+
+- Left scale: **degrees**, for everyone.
+- Right scale: **percent grade** (civilian, the default) or **mils**, 6400 to the circle (military). **Percent / Mils** in the menu, the MODE keybind or the **Clinometer Right Scale** setting switches it.
+- The card swims a little in your hand (**Hand Wobble**): least prone, more crouched, a lot walking. **Show Numbers** adds an exact readout under the eyepiece if the mission wants it.
+- Height of a thing at a known distance: distance x tan(angle). At 100 m, 20 percent is 20 m.
+
+It goes away when the map opens or the clinometer leaves your inventory. Settings: **GLS Land Nav > Clinometer**.
+
 ## Signs
 
 Custom-text sign board and plaque under **Glass Assets > Base Signs**: `gls_sign_board` and `gls_sign_plaque`. Type the text in the Eden attributes or edit it in game.
@@ -70,6 +83,7 @@ Dialog `idd` block is 731xx-732xx.
 | `gls_beads_<cord>_<bead>` | 36 pace bead variants |
 | `gls_curvimeter`, `item_gls_curvimeter` | Curvimeter (map measurer) and its ground item |
 | `gls_curvimeter_digital`, `item_gls_curvimeter_digital` | Digital curvimeter and its ground item |
+| `gls_clinometer`, `item_gls_clinometer` | Sighting clinometer and its ground item |
 
 ## Reference
 

@@ -41,7 +41,7 @@ Zeus also gets "Signal: ..." modules to sound a call on demand.
 
 Full panel and cut section, placeable on the ground and on roofs, with flip, fold and carry. Carried as items, placed as objects.
 
-VS-17 **lined boonies and bandanas** on vanilla bases, where ACE wardrobe turns the lining out or in. The SOG Prairie Fire versions of the same thing are in [`gls_signals_vn`](gls_signals_vn.md), which loads only when SOG is present.
+VS-17 **lined boonies and bandanas** on vanilla bases, where ACE wardrobe turns the lining out or in. The SOG Prairie Fire versions of the same thing are in [`gls_signals_vn`](Mod-Documentation:-GLS-Signals,-Prairie-Fire-Compatibility), which loads only when SOG is present.
 
 The PocketProbe is included here too.
 
@@ -55,8 +55,20 @@ Panel placement and flipping go through CBA events - client requests, server val
 |---|---|
 | `gls_moduleaisignaler` | AI Signalers module |
 | `gls_whistle` family, `gls_cricket`, `gls_bugle`, `gls_clappers` | audible signal items |
-| VS-17 panel items and objects | see the [inventory](../CLASSNAMES.md#gls_signals) |
+| VS-17 panel items and objects | see the [inventory](Classnames#gls_signals) |
+
+## Credits
+
+Recordings from Freesound, cut, gated and faded for the game:
+
+- Lip whistle: "whistle.wav" by THE_bizniss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [freesound.org/s/39548](https://freesound.org/s/39548/)
+- "Hey, Over Here" lure: "Wolf Whistle" by Ashe Kirk / Owlish Media (OwlStorm), CC0, [freesound.org/s/320150](https://freesound.org/s/320150/)
+- Pea whistle: "coach_whistle_35_long" by kirkpatrick.live, [freesound.org/s/495367](https://freesound.org/s/495367/)
+- Bronze gong: "gong2_96khz24bit" by psuess, [freesound.org/s/194433](https://freesound.org/s/194433/)
+- Shell-casing gong: "pot gong" by komitwav, [freesound.org/s/679051](https://freesound.org/s/679051/), compressed and driven louder
+
+Licenses and the other sources: [CREDITS.md](Credits).
 
 ## Reference
 
-[Classnames](../CLASSNAMES.md#gls_signals) - [Functions](../FUNCTIONS.md#gls_signals) - [Settings](../SETTINGS.md#gls_signals) - [Modules](../MODULES.md#gls_signals) - [ACE menus](../ACE_MENUS.md#gls_signals)
+[Classnames](Classnames#gls_signals) - [Functions](Functions#gls_signals) - [Settings](Settings#gls_signals) - [Modules](Modules#gls_signals) - [ACE menus](Ace-Menus#gls_signals)

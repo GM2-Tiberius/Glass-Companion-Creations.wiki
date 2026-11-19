@@ -1,0 +1,63 @@
+# gls_fauna - Wildlife, Big Cats, Dogs and the Crossbow
+
+Animals that behave like animals: game that grazes, beds down and bolts; tigers, cougars and black panthers that stalk and charge; vanilla dogs that bleed. Plus the Montagnard crossbow for quiet hunting.
+
+- 76 classes, 34 functions, 41 CBA settings, 1 module
+- Needs CBA and ACE (`ace_arsenal`, `ace_interaction`, `ace_interact_menu`). ACE medical is used for bite and dog wounds when loaded.
+- `gls_fauna_ace` ships beside it and loads only with ACE: it removes the ACE medical menu points from animals (drag and carry stay).
+- Works with `gls_sustain` (Skin and Butcher the kill) and `gls_tracker` (tracker dogs). Neither is required.
+
+## Game animals
+
+| Animal | Classes |
+|---|---|
+| White-tailed deer (buck, doe) | `gls_deer_whitetail`, `gls_deer_whitetail_doe` |
+| Sambar deer (stag, hind) | `gls_deer_sambar`, `gls_deer_sambar_doe` |
+| Thomson's gazelle | `gls_gazelle` |
+| Wild boar | `gls_boar` |
+| Alpine ibex | `gls_ibex` |
+
+Game roams, grazes and beds down. It notices people at Alert Distance, flees at Flee Distance, warns the herd, and bolts at gunshots. It calms down again after Calm Down Time. Animals far from every player go quiet to save the server (Active Range).
+
+## Big cats
+
+Tiger (`gls_tiger_b/_o/_i/_c`), cougar (`gls_cougar_*`) and black panther (`gls_panther_*`), one per side so mission makers choose who they hunt.
+
+A big cat holds a territory, stalks a lone target, creeps, then charges. Staring it down inside the Stare-Down Cone makes it hesitate. A group deters it. It bites (ACE wounds where the victim is local), knocks the target down, and flees when hurt. Every step is a setting under **GLS Fauna > Tiger**.
+
+## Dogs
+
+The vanilla Alsatian and Fin show bullet wounds when shot, and some start out bloodied (`GLS_dog_wounds`, `GLS_dog_mean`). `Fin_sand_F` has no textures for this.
+
+Dog textures by **johhnnyjboy**.
+
+## Wildlife - Animal Population (module)
+
+Glass Modules. Fills an area with the game of a region (dropdown), at the density you choose. Vanilla animals are also unhidden in Eden and Zeus.
+
+## The Montagnard crossbow
+
+A silent hunting weapon that fires bolts. See [the crossbow page](Mod-Documentation:-GLS-Fauna,-Montagnard-Crossbow): weapon `gls_crossbow`, bolts `gls_xb_bolt` and `gls_xb_bolt_poison`.
+
+## Settings
+
+| Section | Settings |
+|---|---|
+| GLS Fauna > Wildlife: Behavior | Wildlife Behavior, Roam Radius (m), Bed Down Chance, Flight Distance (m), Calm Down Time (s), Herd Alarm, Animal Sounds, Active Range (m) |
+| GLS Fauna > Wildlife: Senses | Alert Distance (m), Flee Distance (m), Gunshots Spook, Fear Tigers |
+| GLS Fauna > Wildlife: Toughness | Toughness |
+| GLS Fauna > Wildlife: Dogs | Dogs Show Wounds, Bloodied Dogs |
+| GLS Fauna > Tiger: Behavior | Tiger Behavior, Who Tigers Attack, Boldness, Territory Radius (m) |
+| GLS Fauna > Tiger: Hunting | Detection Range (m), Hunt Chance, Stalk Time Limit (s), Creep Distance (m), Charge Distance (m), Stare-Down Cone (deg), Stare-Down Range (m), Stare-Down Time (s), Group Deterrent, Hunt Cooldown (s) |
+| GLS Fauna > Tiger: Attack | Bites per Attack, Bite Severity, Knockdown (s) |
+| GLS Fauna > Tiger: Toughness | Toughness, Flee When Wounded |
+| GLS Crossbow > Bolts | Bolts Stick Where They Land, Break Chance, Stuck Bolt Lifetime (min), Most Stuck Bolts, Recover Reach (m) |
+| GLS Crossbow > Poison | Poison: Time to Drop (s), Poison: People |
+
+## Locality
+
+Animals are AI units run where they are local (server or headless client). Bites and wounds are applied where the victim is local. Crossbow bolts are reported by the shooter's machine, and the server places the stuck bolts.
+
+## Credits
+
+Dog textures: johhnnyjboy. Crossbow sounds: "SFX_Bow_&_Arrow_Attacks" by Marcus Dellicompagni (PoundSoundUK), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [freesound.org/s/717823](https://freesound.org/s/717823/), cut, slowed and pitched. All credits: [CREDITS.md](Credits).

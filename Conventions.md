@@ -85,6 +85,7 @@ These each cost a debugging round:
 - A `private` declared inside an `if` block is gone after it. Declare first, assign inside.
 - `exitWith` leaves only the innermost block - inside a `switch` case it leaves the case.
 - State shared between spawned scripts goes in local variables, not a shared hashmap another script may overwrite between statements.
+- **Config macros drop commas inside quoted arguments.** Arma's preprocessor turns `MACRO(x, "['a', 'b']")` into `['a' 'b']` (GNU cpp does not, so a local preprocess looks fine). Write such classes out in full. `check_addons.py` flags it.
 - Dialog controls inherit `tooltip` from their base class. Give every button its own, and set it in script for every state of a control that changes meaning.
 
 ## Editor categories

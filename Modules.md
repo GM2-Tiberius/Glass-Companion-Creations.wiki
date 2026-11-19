@@ -3,7 +3,7 @@
 Modules live under **Glass Modules** in the Eden module list (F5) and in the Zeus module tree.
 Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge into one folder.
 
-**19 modules.**
+**22 modules.**
 
 | Module class | Display name | Addon |
 |---|---|---|
@@ -26,6 +26,9 @@ Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge i
 | `gls_module_shuttle` | Travel - Air Shuttle Station | `gls_travel` |
 | `gls_module_fishpop` | Fishing - Fish Population | `gls_fishing` |
 | `gls_module_forage` | Foraging Area | `gls_sustain` |
+| `gls_module_wildlife` | Wildlife - Animal Population | `gls_fauna` |
+| `gls_module_tracker` | Tracker Area | `gls_tracker` |
+| `gls_module_trade` | Trade - Trader | `gls_trade` |
 
 
 ---

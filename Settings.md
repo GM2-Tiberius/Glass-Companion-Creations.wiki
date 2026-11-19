@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**644 settings across 16 addons.**
+**645 settings across 16 addons.**
 
 ## Master switches
 
@@ -48,7 +48,7 @@ while the master is on.
 | `gls_medical` | 32 | Drugs, Hallucinations, Medical Era, Vices, Vices: AI |
 | `gls_recondo` | 83 | Hearing Loss, Stop and Listen, Stop and Listen: Friendly Echoes, Stop and Listen: Scent, Stop and Listen: Signatures, Wildlife: Jungle Goes Quiet, Wildlife: Snakes, Wildlife: Startled Birds |
 | `gls_cbrn` | 71 | CS Gas, Radiation, Radiation Medical, SADM, SADM Effects |
-| `gls_landnav` | 14 | Course, Map Measuring, Pace Count |
+| `gls_landnav` | 15 | Course, Map Measuring, Pace Count |
 | `gls_armory` | 2 | Display, Persistence |
 | `gls_briefing` | 9 | Editing, Field TOC |
 | `gls_support` | 109 | General, Helicopter, Rigs, Signals, Artillery, CAS, General, Logistics, Paradrop, Transport |
@@ -474,6 +474,7 @@ while the master is on.
 | `GLS_ln_measureRound` | Reading Rounded To | LIST | Tool default | global | Tool default (strip 25 m, curvimeter 10 m), 10, 50 or 100 m. |
 | `GLS_ln_stripColor` | Pencil Line Color | COLOR | dark gray | client | |
 | `GLS_ln_curviColor` | Curvimeter Trace Color | COLOR | red | client | |
+| `GLS_ln_curviCorner` | Curvimeter Dial Position | LIST | Middle Right | client | Top / middle / bottom, left or right. The dial can also be dragged; changing this puts it back. |
 
 ### GLS Land Nav > Pace Count
 

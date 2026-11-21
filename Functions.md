@@ -11,7 +11,7 @@ The description is the function's own header comment. `Where` is taken from that
 function is meant to run on. On a dedicated server that distinction is the whole ballgame - calling a
 server function on a client (or the reverse) is the usual cause of "it works in the editor but not on the server".
 
-**592 functions across 11 addons.**
+**591 functions across 11 addons.**
 
 | Addon | Functions | Groups |
 |---|---:|---|
@@ -1101,7 +1101,6 @@ server function on a client (or the reverse) is the usual cause of "it works in 
 | `GLS_fnc_headlampAI` | server | enemy AI in range, in front of a lit light and with a line of sight learn where the wearer is | `functions/headlamp/fn_headlampAI.sqf` |
 | `GLS_fnc_headlampAIUse` | server | AI wearers switch their light on after dark and off at daylight, in their color | `functions/headlamp/fn_headlampAIUse.sqf` |
 | `GLS_fnc_headlampDefColor` | any | [unit] -> the color an AI uses when Zeus never set one | `functions/headlamp/fn_headlampDefColor.sqf` |
-| `GLS_fnc_headlampModule` | server | Zeus module Lights - AI Setup; fallback when no dialog opened: flip the AI's color | `functions/headlamp/fn_headlampModule.sqf` |
-| `GLS_fnc_headlampZeusOpen` | Zeus player | module placed: find the AI, open the dialog | `functions/headlamp/fn_headlampZeusOpen.sqf` |
-| `GLS_fnc_headlampZeusDialog` | Zeus player | fill the dialog; OK sends the choice to the server | `functions/headlamp/fn_headlampZeusDialog.sqf` |
+| `GLS_fnc_headlampModule` | Zeus player | Zeus module Lights - Issue to Squad: runs where the module is local, finds the soldier, opens the dialog | `functions/headlamp/fn_headlampModule.sqf` |
+| `GLS_fnc_headlampZeusDialog` | Zeus player | fill the dialog; OK picks who gets one and sends the list to the server | `functions/headlamp/fn_headlampZeusDialog.sqf` |
 | `GLS_fnc_headlampEquip` | AI's machine | issue a light, strip night vision, set the color, switch on if dark | `functions/headlamp/fn_headlampEquip.sqf` |

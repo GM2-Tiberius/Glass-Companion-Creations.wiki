@@ -29,7 +29,7 @@ does not break it.
 | **`gls_fauna_ace`** | ACE compatibility for gls_fauna: no ACE medical points on animals. Skipped automatically without ACE. | 0 | 0 | 0 | [guide](Mod-Documentation:-GLS-Fauna) |
 | **`gls_tracker`** | Sign and trackers: footprints that age and wash out, Read Sign and Brush Out, a Tracker Area module whose hunters follow sign, signal with bamboo clackers and bring dogs. | 14 | 21 | 33 | [guide](Mod-Documentation:-GLS-Tracker) |
 | **`gls_trade`** | Trade and barter: a Trader module for any AI or object, a market stall, trade cart and vending machine for Eden and Zeus, player to player offers, prices in cigarettes with trader mood, and intel for sale. | 5 | 22 | 13 | [guide](Mod-Documentation:-GLS-Trade) |
-| **`gls_headlamp`** | Lights that actually light: a Glass Werks headlamp and MX-991/U and Soviet chest flashlights, red or white on N / Shift+N, the ACE map light, enemy AI that spot them, AI that use them at night, and a Zeus module to issue them. | 19 | 15 | 33 | [guide](Mod-Documentation:-GLS-Headlamp) |
+| **`gls_headlamp`** | Lights that actually light: a Glass Werks headlamp and MX-991/U and Soviet chest flashlights, red or white on N / Shift+N, the ACE map light, enemy AI that spot them, AI that use them at night, and a Zeus module to issue them. | 19 | 14 | 33 | [guide](Mod-Documentation:-GLS-Headlamp) |
 | **`gls_markers`** | APP-6 map marker set under "Advanced Markers". Pure config addon - no scripts, no locality cost. | 35 | 0 | 0 | [guide](Mod-Documentation:-GLS-Markers) |
 
 ## Start here

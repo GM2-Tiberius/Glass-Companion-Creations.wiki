@@ -5,35 +5,42 @@ shipped `config.cpp` files, so it matches what the game actually loads.
 
 Arma is case sensitive. Classnames are lowercase unless the table says otherwise - copy them verbatim.
 
-**1860 classes across 12 addons.**
+**2816 classes across 19 addons.**
 
 | Addon | Classes | Jump |
 |---|---:|---|
-| `gls_props` | 424 | [inventory](#gls_props) |
+| `gls_props` | 470 | [inventory](#gls_props) |
 | `gls_signals` | 122 | [inventory](#gls_signals) |
 | `gls_signals_vn` | 63 | [inventory](#gls_signals_vn) |
 | `gls_medical` | 116 | [inventory](#gls_medical) |
 | `gls_recondo` | 7 | [inventory](#gls_recondo) |
 | `gls_cbrn` | 80 | [inventory](#gls_cbrn) |
-| `gls_landnav` | 150 | [inventory](#gls_landnav) |
+| `gls_landnav` | 177 | [inventory](#gls_landnav) |
 | `gls_armory` | 478 | [inventory](#gls_armory) |
 | `gls_briefing` | 262 | [inventory](#gls_briefing) |
 | `gls_support` | 110 | [inventory](#gls_support) |
 | `gls_travel` | 15 | [inventory](#gls_travel) |
 | `gls_markers` | 35 | [inventory](#gls_markers) |
+| `gls_mountain` | 301 | [inventory](#gls_mountain) |
+| `gls_fishing` | 231 | [inventory](#gls_fishing) |
+| `gls_sustain` | 219 | [inventory](#gls_sustain) |
+| `gls_fauna` | 60 | [inventory](#gls_fauna) |
+| `gls_fauna_ace` | 2 | [inventory](#gls_fauna_ace) |
+| `gls_tracker` | 15 | [inventory](#gls_tracker) |
+| `gls_trade` | 53 | [inventory](#gls_trade) |
 
 
 ---
 
 ## gls_props
 
-*GLS Props* - 424 classes.
+*GLS Props* - 470 classes.
 
 ### Registered in CfgPatches
 
 These are the classes the engine advertises to Zeus and the editor.
 
-<details><summary><code>units[]</code> - 155 entries</summary>
+<details><summary><code>units[]</code> - 178 entries</summary>
 
 - `gls_litter`
 - `item_gls_bracelet`
@@ -87,6 +94,22 @@ These are the classes the engine advertises to Zeus and the editor.
 - `gls_doc_prop_notebook`
 - `gls_doc_prop_folder`
 - `item_gls_book_rtlh`
+- `item_gls_book_bible`
+- `item_gls_book_testament`
+- `item_gls_book_quran`
+- `item_gls_book_tanakh`
+- `item_gls_book_constitution`
+- `item_gls_relsym_glass`
+- `item_gls_relsym_cross`
+- `item_gls_relsym_crescent`
+- `item_gls_relsym_om`
+- `item_gls_relsym_dharma`
+- `item_gls_relsym_yinyang`
+- `item_gls_relsym_khanda`
+- `item_gls_relsym_david`
+- `item_gls_relsym_hammer`
+- `item_gls_relsym_dollar`
+- `item_gls_relsym_rosary`
 - `item_gls_nightingale`
 - `item_gls_blackjack`
 - `gls_nightingale_device`
@@ -200,9 +223,25 @@ These are the classes the engine advertises to Zeus and the editor.
 
 </details>
 
-<details><summary><code>weapons[]</code> - 13 entries</summary>
+<details><summary><code>weapons[]</code> - 29 entries</summary>
 
 - `gls_book_rtlh`
+- `gls_book_bible`
+- `gls_book_testament`
+- `gls_book_quran`
+- `gls_book_tanakh`
+- `gls_book_constitution`
+- `gls_relsym_glass`
+- `gls_relsym_cross`
+- `gls_relsym_crescent`
+- `gls_relsym_om`
+- `gls_relsym_dharma`
+- `gls_relsym_yinyang`
+- `gls_relsym_khanda`
+- `gls_relsym_david`
+- `gls_relsym_hammer`
+- `gls_relsym_dollar`
+- `gls_relsym_rosary`
 - `gls_bracelet`
 - `gls_lighter_sog`
 - `gls_lighter_plain`
@@ -221,7 +260,7 @@ These are the classes the engine advertises to Zeus and the editor.
 
 ### CfgMagazines (magazines, carried items)
 
-**Top-level (107)**
+**Top-level (114)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
@@ -237,15 +276,15 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | CA_Magazine | 2 |  |
 | `gls_cash_brick_eur` | Cash Brick (Euros) | CA_Magazine | 2 |  |
 | `gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | CA_Magazine | 2 |  |
-| `gls_cash_note_usd` | Cash Note (US Dollars, $1) | CA_Magazine | 2 |  |
-| `gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | CA_Magazine | 2 |  |
-| `gls_cash_note_eur` | Cash Note (Euros, EUR 5) | CA_Magazine | 2 |  |
-| `gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | CA_Magazine | 2 |  |
-| `gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | CA_Magazine | 2 |  |
-| `gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | CA_Magazine | 2 |  |
-| `gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | CA_Magazine | 2 |  |
 | `gls_cash_brick_rub` | Cash Brick (Russian Rubles) | CA_Magazine | 2 |  |
 | `gls_cash_brick_usd` | Cash Brick (US Dollars) | CA_Magazine | 2 |  |
+| `gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | CA_Magazine | 2 |  |
+| `gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | CA_Magazine | 2 |  |
+| `gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | CA_Magazine | 2 |  |
+| `gls_cash_note_eur` | Cash Note (Euros, EUR 5) | CA_Magazine | 2 |  |
+| `gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | CA_Magazine | 2 |  |
+| `gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | CA_Magazine | 2 |  |
+| `gls_cash_note_usd` | Cash Note (US Dollars, $1) | CA_Magazine | 2 |  |
 | `gls_cash_stack_chf` | Cash Stack (Swiss Francs) | CA_Magazine | 2 |  |
 | `gls_cash_stack_cny` | Cash Stack (Chinese Yuan) | CA_Magazine | 2 |  |
 | `gls_cash_stack_cop` | Cash Stack (Colombian Pesos) | CA_Magazine | 2 |  |
@@ -343,14 +382,14 @@ These are the classes the engine advertises to Zeus and the editor.
 
 ### CfgVehicles (objects, items, modules, ACE actions)
 
-**Top-level (162)**
+**Top-level (185)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
 | `gls_blackjack_place` | Blackjack POW Trap | ACE_Explosives_Place |  |  |
 | `gls_bm_cigs_case` | Cigarette Case | gls_contra_box_base | 2 | gls_subcat_contra_bm |
 | `gls_bm_liquor_case` | Liquor Case | gls_contra_box_base | 2 | gls_subcat_contra_bm |
-| `gls_book_base` | Document | NonStrategic | 0 | gls_subcat_books |
+| `gls_book_base` |  | NonStrategic | 0 | gls_subcat_books |
 | `gls_bookshelf_09` | Bookshelf (0.9 m) | gls_furn_base | 2 |  |
 | `gls_bookshelf_12` | Bookshelf (1.2 m) | gls_furn_base | 2 |  |
 | `gls_bookshelf_15` | Bookshelf (1.5 m) | gls_furn_base | 2 |  |
@@ -367,7 +406,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_drug_pallet` | Kilo Pallet | gls_contra_box_base | 2 | gls_subcat_contra_drugs |
 | `gls_drug_suitcase` | Suitcase (Kilos) | gls_contra_box_base | 2 | gls_subcat_contra_drugs |
 | `gls_drug_suitcase_open` | Suitcase (Kilos, Open) | gls_contra_box_base | 2 | gls_subcat_contra_drugs |
-| `gls_furn_base` | Keep Level | NonStrategic | 0 | gls_subcat_furniture |
+| `gls_furn_base` |  | NonStrategic | 0 | gls_subcat_furniture |
 | `gls_gunmat_ak47` | Gun Mat (AK-47) | gls_furn_base | 2 |  |
 | `gls_gunmat_car15` | Gun Mat (CAR-15) | gls_furn_base | 2 |  |
 | `gls_litter` | Porter Litter (Bamboo) | ThingX | 2 | gls_subcat_logistics |
@@ -401,22 +440,27 @@ These are the classes the engine advertises to Zeus and the editor.
 | `item_gls_bm_rum` | Bottle (Rum) | Item_Base_F | 2 | gls_subcat_contra_bm |
 | `item_gls_bm_vodka` | Bottle (Vodka) | Item_Base_F | 2 | gls_subcat_contra_bm |
 | `item_gls_bm_whisky` | Bottle (Whisky) | Item_Base_F | 2 | gls_subcat_contra_bm |
+| `item_gls_book_bible` | Religious Book, Bible | item_gls_book_rtlh |  |  |
+| `item_gls_book_constitution` | The United States Constitution and Selected Writings | item_gls_book_rtlh |  |  |
+| `item_gls_book_quran` | Religious Book, Quran | item_gls_book_rtlh |  |  |
 | `item_gls_book_rtlh` | Handbook, RT Leader's | Item_Base_F | 2 | gls_subcat_books |
+| `item_gls_book_tanakh` | Religious Book, Tanakh | item_gls_book_rtlh |  |  |
+| `item_gls_book_testament` | Religious Book, New Testament | item_gls_book_rtlh |  |  |
 | `item_gls_bracelet` | Sedang Bracelet | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_cash_brick_chf` | Cash Brick (Swiss Francs) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_cny` | Cash Brick (Chinese Yuan) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_cop` | Cash Brick (Colombian Pesos) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_eur` | Cash Brick (Euros) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_mpc` | Cash Brick (Military Payment Certificates) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_usd` | Cash Note (US Dollars, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_eur` | Cash Note (Euros, EUR 5) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
-| `item_gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_rub` | Cash Brick (Russian Rubles) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_brick_usd` | Cash Brick (US Dollars) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_chf` | Cash Note (Swiss Francs, CHF 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_cny` | Cash Note (Chinese Yuan, CNY 10) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_cop` | Cash Note (Colombian Pesos, COP 5,000) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_eur` | Cash Note (Euros, EUR 5) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_mpc` | Cash Note (Military Payment Certificates, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_rub` | Cash Note (Russian Rubles, RUB 100) | Item_Base_F | 2 | gls_subcat_contra_cash |
+| `item_gls_cash_note_usd` | Cash Note (US Dollars, $1) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_stack_chf` | Cash Stack (Swiss Francs) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_stack_cny` | Cash Stack (Chinese Yuan) | Item_Base_F | 2 | gls_subcat_contra_cash |
 | `item_gls_cash_stack_cop` | Cash Stack (Colombian Pesos) | Item_Base_F | 2 | gls_subcat_contra_cash |
@@ -504,6 +548,17 @@ These are the classes the engine advertises to Zeus and the editor.
 | `item_gls_lighter_usmc` | Lighter (U.S. Marine Corps) | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_nightingale` | Nightingale Device (Item) | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_photo_dad` | Photo (John Wayne, Signed) | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_crescent` | Religious Symbol, Crescent and Star | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_cross` | Religious Symbol, Cross | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_david` | Religious Symbol, Star of David | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_dharma` | Religious Symbol, Dharma Wheel | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_dollar` | Religious Symbol, Dollar Sign | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_glass` | Religious Symbol, Glass | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_hammer` | Religious Symbol, Hammer and Sickle | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_khanda` | Religious Symbol, Khanda | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_om` | Religious Symbol, Om | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_rosary` | Religious Item, Rosary | Item_Base_F | 2 | gls_subcat_equipment |
+| `item_gls_relsym_yinyang` | Religious Symbol, Yin and Yang | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_sensor_minisid` | Sensor (MINISID) | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_sensor_receiver` | Sensor Receiver | Item_Base_F | 2 | gls_subcat_equipment |
 | `item_gls_sensor_receiver_gps` | Sensor Receiver (GPS) | Item_Base_F | 2 | gls_subcat_equipment |
@@ -644,11 +699,16 @@ These are the classes the engine advertises to Zeus and the editor.
 
 ### CfgWeapons (weapons, items, headgear)
 
-**Top-level (13)**
+**Top-level (29)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
+| `gls_book_bible` | Religious Book, Bible | CBA_MiscItem | 2 |  |
+| `gls_book_constitution` | The United States Constitution and Selected Writings of the Framers and Founders | CBA_MiscItem | 2 |  |
+| `gls_book_quran` | Religious Book, Quran | CBA_MiscItem | 2 |  |
 | `gls_book_rtlh` | Recon Team Leader's Handbook | CBA_MiscItem | 2 |  |
+| `gls_book_tanakh` | Religious Book, Tanakh | CBA_MiscItem | 2 |  |
+| `gls_book_testament` | Religious Book, New Testament | CBA_MiscItem | 2 |  |
 | `gls_bracelet` | Sedang Bracelet | CBA_MiscItem | 2 |  |
 | `gls_cigs_glass_20` | Cigarettes, GLASS (20) | CBA_MiscItem | 2 |  |
 | `gls_cigs_glass_5` | Cigarettes, GLASS (5) | CBA_MiscItem | 2 |  |
@@ -656,6 +716,17 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_lighter_plain` | Lighter (Plain) | CBA_MiscItem | 2 |  |
 | `gls_lighter_sog` | Lighter (MACV-SOG) | CBA_MiscItem | 2 |  |
 | `gls_photo_dad` | Photo (John Wayne, Signed) | CBA_MiscItem | 2 |  |
+| `gls_relsym_crescent` | Religious Symbol, Crescent and Star | CBA_MiscItem | 2 |  |
+| `gls_relsym_cross` | Religious Symbol, Cross | CBA_MiscItem | 2 |  |
+| `gls_relsym_david` | Religious Symbol, Star of David | CBA_MiscItem | 2 |  |
+| `gls_relsym_dharma` | Religious Symbol, Dharma Wheel | CBA_MiscItem | 2 |  |
+| `gls_relsym_dollar` | Religious Symbol, Dollar Sign | CBA_MiscItem | 2 |  |
+| `gls_relsym_glass` | Religious Symbol, Glass | CBA_MiscItem | 2 |  |
+| `gls_relsym_hammer` | Religious Symbol, Hammer and Sickle | CBA_MiscItem | 2 |  |
+| `gls_relsym_khanda` | Religious Symbol, Khanda | CBA_MiscItem | 2 |  |
+| `gls_relsym_om` | Religious Symbol, Om | CBA_MiscItem | 2 |  |
+| `gls_relsym_rosary` | Religious Item, Rosary | CBA_MiscItem | 2 |  |
+| `gls_relsym_yinyang` | Religious Symbol, Yin and Yang | CBA_MiscItem | 2 |  |
 | `gls_sensor_minisid` | Sensor (MINISID) | CBA_MiscItem | 2 |  |
 | `gls_sensor_receiver` | Sensor Receiver | CBA_MiscItem | 2 |  |
 | `gls_sensor_receiver_gps` | Sensor Receiver (GPS) | ItemGPS | 2 |  |
@@ -907,7 +978,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_cricket_one` | One Click (Challenge) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_cricket` |
 | `gls_cricket_three` | Three Clicks (Assemble on Me) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_cricket` |
 | `gls_cricket_two` | Two Clicks (Reply) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_cricket` |
-| `gls_lipwhistle_hey` | Hey, Over Here (Two-Tone) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_lipwhistle` |
+| `gls_lipwhistle_hey` | Hey, Over Here (Wolf Whistle) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_lipwhistle` |
 | `gls_lipwhistle_long` | Long (Halt / Cease) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_lipwhistle` |
 | `gls_lipwhistle_short` | Short (Attention) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_lipwhistle` |
 | `gls_lipwhistle_threeshort` | Three Short (Assistance) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_audible/gls_lipwhistle` |
@@ -1580,7 +1651,6 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 *GLS Recondo* - 7 classes.
 
-
 ### CfgVehicles (objects, items, modules, ACE actions)
 
 <details><summary><strong>Nested / sub-classes (2)</strong> - ACE action entries, UI controls, inherited variants</summary>
@@ -1895,13 +1965,13 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 ## gls_landnav
 
-*GLS Land Nav* - 148 classes.
+*GLS Land Nav* - 177 classes.
 
 ### Registered in CfgPatches
 
 These are the classes the engine advertises to Zeus and the editor.
 
-<details><summary><code>units[]</code> - 44 entries</summary>
+<details><summary><code>units[]</code> - 47 entries</summary>
 
 - `gls_pacerock`
 - `gls_lnkit`
@@ -1953,7 +2023,7 @@ These are the classes the engine advertises to Zeus and the editor.
 
 </details>
 
-<details><summary><code>weapons[]</code> - 37 entries</summary>
+<details><summary><code>weapons[]</code> - 40 entries</summary>
 
 - `gls_curvimeter`
 - `gls_curvimeter_digital`
@@ -2001,20 +2071,16 @@ These are the classes the engine advertises to Zeus and the editor.
 
 ### CfgVehicles (objects, items, modules, ACE actions)
 
-**Top-level (44)**
+**Top-level (48)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
 | `gls_lnkit` | Land Navigation Kit | ReammoBox_F | 2 | gls_subcat_logistics |
-| `item_gls_curvimeter` | Curvimeter | Item_Base_F | 2 | gls_subcat_logistics |
-| `item_gls_curvimeter_digital` | Curvimeter (Digital) | item_gls_curvimeter | 2 | gls_subcat_logistics |
-| `item_gls_clinometer` | Clinometer | item_gls_curvimeter | 2 | gls_subcat_logistics |
-| `item_gls_tally_counter` | Tally Counter | item_gls_curvimeter | 2 | gls_subcat_logistics |
 | `gls_lnpoint` | Land Nav Point Marker | NonStrategic | 2 | gls_subcat_signs |
 | `gls_modulelnstation` | Land Nav Station | Module_F | 2 |  |
 | `gls_pacerock` | Pace Rock | ThingX | 2 | gls_subcat_logistics |
 | `gls_pacestake` | Pace Course Stake | NonStrategic | 2 | gls_subcat_signs |
-| `gls_sign_base` | Line 1 | NonStrategic | 0 | gls_subcat_signs |
+| `gls_sign_base` |  | NonStrategic | 0 | gls_subcat_signs |
 | `gls_sign_board` | Sign Board (Custom Text) | gls_sign_base | 2 |  |
 | `gls_sign_plaque` | Sign Plaque (Custom Text) | gls_sign_base | 2 |  |
 | `item_gls_beads_black_black` | Ranger Beads (Black / Black) | Item_Base_F | 2 | gls_subcat_logistics |
@@ -2053,18 +2119,39 @@ These are the classes the engine advertises to Zeus and the editor.
 | `item_gls_beads_od_steel` | Ranger Beads (OD Green / Steel) | Item_Base_F | 2 | gls_subcat_logistics |
 | `item_gls_beads_od_white` | Ranger Beads (OD Green / White) | Item_Base_F | 2 | gls_subcat_logistics |
 | `item_gls_beads_od_yellow` | Ranger Beads (OD Green / Yellow) | Item_Base_F | 2 | gls_subcat_logistics |
+| `item_gls_clinometer` | Clinometer | item_gls_curvimeter |  |  |
+| `item_gls_curvimeter` | Curvimeter | Item_Base_F | 2 | gls_subcat_logistics |
+| `item_gls_curvimeter_digital` | Curvimeter (Digital) | item_gls_curvimeter |  |  |
+| `item_gls_tally_counter` | Tally Counter | item_gls_curvimeter |  |  |
 
-<details><summary><strong>Nested / sub-classes (61)</strong> - ACE action entries, UI controls, inherited variants</summary>
+<details><summary><strong>Nested / sub-classes (78)</strong> - ACE action entries, UI controls, inherited variants</summary>
 
 | Classname | Display name | Defined under |
 |---|---|---|
+| `gls_measure` | Map Measuring | `CfgVehicles/CAManBase/ACE_SelfActions` |
 | `gls_pacecount` | Pace Count | `CfgVehicles/CAManBase/ACE_SelfActions` |
+| `gls_clino` | Clinometer | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_clino_away` | Put Away | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_clino` |
+| `gls_clino_mode` | Percent / Mils | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_clino` |
+| `gls_clino_sight` | Sight | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_clino` |
+| `gls_curvi_away` | Curvimeter: Put Away | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_curvi_reset` | Curvimeter: Reset to Zero | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_curvi_use` | Curvimeter: Use | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_digi_use` | Digital Curvimeter: Use | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_strip_away` | Paper Strip: Put Away | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_strip_done` | Paper Strip: Done | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_strip_new` | Paper Strip: Wipe Ticks | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
+| `gls_strip_use` | Paper Strip: Measure | `CfgVehicles/CAManBase/ACE_SelfActions/gls_measure` |
 | `gls_beadscheck` | Check Beads | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
 | `gls_beadscontinue` | Continue Counting | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
 | `gls_beadsdistance` | Check Distance | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
 | `gls_beadsreset` | Reset Count | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
 | `gls_beadsstart` | Start Counting | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
 | `gls_beadsstop` | Stop Counting | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
+| `gls_tally` | Tally Counter | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount` |
+| `gls_tally_click` | Click | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount/gls_tally` |
+| `gls_tally_look` | Look | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount/gls_tally` |
+| `gls_tally_reset` | Reset (Knob) | `CfgVehicles/CAManBase/ACE_SelfActions/gls_pacecount/gls_tally` |
 | `gls_ln_station` | Land Nav Station | `CfgVehicles/gls_lnkit/Attributes` |
 | `gls_lnpoint_bg` | Sign Color 1 | `CfgVehicles/gls_lnpoint/Attributes` |
 | `gls_lnpoint_bg2` | Sign Color 2 | `CfgVehicles/gls_lnpoint/Attributes` |
@@ -2125,7 +2212,7 @@ These are the classes the engine advertises to Zeus and the editor.
 
 ### CfgWeapons (weapons, items, headgear)
 
-**Top-level (37)**
+**Top-level (41)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
@@ -2160,16 +2247,16 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_beads_grey_steel` | Ranger Beads (Gray / Steel) | gls_beads_base | 2 |  |
 | `gls_beads_grey_white` | Ranger Beads (Gray / White) | gls_beads_base | 2 |  |
 | `gls_beads_grey_yellow` | Ranger Beads (Gray / Yellow) | gls_beads_base | 2 |  |
-| `gls_curvimeter` | Curvimeter | ACE_ItemCore | 2 |  |
-| `gls_curvimeter_digital` | Curvimeter (Digital) | gls_curvimeter | 2 |  |
-| `gls_clinometer` | Clinometer | ACE_ItemCore | 2 |  |
-| `gls_tally_counter` | Tally Counter | ACE_ItemCore | 2 |  |
 | `gls_beads_od_black` | Ranger Beads (OD Green / Black) | gls_beads_base | 2 |  |
 | `gls_beads_od_glow` | Ranger Beads (OD Green / Glow) | gls_beads_base | 2 |  |
 | `gls_beads_od_red` | Ranger Beads (OD Green / Red) | gls_beads_base | 2 |  |
 | `gls_beads_od_steel` | Ranger Beads (OD Green / Steel) | gls_beads_base | 2 |  |
 | `gls_beads_od_white` | Ranger Beads (OD Green / White) | gls_beads_base | 2 |  |
 | `gls_beads_od_yellow` | Ranger Beads (OD Green / Yellow) | gls_beads_base | 2 |  |
+| `gls_clinometer` | Clinometer | ACE_ItemCore | 2 |  |
+| `gls_curvimeter` | Curvimeter | ACE_ItemCore | 2 |  |
+| `gls_curvimeter_digital` | Curvimeter (Digital) | gls_curvimeter |  |  |
+| `gls_tally_counter` | Tally Counter | ACE_ItemCore | 2 |  |
 
 
 ### CfgEditorCategories
@@ -2209,13 +2296,25 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_landnav` |  |  |  |  |
 
 
+### CfgSounds
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_tally_click` |  |  |  |  |
+| `gls_tally_reset` |  |  |  |  |
+
+
 ### RscTitles (screen layers)
 
-**Top-level (1)**
+**Top-level (3)**
 
 | Classname | Display name | Parent | Scope | Editor subcategory |
 |---|---|---|---|---|
 | `gls_rscbeads` |  |  |  |  |
+| `gls_rscclino` |  |  |  |  |
+| `gls_rsctally` |  |  |  |  |
 
 
 ### Base classes this addon extends
@@ -2230,6 +2329,7 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 | CfgFunctions | `CfgFunctions` |  |
 | CfgFunctions | `GLS` |  |
 | CfgPatches | `CfgPatches` |  |
+| CfgSounds | `CfgSounds` |  |
 | CfgVehicles | `CAManBase` | Man |
 | CfgVehicles | `CfgVehicles` |  |
 | CfgVehicles | `Module_F` | Logic |
@@ -2556,10 +2656,10 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_metal_stairs_2x4m` | Metal Stairs (2x4m) | gls_mod_base | 2 | gls_subcat_bp_metal_stairs |
 | `gls_metal_stairs_4m` | Metal Stairs (1x4m) | gls_mod_base | 2 | gls_subcat_bp_metal_stairs |
 | `gls_mod_base` |  | Wall_F | 0 | gls_subcat_bp_ply_walls |
-| `gls_mod_door_base` | Open at Start | gls_mod_base |  |  |
-| `gls_mod_stu2_base` | Paint (Front) | gls_mod_base |  |  |
-| `gls_mod_stu_base` | Paint | gls_mod_base |  |  |
-| `gls_mod_stu_door_base` | Paint (Front) | gls_mod_door_base |  |  |
+| `gls_mod_door_base` |  | gls_mod_base |  |  |
+| `gls_mod_stu2_base` |  | gls_mod_base |  |  |
+| `gls_mod_stu_base` |  | gls_mod_base |  |  |
+| `gls_mod_stu_door_base` |  | gls_mod_door_base |  |  |
 | `gls_module_building` | Building - Generator | Module_F | 2 |  |
 | `gls_module_shoothouse` | Shoothouse - Generator | Module_F | 2 |  |
 | `gls_ply_catwalk_2x1m` | Wooden Catwalk (2x1m) | gls_mod_base | 2 | gls_subcat_bp_ply_catwalks |
@@ -2710,7 +2810,6 @@ These are the classes the engine advertises to Zeus and the editor.
 
 | Classname | Display name | Defined under |
 |---|---|---|
-| `gls_breach_charge` |  | `CfgVehicles/Item_gls_breach_charge/TransportMagazines` |
 | `gls_door_1_close` | Close Door | `CfgVehicles/gls_cage_door_l_2m/UserActions` |
 | `gls_door_1_locked` | Door Locked | `CfgVehicles/gls_cage_door_l_2m/UserActions` |
 | `gls_door_1_open` | Open Door | `CfgVehicles/gls_cage_door_l_2m/UserActions` |
@@ -2927,6 +3026,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_door_1_close` | Close Door | `CfgVehicles/gls_stu_wall_door_r_2m/UserActions` |
 | `gls_door_1_locked` | Door Locked | `CfgVehicles/gls_stu_wall_door_r_2m/UserActions` |
 | `gls_door_1_open` | Open Door | `CfgVehicles/gls_stu_wall_door_r_2m/UserActions` |
+| `gls_breach_charge` |  | `CfgVehicles/Item_gls_breach_charge/TransportMagazines` |
 
 </details>
 
@@ -3112,7 +3212,7 @@ These are the classes the engine advertises to Zeus and the editor.
 | `gls_brief_print` | Recon Print (10x8 in) | gls_brief_ui_base | 2 |  |
 | `gls_brief_screen_tripod` | Projection Screen (Tripod) | gls_brief_ui_base | 2 | gls_subcat_brief_boards |
 | `gls_brief_screen_tripod_map` | Projection Screen (Tripod, Live Map) | gls_brief_screen_tripod |  |  |
-| `gls_brief_sign_base` | Content | NonStrategic | 0 | gls_subcat_signs |
+| `gls_brief_sign_base` |  | NonStrategic | 0 | gls_subcat_signs |
 | `gls_brief_sign_l_pole` | Sign (Large, Pole) | gls_brief_sign_base | 2 |  |
 | `gls_brief_sign_l_wall` | Sign (Large, Wall) | gls_brief_sign_base | 2 |  |
 | `gls_brief_sign_m_pole` | Sign (Medium, Pole) | gls_brief_sign_base | 2 |  |
@@ -3773,445 +3873,1829 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 ## gls_mountain
 
-Registered classes as in CLASSNAMES_QUICKREF, plus generated rope and net lengths (scope 1, created by script, never placed by hand): `gls_mountain_hang_<cm>` (179 lengths: 0.5 m steps to 60 m, then 1 m to 120 m) and `gls_mountain_net_<cm>` (1-20 m, 39 lengths), the rope-piece models `gls_mountain_seg_<cm>` (local simple objects), bases `gls_mountain_anchor_base`, `gls_mountain_hung_base`, `gls_mountain_hang_base`, `gls_mountain_net_base`, `gls_mountain_struct_base`, and `gls_mountain_tieoff` (edge rigging anchor, scope 1).
+*GLS Mountaineering* - 301 classes.
 
-### CfgVehicles
+### Registered in CfgPatches
 
-| Classname | Display name | Scope |
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 7 entries</summary>
+
+- `item_gls_swissseat`
+- `item_gls_rope`
+- `gls_mountain_anchor`
+- `item_gls_cargonet`
+- `gls_mountain_netbar`
+- `gls_mountain_wall20`
+- `gls_mountain_tower40`
+
+</details>
+
+<details><summary><code>weapons[]</code> - 3 entries</summary>
+
+- `gls_swissseat`
+- `gls_rope`
+- `gls_cargonet`
+
+</details>
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (231)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_mountain_anchor` | Rope Anchor (Eyebolt Plate) | gls_mountain_anchor_base | 2 |  |
+| `gls_mountain_anchor_base` |  | NonStrategic | 0 | gls_subcat_mountain |
+| `gls_mountain_hang_<n>` (179 variants, n = 100 to 12000) |  | gls_mountain_hang_base |  |  |
+| `gls_mountain_hang_base` |  | gls_mountain_hung_base |  |  |
+| `gls_mountain_hung_base` | Rope (Rigged) | NonStrategic | 1 |  |
+| `gls_mountain_net_<n>` (39 variants, n = 100 to 2000) |  | gls_mountain_net_base |  |  |
+| `gls_mountain_net_base` | Cargo Net (Hung) | gls_mountain_hung_base |  |  |
+| `gls_mountain_netbar` | Cargo Net Spar | gls_mountain_anchor_base | 2 |  |
+| `gls_mountain_struct_base` |  | gls_mountain_anchor_base | 0 |  |
+| `gls_mountain_tieoff` | Rope Tie-Off | gls_mountain_anchor_base | 1 |  |
+| `gls_mountain_tower40` | Rappel Tower (40 ft) | gls_mountain_struct_base | 2 |  |
+| `gls_mountain_wall20` | Rappel Wall, Long (20 ft) | gls_mountain_struct_base | 2 |  |
+| `item_gls_cargonet` | Cargo Net | Item_Base_F | 2 | gls_subcat_mountain |
+| `item_gls_rope` | Rappelling Rope | Item_Base_F | 2 | gls_subcat_mountain |
+| `item_gls_swissseat` | Swiss Seat | Item_Base_F | 2 | gls_subcat_mountain |
+
+<details><summary><strong>Nested / sub-classes (31)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `item_gls_swissseat` | Swiss Seat | 2 |
-| `item_gls_rope` | Rappelling Rope | 2 |
-| `gls_mountain_anchor` | Rope Anchor (Eyebolt Plate) | 2 |
-| `item_gls_cargonet` | Cargo Net | 2 |
-| `gls_mountain_netbar` | Cargo Net Spar | 2 |
-| `gls_mountain_wall20` | Rappel Wall, Long (20 ft) | 2 |
-| `gls_mountain_tower40` | Rappel Tower (40 ft) | 2 |
+| `gls_mountain` | Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_mountain_climb` | Grab Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_edge` | Rig Rope Here | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_edgeNet` | Hang Cargo Net Here | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_heli` | Fast Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_net` | Hang Cargo Net | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_off` | Get Off Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_rappel` | Rappel | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_reach` | Reach for Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_recover` | Recover Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_recoverNet` | Recover Cargo Net | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_rig` | Rig Rope | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_tacOff` | Weapon Stowed | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_tacOn` | Weapon Ready | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment/gls_mountain` |
+| `gls_mountain_rigStart` | Rigged at Start | `CfgVehicles/gls_mountain_anchor/Attributes` |
+| `gls_mountain_rigStart` | Ropes Rigged at Start | `CfgVehicles/gls_mountain_anchor_base/Attributes` |
+| `gls_mountain_type` | Rappel Face | `CfgVehicles/gls_mountain_anchor_base/Attributes` |
+| `gls_mountain_metal` | Metal Construction | `CfgVehicles/gls_mountain_netbar/Attributes` |
+| `gls_mountain_rigStart` | Net Hung at Start | `CfgVehicles/gls_mountain_netbar/Attributes` |
+| `gls_mountain_bg` | Slogan Background | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_color` | Slogan Color | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_colorCustom` | Slogan Color (custom) | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_font` | Slogan Font | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_fontCustom` | Slogan Font (custom) | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_image` | Image | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_imgPos` | Image Position | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_l1` | Slogan Line 1 | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_l2` | Slogan Line 2 | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_l3` | Slogan Line 3 | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_metal` | Metal Construction | `CfgVehicles/gls_mountain_struct_base/Attributes` |
+| `gls_mountain_slogan` | Slogan | `CfgVehicles/gls_mountain_struct_base/Attributes` |
 
-### CfgWeapons
+</details>
 
-| Classname | Display name | Scope |
+
+### CfgWeapons (weapons, items, headgear)
+
+**Top-level (3)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_cargonet` | Cargo Net | ACE_ItemCore | 2 |  |
+| `gls_rope` | Rappelling Rope | ACE_ItemCore | 2 |  |
+| `gls_swissseat` | Swiss Seat | ACE_ItemCore | 2 |  |
+
+
+### CfgEditorCategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_cat_assets` | Glass Assets |  |  |  |
+
+
+### CfgEditorSubcategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_subcat_mountain` | Mountaineering |  |  |  |
+
+
+### CfgGesturesMale
+
+<details><summary><strong>Nested / sub-classes (3)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `gls_swissseat` | Swiss Seat | 2 |
-| `gls_rope` | Rappelling Rope | 2 |
-| `gls_cargonet` | Cargo Net | 2 |
+| `gls_rope_jump1` |  | `CfgGesturesMale/States` |
+| `gls_rope_jump2` |  | `CfgGesturesMale/States` |
+| `gls_rope_jump3` |  | `CfgGesturesMale/States` |
+
+</details>
+
+
+### CfgMovesBasic
+
+<details><summary><strong>Nested / sub-classes (6)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_rope_actions` |  | `CfgMovesBasic/Actions` |
+| `gls_rope_baseactions` |  | `CfgMovesBasic/Actions` |
+| `gls_rope_deadactions` |  | `CfgMovesBasic/Actions` |
+| `gls_rope_idleactions` |  | `CfgMovesBasic/Actions` |
+| `gls_rope_idlepistolactions` |  | `CfgMovesBasic/Actions` |
+| `gls_rope_pistolactions` |  | `CfgMovesBasic/Actions` |
+
+</details>
+
+
+### CfgMovesMaleSdr
+
+<details><summary><strong>Nested / sub-classes (24)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_rope_aim` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_frompistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_frompistol_end` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_idling` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_no_actions` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_pistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_pistol_idling` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_pistol_no_actions` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_topistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_aim_topistol_end` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base_aim` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base_idle` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base_idlepistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base_marksman` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_base_pistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_die` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_die_pistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle_idling` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle_no_actions` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle_pistol` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle_pistol_idling` |  | `CfgMovesMaleSdr/States` |
+| `gls_rope_idle_pistol_no_actions` |  | `CfgMovesMaleSdr/States` |
+
+</details>
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_mountain` |  |  |  |  |
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgEditorCategories | `CfgEditorCategories` |  |
+| CfgEditorSubcategories | `CfgEditorSubcategories` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgGesturesMale | `Actions` |  |
+| CfgGesturesMale | `BlendAnims` |  |
+| CfgGesturesMale | `CfgGesturesMale` |  |
+| CfgGesturesMale | `Default` |  |
+| CfgGesturesMale | `ManActions` |  |
+| CfgGesturesMale | `States` |  |
+| CfgMovesBasic | `Actions` |  |
+| CfgMovesBasic | `CfgMovesBasic` |  |
+| CfgMovesBasic | `ManActions` |  |
+| CfgMovesMaleSdr | `BlendAnims` | BlendAnims |
+| CfgMovesMaleSdr | `CfgMovesMaleSdr` |  |
+| CfgMovesMaleSdr | `States` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgVehicles | `CAManBase` | Man |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgWeapons | `CfgWeapons` |  |
+
 
 ---
 
 ## gls_fishing
 
-Spawnable classes (scope 1 and 2). Generated from the addon config.
+*GLS Fishing* - 231 classes.
 
-## gls_fishing - CfgMagazines
+### Registered in CfgPatches
 
-| Classname | Display name | Scope |
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 99 entries</summary>
+
+- `item_gls_fish_rod_branch`
+- `item_gls_book_fish`
+- `item_gls_fish_rod_spin`
+- `item_gls_fish_rod_fly`
+- `item_gls_dynamite`
+- `item_gls_fish_junk_boot`
+- `gls_module_fishpop`
+- `gls_fishobj_snakehead`
+- `gls_fishobj_walkingcat`
+- `gls_fishobj_mekongcat`
+- `gls_fishobj_tilapia`
+- `gls_fishobj_climbperch`
+- `gls_fishobj_gourami`
+- `gls_fishobj_arowana`
+- `gls_fishobj_barramundi`
+- `gls_fishobj_mahseer`
+- `gls_fishobj_pangasius`
+- `gls_fishobj_milkfish`
+- `gls_fishobj_betta`
+- `gls_fishobj_mudskipper`
+- `gls_fishobj_fwstingray`
+- `gls_fishobj_grouper`
+- `gls_fishobj_snapper`
+- `gls_fishobj_mackerel`
+- `gls_fishobj_yellowfin`
+- `gls_fishobj_mahimahi`
+- `gls_fishobj_blacktip`
+- `gls_fishobj_bullshark`
+- `gls_fishobj_hammerhead`
+- `gls_fishobj_puffer`
+- `gls_fishobj_clownfish`
+- `gls_fishobj_moray`
+- `gls_fishobj_barracuda`
+- `gls_fishobj_parrotfish`
+- `gls_fishobj_pomfret`
+- `gls_fishobj_coraltrout`
+- `gls_fishobj_gtrevally`
+- `gls_fishobj_lionfish`
+- `gls_fishobj_grasscarp`
+- `gls_fishobj_goldfish`
+- `gls_fishobj_koi`
+- `gls_fishobj_eel`
+- `gls_fishobj_ayu`
+- `gls_fishobj_amberjack`
+- `gls_fishobj_sturgeon`
+- `gls_fishobj_rohu`
+- `gls_fishobj_hilsa`
+- `gls_fishobj_wallago`
+- `gls_fishobj_goonch`
+- `gls_fishobj_nileperch`
+- `gls_fishobj_tigerfish`
+- `gls_fishobj_seabream`
+- `gls_fishobj_lungfish`
+- `gls_fishobj_perch`
+- `gls_fishobj_carp`
+- `gls_fishobj_pike`
+- `gls_fishobj_browntrout`
+- `gls_fishobj_salmon`
+- `gls_fishobj_wels`
+- `gls_fishobj_zander`
+- `gls_fishobj_cod`
+- `gls_fishobj_herring`
+- `gls_fishobj_seabass`
+- `gls_fishobj_flounder`
+- `gls_fishobj_halibut`
+- `gls_fishobj_bream`
+- `gls_fishobj_lmbass`
+- `gls_fishobj_bluegill`
+- `gls_fishobj_catfish`
+- `gls_fishobj_rbtrout`
+- `gls_fishobj_stripedbass`
+- `gls_fishobj_crappie`
+- `gls_fishobj_gar`
+- `gls_fishobj_musky`
+- `gls_fishobj_sockeye`
+- `gls_fishobj_redfish`
+- `gls_fishobj_tarpon`
+- `gls_fishobj_walleye`
+- `gls_fishobj_snook`
+- `gls_fishobj_bonefish`
+- `gls_fishobj_marlin`
+- `gls_fishobj_piranha`
+- `gls_fishobj_peacockbass`
+- `gls_fishobj_arapaima`
+- `gls_fishobj_pacu`
+- `gls_fishobj_electriceel`
+- `gls_fishobj_redtailcat`
+- `gls_fishobj_dorado`
+- `gls_fishobj_humuhumu`
+- `gls_fishobj_murraycod`
+- `gls_fishobj_char`
+- `gls_fishobj_greenlandshark`
+- `gls_fishobj_anglerfish`
+- `gls_fishobj_sunfish`
+- `gls_fishobj_coelacanth`
+- `gls_fishobj_oarfish`
+- `gls_fishobj_blobfish`
+- `gls_fishobj_axolotl`
+- `gls_fishobj_piranha_gold`
+
+</details>
+
+<details><summary><code>weapons[]</code> - 102 entries</summary>
+
+- `gls_fish_rod_branch`
+- `gls_book_fish`
+- `gls_fish_rod_spin`
+- `gls_fish_rod_fly`
+- `gls_fish_junk_boot`
+- `gls_fish_junk_can`
+- `gls_fish_junk_sandal`
+- `gls_fish_junk_line`
+- `gls_fish_junk_branch`
+- `gls_fish_junk_weeds`
+- `gls_fish_snakehead`
+- `gls_fish_walkingcat`
+- `gls_fish_mekongcat`
+- `gls_fish_tilapia`
+- `gls_fish_climbperch`
+- `gls_fish_gourami`
+- `gls_fish_arowana`
+- `gls_fish_barramundi`
+- `gls_fish_mahseer`
+- `gls_fish_pangasius`
+- `gls_fish_milkfish`
+- `gls_fish_betta`
+- `gls_fish_mudskipper`
+- `gls_fish_fwstingray`
+- `gls_fish_grouper`
+- `gls_fish_snapper`
+- `gls_fish_mackerel`
+- `gls_fish_yellowfin`
+- `gls_fish_mahimahi`
+- `gls_fish_blacktip`
+- `gls_fish_bullshark`
+- `gls_fish_hammerhead`
+- `gls_fish_puffer`
+- `gls_fish_clownfish`
+- `gls_fish_moray`
+- `gls_fish_barracuda`
+- `gls_fish_parrotfish`
+- `gls_fish_pomfret`
+- `gls_fish_coraltrout`
+- `gls_fish_gtrevally`
+- `gls_fish_lionfish`
+- `gls_fish_grasscarp`
+- `gls_fish_goldfish`
+- `gls_fish_koi`
+- `gls_fish_eel`
+- `gls_fish_ayu`
+- `gls_fish_amberjack`
+- `gls_fish_sturgeon`
+- `gls_fish_rohu`
+- `gls_fish_hilsa`
+- `gls_fish_wallago`
+- `gls_fish_goonch`
+- `gls_fish_nileperch`
+- `gls_fish_tigerfish`
+- `gls_fish_seabream`
+- `gls_fish_lungfish`
+- `gls_fish_perch`
+- `gls_fish_carp`
+- `gls_fish_pike`
+- `gls_fish_browntrout`
+- `gls_fish_salmon`
+- `gls_fish_wels`
+- `gls_fish_zander`
+- `gls_fish_cod`
+- `gls_fish_herring`
+- `gls_fish_seabass`
+- `gls_fish_flounder`
+- `gls_fish_halibut`
+- `gls_fish_bream`
+- `gls_fish_lmbass`
+- `gls_fish_bluegill`
+- `gls_fish_catfish`
+- `gls_fish_rbtrout`
+- `gls_fish_stripedbass`
+- `gls_fish_crappie`
+- `gls_fish_gar`
+- `gls_fish_musky`
+- `gls_fish_sockeye`
+- `gls_fish_redfish`
+- `gls_fish_tarpon`
+- `gls_fish_walleye`
+- `gls_fish_snook`
+- `gls_fish_bonefish`
+- `gls_fish_marlin`
+- `gls_fish_piranha`
+- `gls_fish_peacockbass`
+- `gls_fish_arapaima`
+- `gls_fish_pacu`
+- `gls_fish_electriceel`
+- `gls_fish_redtailcat`
+- `gls_fish_dorado`
+- `gls_fish_humuhumu`
+- `gls_fish_murraycod`
+- `gls_fish_char`
+- `gls_fish_greenlandshark`
+- `gls_fish_anglerfish`
+- `gls_fish_sunfish`
+- `gls_fish_coelacanth`
+- `gls_fish_oarfish`
+- `gls_fish_blobfish`
+- `gls_fish_axolotl`
+- `gls_fish_piranha_gold`
+
+</details>
+
+<details><summary><code>magazines[]</code> - 1 entries</summary>
+
+- `gls_dynamite`
+
+</details>
+
+
+### CfgMagazines (magazines, carried items)
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_dynamite` | Dynamite | HandGrenade | 2 |  |
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (100)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fishobj_amberjack` | Fish, Large (Amberjack) | gls_fishobj_base |  |  |
+| `gls_fishobj_anglerfish` | Fish, Medium (Anglerfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_arapaima` | Fish, Huge (Arapaima) | gls_fishobj_base |  |  |
+| `gls_fishobj_arowana` | Fish, Large (Asian Arowana) | gls_fishobj_base |  |  |
+| `gls_fishobj_axolotl` | Fish, Medium (Axolotl) | gls_fishobj_base |  |  |
+| `gls_fishobj_ayu` | Fish, Small (Ayu (Sweetfish)) | gls_fishobj_base |  |  |
+| `gls_fishobj_barracuda` | Fish, Large (Barracuda) | gls_fishobj_base |  |  |
+| `gls_fishobj_barramundi` | Fish, Large (Barramundi) | gls_fishobj_base |  |  |
+| `gls_fishobj_base` | Fish | ThingX | 1 | gls_subcat_fishing |
+| `gls_fishobj_betta` | Fish, Small (Siamese Fighting Fish) | gls_fishobj_base |  |  |
+| `gls_fishobj_blacktip` | Fish, Large (Blacktip Reef Shark) | gls_fishobj_base |  |  |
+| `gls_fishobj_blobfish` | Fish, Small (Blobfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_bluegill` | Fish, Small (Bluegill) | gls_fishobj_base |  |  |
+| `gls_fishobj_bonefish` | Fish, Medium (Bonefish) | gls_fishobj_base |  |  |
+| `gls_fishobj_bream` | Fish, Medium (Common Bream) | gls_fishobj_base |  |  |
+| `gls_fishobj_browntrout` | Fish, Medium (Brown Trout) | gls_fishobj_base |  |  |
+| `gls_fishobj_bullshark` | Fish, Huge (Bull Shark) | gls_fishobj_base |  |  |
+| `gls_fishobj_carp` | Fish, Medium (Common Carp) | gls_fishobj_base |  |  |
+| `gls_fishobj_catfish` | Fish, Large (Channel Catfish) | gls_fishobj_base | 2 |  |
+| `gls_fishobj_char` | Fish, Medium (Arctic Char) | gls_fishobj_base |  |  |
+| `gls_fishobj_climbperch` | Fish, Small (Climbing Perch) | gls_fishobj_base |  |  |
+| `gls_fishobj_clownfish` | Fish, Small (Clownfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_cod` | Fish, Large (Atlantic Cod) | gls_fishobj_base |  |  |
+| `gls_fishobj_coelacanth` | Fish, Large (Coelacanth) | gls_fishobj_base |  |  |
+| `gls_fishobj_coraltrout` | Fish, Medium (Coral Trout) | gls_fishobj_base |  |  |
+| `gls_fishobj_crappie` | Fish, Small (Crappie) | gls_fishobj_base |  |  |
+| `gls_fishobj_dorado` | Fish, Large (Golden Dorado) | gls_fishobj_base |  |  |
+| `gls_fishobj_eel` | Fish, Medium (Freshwater Eel) | gls_fishobj_base |  |  |
+| `gls_fishobj_electriceel` | Fish, Large (Electric Eel) | gls_fishobj_base |  |  |
+| `gls_fishobj_flounder` | Fish, Medium (Flounder) | gls_fishobj_base |  |  |
+| `gls_fishobj_fwstingray` | Fish, Large (Giant Freshwater Stingray) | gls_fishobj_base |  |  |
+| `gls_fishobj_gar` | Fish, Huge (Alligator Gar) | gls_fishobj_base |  |  |
+| `gls_fishobj_goldfish` | Fish, Small (Goldfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_goonch` | Fish, Huge (Goonch Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_gourami` | Fish, Medium (Giant Gourami) | gls_fishobj_base |  |  |
+| `gls_fishobj_grasscarp` | Fish, Large (Grass Carp) | gls_fishobj_base |  |  |
+| `gls_fishobj_greenlandshark` | Fish, Huge (Greenland Shark) | gls_fishobj_base |  |  |
+| `gls_fishobj_grouper` | Fish, Large (Grouper) | gls_fishobj_base |  |  |
+| `gls_fishobj_gtrevally` | Fish, Large (Giant Trevally) | gls_fishobj_base |  |  |
+| `gls_fishobj_halibut` | Fish, Large (Halibut) | gls_fishobj_base |  |  |
+| `gls_fishobj_hammerhead` | Fish, Huge (Hammerhead Shark) | gls_fishobj_base |  |  |
+| `gls_fishobj_herring` | Fish, Small (Herring) | gls_fishobj_base |  |  |
+| `gls_fishobj_hilsa` | Fish, Medium (Hilsa) | gls_fishobj_base |  |  |
+| `gls_fishobj_humuhumu` | Fish, Small (Humuhumunukunukuāpua‘a) | gls_fishobj_base |  |  |
+| `gls_fishobj_koi` | Fish, Medium (Koi) | gls_fishobj_base |  |  |
+| `gls_fishobj_lionfish` | Fish, Small (Lionfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_lmbass` | Fish, Medium (Largemouth Bass) | gls_fishobj_base |  |  |
+| `gls_fishobj_lungfish` | Fish, Large (African Lungfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_mackerel` | Fish, Medium (Mackerel) | gls_fishobj_base |  |  |
+| `gls_fishobj_mahimahi` | Fish, Large (Mahi-Mahi) | gls_fishobj_base |  |  |
+| `gls_fishobj_mahseer` | Fish, Large (Golden Mahseer) | gls_fishobj_base |  |  |
+| `gls_fishobj_marlin` | Fish, Huge (Blue Marlin) | gls_fishobj_base |  |  |
+| `gls_fishobj_mekongcat` | Fish, Huge (Mekong Giant Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_milkfish` | Fish, Medium (Milkfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_moray` | Fish, Large (Moray Eel) | gls_fishobj_base |  |  |
+| `gls_fishobj_mudskipper` | Fish, Small (Mudskipper) | gls_fishobj_base |  |  |
+| `gls_fishobj_murraycod` | Fish, Large (Murray Cod) | gls_fishobj_base |  |  |
+| `gls_fishobj_musky` | Fish, Large (Muskellunge) | gls_fishobj_base |  |  |
+| `gls_fishobj_nileperch` | Fish, Huge (Nile Perch) | gls_fishobj_base |  |  |
+| `gls_fishobj_oarfish` | Fish, Huge (Oarfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_pacu` | Fish, Medium (Pacu) | gls_fishobj_base |  |  |
+| `gls_fishobj_pangasius` | Fish, Large (Iridescent Shark) | gls_fishobj_base |  |  |
+| `gls_fishobj_parrotfish` | Fish, Medium (Parrotfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_peacockbass` | Fish, Medium (Peacock Bass) | gls_fishobj_base |  |  |
+| `gls_fishobj_perch` | Fish, Small (Perch) | gls_fishobj_base | 2 |  |
+| `gls_fishobj_pike` | Fish, Large (Northern Pike) | gls_fishobj_base |  |  |
+| `gls_fishobj_piranha` | Fish, Small (Red-Bellied Piranha) | gls_fishobj_base |  |  |
+| `gls_fishobj_piranha_gold` | Fish, Small (Golden Piranha) | gls_fishobj_base |  |  |
+| `gls_fishobj_pomfret` | Fish, Medium (Pomfret) | gls_fishobj_base |  |  |
+| `gls_fishobj_puffer` | Fish, Small (Pufferfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_rbtrout` | Fish, Medium (Rainbow Trout) | gls_fishobj_base |  |  |
+| `gls_fishobj_redfish` | Fish, Large (Red Drum) | gls_fishobj_base |  |  |
+| `gls_fishobj_redtailcat` | Fish, Large (Redtail Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_rohu` | Fish, Medium (Rohu) | gls_fishobj_base |  |  |
+| `gls_fishobj_salmon` | Fish, Large (Atlantic Salmon) | gls_fishobj_base |  |  |
+| `gls_fishobj_seabass` | Fish, Medium (European Sea Bass) | gls_fishobj_base |  |  |
+| `gls_fishobj_seabream` | Fish, Medium (Sea Bream) | gls_fishobj_base |  |  |
+| `gls_fishobj_snakehead` | Fish, Medium (Snakehead) | gls_fishobj_base |  |  |
+| `gls_fishobj_snapper` | Fish, Medium (Red Snapper) | gls_fishobj_base |  |  |
+| `gls_fishobj_snook` | Fish, Large (Snook) | gls_fishobj_base |  |  |
+| `gls_fishobj_sockeye` | Fish, Large (Sockeye Salmon) | gls_fishobj_base |  |  |
+| `gls_fishobj_stripedbass` | Fish, Large (Striped Bass) | gls_fishobj_base |  |  |
+| `gls_fishobj_sturgeon` | Fish, Large (Sturgeon) | gls_fishobj_base |  |  |
+| `gls_fishobj_sunfish` | Fish, Huge (Ocean Sunfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_tarpon` | Fish, Huge (Tarpon) | gls_fishobj_base |  |  |
+| `gls_fishobj_tigerfish` | Fish, Medium (Tigerfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_tilapia` | Fish, Medium (Tilapia) | gls_fishobj_base |  |  |
+| `gls_fishobj_walkingcat` | Fish, Medium (Walking Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_wallago` | Fish, Large (Wallago Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_walleye` | Fish, Medium (Walleye) | gls_fishobj_base |  |  |
+| `gls_fishobj_wels` | Fish, Huge (Wels Catfish) | gls_fishobj_base |  |  |
+| `gls_fishobj_yellowfin` | Fish, Huge (Yellowfin Tuna) | gls_fishobj_base |  |  |
+| `gls_fishobj_zander` | Fish, Medium (Zander) | gls_fishobj_base |  |  |
+| `gls_module_fishpop` | Fishing - Fish Population | Module_F | 2 |  |
+| `item_gls_book_fish` | Fish: A Field Guide for the Hungry and the Bored | Item_Base_F | 2 | gls_subcat_books |
+| `item_gls_dynamite` | Dynamite | Item_Base_F | 2 | gls_subcat_fishing |
+| `item_gls_fish_junk_boot` | Junk: Old Boot | Item_Base_F | 2 | gls_subcat_fishing |
+| `item_gls_fish_rod_branch` | Fishing Pole (Branch) | Item_Base_F | 2 | gls_subcat_fishing |
+| `item_gls_fish_rod_fly` | Fishing Rod (Fly Reel) | Item_Base_F | 2 | gls_subcat_fishing |
+| `item_gls_fish_rod_spin` | Fishing Rod (Spincast Reel) | Item_Base_F | 2 | gls_subcat_fishing |
+
+<details><summary><strong>Nested / sub-classes (11)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `gls_dynamite` | Dynamite | 2 |
+| `gls_fish_cast` | Fish | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_fish_pole` | Make a Fishing Pole | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_fish_put` | Put Down Fish | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_fish_reel` | Reel In | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_fish_take` | Take Fish | `CfgVehicles/gls_fishobj_base/ACE_Actions/ACE_MainActions` |
+| `gls_fish_odd` | Oddballs | `CfgVehicles/gls_module_fishpop/Attributes` |
+| `gls_fish_pole` | Make a Fishing Pole | `CfgVehicles/gls_module_fishpop/Attributes` |
+| `gls_fish_region` | Region | `CfgVehicles/gls_module_fishpop/Attributes` |
+| `gls_fish_water` | Water | `CfgVehicles/gls_module_fishpop/Attributes` |
+| `gls_fish_whole` | Whole Mission | `CfgVehicles/gls_module_fishpop/Attributes` |
+| `gls_book_read` | Read | `CfgVehicles/item_gls_book_fish/ACE_Actions/ACE_MainActions` |
 
-## gls_fishing - CfgVehicles
+</details>
 
-| Classname | Display name | Scope |
+
+### CfgWeapons (weapons, items, headgear)
+
+**Top-level (103)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_book_fish` | Fish: A Field Guide for the Hungry and the Bored | CBA_MiscItem | 2 |  |
+| `gls_fish_amberjack` | Fish, Large (Amberjack) | gls_fish_base |  |  |
+| `gls_fish_anglerfish` | Fish, Medium (Anglerfish) | gls_fish_base |  |  |
+| `gls_fish_arapaima` | Fish, Huge (Arapaima) | gls_fish_base |  |  |
+| `gls_fish_arowana` | Fish, Large (Asian Arowana) | gls_fish_base |  |  |
+| `gls_fish_axolotl` | Fish, Medium (Axolotl) | gls_fish_base |  |  |
+| `gls_fish_ayu` | Fish, Small (Ayu (Sweetfish)) | gls_fish_base |  |  |
+| `gls_fish_barracuda` | Fish, Large (Barracuda) | gls_fish_base |  |  |
+| `gls_fish_barramundi` | Fish, Large (Barramundi) | gls_fish_base |  |  |
+| `gls_fish_base` | Fish | ACE_ItemCore | 2 |  |
+| `gls_fish_betta` | Fish, Small (Siamese Fighting Fish) | gls_fish_base |  |  |
+| `gls_fish_blacktip` | Fish, Large (Blacktip Reef Shark) | gls_fish_base |  |  |
+| `gls_fish_blobfish` | Fish, Small (Blobfish) | gls_fish_base |  |  |
+| `gls_fish_bluegill` | Fish, Small (Bluegill) | gls_fish_base |  |  |
+| `gls_fish_bonefish` | Fish, Medium (Bonefish) | gls_fish_base |  |  |
+| `gls_fish_bream` | Fish, Medium (Common Bream) | gls_fish_base |  |  |
+| `gls_fish_browntrout` | Fish, Medium (Brown Trout) | gls_fish_base |  |  |
+| `gls_fish_bullshark` | Fish, Huge (Bull Shark) | gls_fish_base |  |  |
+| `gls_fish_carp` | Fish, Medium (Common Carp) | gls_fish_base |  |  |
+| `gls_fish_catfish` | Fish, Large (Channel Catfish) | gls_fish_base |  |  |
+| `gls_fish_char` | Fish, Medium (Arctic Char) | gls_fish_base |  |  |
+| `gls_fish_climbperch` | Fish, Small (Climbing Perch) | gls_fish_base |  |  |
+| `gls_fish_clownfish` | Fish, Small (Clownfish) | gls_fish_base |  |  |
+| `gls_fish_cod` | Fish, Large (Atlantic Cod) | gls_fish_base |  |  |
+| `gls_fish_coelacanth` | Fish, Large (Coelacanth) | gls_fish_base |  |  |
+| `gls_fish_coraltrout` | Fish, Medium (Coral Trout) | gls_fish_base |  |  |
+| `gls_fish_crappie` | Fish, Small (Crappie) | gls_fish_base |  |  |
+| `gls_fish_dorado` | Fish, Large (Golden Dorado) | gls_fish_base |  |  |
+| `gls_fish_eel` | Fish, Medium (Freshwater Eel) | gls_fish_base |  |  |
+| `gls_fish_electriceel` | Fish, Large (Electric Eel) | gls_fish_base |  |  |
+| `gls_fish_flounder` | Fish, Medium (Flounder) | gls_fish_base |  |  |
+| `gls_fish_fwstingray` | Fish, Large (Giant Freshwater Stingray) | gls_fish_base |  |  |
+| `gls_fish_gar` | Fish, Huge (Alligator Gar) | gls_fish_base |  |  |
+| `gls_fish_goldfish` | Fish, Small (Goldfish) | gls_fish_base |  |  |
+| `gls_fish_goonch` | Fish, Huge (Goonch Catfish) | gls_fish_base |  |  |
+| `gls_fish_gourami` | Fish, Medium (Giant Gourami) | gls_fish_base |  |  |
+| `gls_fish_grasscarp` | Fish, Large (Grass Carp) | gls_fish_base |  |  |
+| `gls_fish_greenlandshark` | Fish, Huge (Greenland Shark) | gls_fish_base |  |  |
+| `gls_fish_grouper` | Fish, Large (Grouper) | gls_fish_base |  |  |
+| `gls_fish_gtrevally` | Fish, Large (Giant Trevally) | gls_fish_base |  |  |
+| `gls_fish_halibut` | Fish, Large (Halibut) | gls_fish_base |  |  |
+| `gls_fish_hammerhead` | Fish, Huge (Hammerhead Shark) | gls_fish_base |  |  |
+| `gls_fish_herring` | Fish, Small (Herring) | gls_fish_base |  |  |
+| `gls_fish_hilsa` | Fish, Medium (Hilsa) | gls_fish_base |  |  |
+| `gls_fish_humuhumu` | Fish, Small (Humuhumunukunukuāpua‘a) | gls_fish_base |  |  |
+| `gls_fish_junk_boot` | Junk: Old Boot | ACE_ItemCore | 2 |  |
+| `gls_fish_junk_branch` | Junk: Waterlogged Branch | gls_fish_junk_boot |  |  |
+| `gls_fish_junk_can` | Junk: Rusted Tin Can | gls_fish_junk_boot |  |  |
+| `gls_fish_junk_line` | Junk: Tangled Fishing Line | gls_fish_junk_boot |  |  |
+| `gls_fish_junk_sandal` | Junk: Sandal | gls_fish_junk_boot |  |  |
+| `gls_fish_junk_weeds` | Junk: Water Weeds | gls_fish_junk_boot |  |  |
+| `gls_fish_koi` | Fish, Medium (Koi) | gls_fish_base |  |  |
+| `gls_fish_lionfish` | Fish, Small (Lionfish) | gls_fish_base |  |  |
+| `gls_fish_lmbass` | Fish, Medium (Largemouth Bass) | gls_fish_base |  |  |
+| `gls_fish_lungfish` | Fish, Large (African Lungfish) | gls_fish_base |  |  |
+| `gls_fish_mackerel` | Fish, Medium (Mackerel) | gls_fish_base |  |  |
+| `gls_fish_mahimahi` | Fish, Large (Mahi-Mahi) | gls_fish_base |  |  |
+| `gls_fish_mahseer` | Fish, Large (Golden Mahseer) | gls_fish_base |  |  |
+| `gls_fish_marlin` | Fish, Huge (Blue Marlin) | gls_fish_base |  |  |
+| `gls_fish_mekongcat` | Fish, Huge (Mekong Giant Catfish) | gls_fish_base |  |  |
+| `gls_fish_milkfish` | Fish, Medium (Milkfish) | gls_fish_base |  |  |
+| `gls_fish_moray` | Fish, Large (Moray Eel) | gls_fish_base |  |  |
+| `gls_fish_mudskipper` | Fish, Small (Mudskipper) | gls_fish_base |  |  |
+| `gls_fish_murraycod` | Fish, Large (Murray Cod) | gls_fish_base |  |  |
+| `gls_fish_musky` | Fish, Large (Muskellunge) | gls_fish_base |  |  |
+| `gls_fish_nileperch` | Fish, Huge (Nile Perch) | gls_fish_base |  |  |
+| `gls_fish_oarfish` | Fish, Huge (Oarfish) | gls_fish_base |  |  |
+| `gls_fish_pacu` | Fish, Medium (Pacu) | gls_fish_base |  |  |
+| `gls_fish_pangasius` | Fish, Large (Iridescent Shark) | gls_fish_base |  |  |
+| `gls_fish_parrotfish` | Fish, Medium (Parrotfish) | gls_fish_base |  |  |
+| `gls_fish_peacockbass` | Fish, Medium (Peacock Bass) | gls_fish_base |  |  |
+| `gls_fish_perch` | Fish, Small (Perch) | gls_fish_base |  |  |
+| `gls_fish_pike` | Fish, Large (Northern Pike) | gls_fish_base |  |  |
+| `gls_fish_piranha` | Fish, Small (Red-Bellied Piranha) | gls_fish_base |  |  |
+| `gls_fish_piranha_gold` | Fish, Small (Golden Piranha) | gls_fish_base |  |  |
+| `gls_fish_pomfret` | Fish, Medium (Pomfret) | gls_fish_base |  |  |
+| `gls_fish_puffer` | Fish, Small (Pufferfish) | gls_fish_base |  |  |
+| `gls_fish_rbtrout` | Fish, Medium (Rainbow Trout) | gls_fish_base |  |  |
+| `gls_fish_redfish` | Fish, Large (Red Drum) | gls_fish_base |  |  |
+| `gls_fish_redtailcat` | Fish, Large (Redtail Catfish) | gls_fish_base |  |  |
+| `gls_fish_rod_branch` | Fishing Pole (Branch) | ACE_ItemCore | 2 |  |
+| `gls_fish_rod_fly` | Fishing Rod (Fly Reel) | gls_fish_rod_branch |  |  |
+| `gls_fish_rod_spin` | Fishing Rod (Spincast Reel) | gls_fish_rod_branch |  |  |
+| `gls_fish_rohu` | Fish, Medium (Rohu) | gls_fish_base |  |  |
+| `gls_fish_salmon` | Fish, Large (Atlantic Salmon) | gls_fish_base |  |  |
+| `gls_fish_seabass` | Fish, Medium (European Sea Bass) | gls_fish_base |  |  |
+| `gls_fish_seabream` | Fish, Medium (Sea Bream) | gls_fish_base |  |  |
+| `gls_fish_snakehead` | Fish, Medium (Snakehead) | gls_fish_base |  |  |
+| `gls_fish_snapper` | Fish, Medium (Red Snapper) | gls_fish_base |  |  |
+| `gls_fish_snook` | Fish, Large (Snook) | gls_fish_base |  |  |
+| `gls_fish_sockeye` | Fish, Large (Sockeye Salmon) | gls_fish_base |  |  |
+| `gls_fish_stripedbass` | Fish, Large (Striped Bass) | gls_fish_base |  |  |
+| `gls_fish_sturgeon` | Fish, Large (Sturgeon) | gls_fish_base |  |  |
+| `gls_fish_sunfish` | Fish, Huge (Ocean Sunfish) | gls_fish_base |  |  |
+| `gls_fish_tarpon` | Fish, Huge (Tarpon) | gls_fish_base |  |  |
+| `gls_fish_tigerfish` | Fish, Medium (Tigerfish) | gls_fish_base |  |  |
+| `gls_fish_tilapia` | Fish, Medium (Tilapia) | gls_fish_base |  |  |
+| `gls_fish_walkingcat` | Fish, Medium (Walking Catfish) | gls_fish_base |  |  |
+| `gls_fish_wallago` | Fish, Large (Wallago Catfish) | gls_fish_base |  |  |
+| `gls_fish_walleye` | Fish, Medium (Walleye) | gls_fish_base |  |  |
+| `gls_fish_wels` | Fish, Huge (Wels Catfish) | gls_fish_base |  |  |
+| `gls_fish_yellowfin` | Fish, Huge (Yellowfin Tuna) | gls_fish_base |  |  |
+| `gls_fish_zander` | Fish, Medium (Zander) | gls_fish_base |  |  |
+
+<details><summary><strong>Nested / sub-classes (1)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `gls_fishobj_amberjack` | Fish, Large (Amberjack) | 1 |
-| `gls_fishobj_anglerfish` | Fish, Medium (Anglerfish) | 1 |
-| `gls_fishobj_arapaima` | Fish, Huge (Arapaima) | 1 |
-| `gls_fishobj_arowana` | Fish, Large (Asian Arowana) | 1 |
-| `gls_fishobj_axolotl` | Fish, Medium (Axolotl) | 1 |
-| `gls_fishobj_ayu` | Fish, Small (Ayu (Sweetfish)) | 1 |
-| `gls_fishobj_barracuda` | Fish, Large (Barracuda) | 1 |
-| `gls_fishobj_barramundi` | Fish, Large (Barramundi) | 1 |
-| `gls_fishobj_base` | Fish | 1 |
-| `gls_fishobj_betta` | Fish, Small (Siamese Fighting Fish) | 1 |
-| `gls_fishobj_blacktip` | Fish, Large (Blacktip Reef Shark) | 1 |
-| `gls_fishobj_blobfish` | Fish, Small (Blobfish) | 1 |
-| `gls_fishobj_bluegill` | Fish, Small (Bluegill) | 1 |
-| `gls_fishobj_bonefish` | Fish, Medium (Bonefish) | 1 |
-| `gls_fishobj_bream` | Fish, Medium (Common Bream) | 1 |
-| `gls_fishobj_browntrout` | Fish, Medium (Brown Trout) | 1 |
-| `gls_fishobj_bullshark` | Fish, Huge (Bull Shark) | 1 |
-| `gls_fishobj_carp` | Fish, Medium (Common Carp) | 1 |
-| `gls_fishobj_catfish` | Fish, Large (Channel Catfish) | 2 |
-| `gls_fishobj_char` | Fish, Medium (Arctic Char) | 1 |
-| `gls_fishobj_climbperch` | Fish, Small (Climbing Perch) | 1 |
-| `gls_fishobj_clownfish` | Fish, Small (Clownfish) | 1 |
-| `gls_fishobj_cod` | Fish, Large (Atlantic Cod) | 1 |
-| `gls_fishobj_coelacanth` | Fish, Large (Coelacanth) | 1 |
-| `gls_fishobj_coraltrout` | Fish, Medium (Coral Trout) | 1 |
-| `gls_fishobj_crappie` | Fish, Small (Crappie) | 1 |
-| `gls_fishobj_dorado` | Fish, Large (Golden Dorado) | 1 |
-| `gls_fishobj_eel` | Fish, Medium (Freshwater Eel) | 1 |
-| `gls_fishobj_electriceel` | Fish, Large (Electric Eel) | 1 |
-| `gls_fishobj_flounder` | Fish, Medium (Flounder) | 1 |
-| `gls_fishobj_fwstingray` | Fish, Large (Giant Freshwater Stingray) | 1 |
-| `gls_fishobj_gar` | Fish, Huge (Alligator Gar) | 1 |
-| `gls_fishobj_goldfish` | Fish, Small (Goldfish) | 1 |
-| `gls_fishobj_goonch` | Fish, Huge (Goonch Catfish) | 1 |
-| `gls_fishobj_gourami` | Fish, Medium (Giant Gourami) | 1 |
-| `gls_fishobj_grasscarp` | Fish, Large (Grass Carp) | 1 |
-| `gls_fishobj_greenlandshark` | Fish, Huge (Greenland Shark) | 1 |
-| `gls_fishobj_grouper` | Fish, Large (Grouper) | 1 |
-| `gls_fishobj_gtrevally` | Fish, Large (Giant Trevally) | 1 |
-| `gls_fishobj_halibut` | Fish, Large (Halibut) | 1 |
-| `gls_fishobj_hammerhead` | Fish, Huge (Hammerhead Shark) | 1 |
-| `gls_fishobj_herring` | Fish, Small (Herring) | 1 |
-| `gls_fishobj_hilsa` | Fish, Medium (Hilsa) | 1 |
-| `gls_fishobj_humuhumu` | Fish, Small (Humuhumunukunukuāpua‘a) | 1 |
-| `gls_fishobj_koi` | Fish, Medium (Koi) | 1 |
-| `gls_fishobj_lionfish` | Fish, Small (Lionfish) | 1 |
-| `gls_fishobj_lmbass` | Fish, Medium (Largemouth Bass) | 1 |
-| `gls_fishobj_lungfish` | Fish, Large (African Lungfish) | 1 |
-| `gls_fishobj_mackerel` | Fish, Medium (Mackerel) | 1 |
-| `gls_fishobj_mahimahi` | Fish, Large (Mahi-Mahi) | 1 |
-| `gls_fishobj_mahseer` | Fish, Large (Golden Mahseer) | 1 |
-| `gls_fishobj_marlin` | Fish, Huge (Blue Marlin) | 1 |
-| `gls_fishobj_mekongcat` | Fish, Huge (Mekong Giant Catfish) | 1 |
-| `gls_fishobj_milkfish` | Fish, Medium (Milkfish) | 1 |
-| `gls_fishobj_moray` | Fish, Large (Moray Eel) | 1 |
-| `gls_fishobj_mudskipper` | Fish, Small (Mudskipper) | 1 |
-| `gls_fishobj_murraycod` | Fish, Large (Murray Cod) | 1 |
-| `gls_fishobj_musky` | Fish, Large (Muskellunge) | 1 |
-| `gls_fishobj_nileperch` | Fish, Huge (Nile Perch) | 1 |
-| `gls_fishobj_oarfish` | Fish, Huge (Oarfish) | 1 |
-| `gls_fishobj_pacu` | Fish, Medium (Pacu) | 1 |
-| `gls_fishobj_pangasius` | Fish, Large (Iridescent Shark) | 1 |
-| `gls_fishobj_parrotfish` | Fish, Medium (Parrotfish) | 1 |
-| `gls_fishobj_peacockbass` | Fish, Medium (Peacock Bass) | 1 |
-| `gls_fishobj_perch` | Fish, Small (Perch) | 2 |
-| `gls_fishobj_pike` | Fish, Large (Northern Pike) | 1 |
-| `gls_fishobj_piranha` | Fish, Small (Red-Bellied Piranha) | 1 |
-| `gls_fishobj_piranha_gold` | Fish, Small (Golden Piranha) | 1 |
-| `gls_fishobj_pomfret` | Fish, Medium (Pomfret) | 1 |
-| `gls_fishobj_puffer` | Fish, Small (Pufferfish) | 1 |
-| `gls_fishobj_rbtrout` | Fish, Medium (Rainbow Trout) | 1 |
-| `gls_fishobj_redfish` | Fish, Large (Red Drum) | 1 |
-| `gls_fishobj_redtailcat` | Fish, Large (Redtail Catfish) | 1 |
-| `gls_fishobj_rohu` | Fish, Medium (Rohu) | 1 |
-| `gls_fishobj_salmon` | Fish, Large (Atlantic Salmon) | 1 |
-| `gls_fishobj_seabass` | Fish, Medium (European Sea Bass) | 1 |
-| `gls_fishobj_seabream` | Fish, Medium (Sea Bream) | 1 |
-| `gls_fishobj_snakehead` | Fish, Medium (Snakehead) | 1 |
-| `gls_fishobj_snapper` | Fish, Medium (Red Snapper) | 1 |
-| `gls_fishobj_snook` | Fish, Large (Snook) | 1 |
-| `gls_fishobj_sockeye` | Fish, Large (Sockeye Salmon) | 1 |
-| `gls_fishobj_stripedbass` | Fish, Large (Striped Bass) | 1 |
-| `gls_fishobj_sturgeon` | Fish, Large (Sturgeon) | 1 |
-| `gls_fishobj_sunfish` | Fish, Huge (Ocean Sunfish) | 1 |
-| `gls_fishobj_tarpon` | Fish, Huge (Tarpon) | 1 |
-| `gls_fishobj_tigerfish` | Fish, Medium (Tigerfish) | 1 |
-| `gls_fishobj_tilapia` | Fish, Medium (Tilapia) | 1 |
-| `gls_fishobj_walkingcat` | Fish, Medium (Walking Catfish) | 1 |
-| `gls_fishobj_wallago` | Fish, Large (Wallago Catfish) | 1 |
-| `gls_fishobj_walleye` | Fish, Medium (Walleye) | 1 |
-| `gls_fishobj_wels` | Fish, Huge (Wels Catfish) | 1 |
-| `gls_fishobj_yellowfin` | Fish, Huge (Yellowfin Tuna) | 1 |
-| `gls_fishobj_zander` | Fish, Medium (Zander) | 1 |
-| `gls_module_fishpop` | Fishing - Fish Population | 2 |
-| `item_gls_book_fish` | Fish: A Field Guide for the Hungry and the Bored | 2 |
-| `item_gls_dynamite` | Dynamite | 2 |
-| `item_gls_fish_junk_boot` | Junk: Old Boot | 2 |
-| `item_gls_fish_rod_branch` | Fishing Pole (Branch) | 2 |
-| `item_gls_fish_rod_fly` | Fishing Rod (Fly Reel) | 2 |
-| `item_gls_fish_rod_spin` | Fishing Rod (Spincast Reel) | 2 |
+| `gls_muzzle_dynamite` |  | `CfgWeapons/Throw` |
 
-## gls_fishing - CfgWeapons
+</details>
 
-| Classname | Display name | Scope |
+
+### CfgAmmo
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_ammo_dynamite` |  | GrenadeHand |  |  |
+
+
+### CfgEditorCategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_cat_assets` | Glass Assets |  |  |  |
+
+
+### CfgEditorSubcategories
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_subcat_books` | Documents & Books |  |  |  |
+| `gls_subcat_fishing` | Fishing |  |  |  |
+
+
+### CfgFactionClasses
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `GLS_ZeusModules` | Glass Modules |  |  |  |
+
+
+### CfgGesturesMale
+
+<details><summary><strong>Nested / sub-classes (3)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `gls_book_fish` | Fish: A Field Guide for the Hungry and the Bored | 2 |
-| `gls_fish_amberjack` | Fish, Large (Amberjack) | 2 |
-| `gls_fish_anglerfish` | Fish, Medium (Anglerfish) | 2 |
-| `gls_fish_arapaima` | Fish, Huge (Arapaima) | 2 |
-| `gls_fish_arowana` | Fish, Large (Asian Arowana) | 2 |
-| `gls_fish_axolotl` | Fish, Medium (Axolotl) | 2 |
-| `gls_fish_ayu` | Fish, Small (Ayu (Sweetfish)) | 2 |
-| `gls_fish_barracuda` | Fish, Large (Barracuda) | 2 |
-| `gls_fish_barramundi` | Fish, Large (Barramundi) | 2 |
-| `gls_fish_base` | Fish | 2 |
-| `gls_fish_betta` | Fish, Small (Siamese Fighting Fish) | 2 |
-| `gls_fish_blacktip` | Fish, Large (Blacktip Reef Shark) | 2 |
-| `gls_fish_blobfish` | Fish, Small (Blobfish) | 2 |
-| `gls_fish_bluegill` | Fish, Small (Bluegill) | 2 |
-| `gls_fish_bonefish` | Fish, Medium (Bonefish) | 2 |
-| `gls_fish_bream` | Fish, Medium (Common Bream) | 2 |
-| `gls_fish_browntrout` | Fish, Medium (Brown Trout) | 2 |
-| `gls_fish_bullshark` | Fish, Huge (Bull Shark) | 2 |
-| `gls_fish_carp` | Fish, Medium (Common Carp) | 2 |
-| `gls_fish_catfish` | Fish, Large (Channel Catfish) | 2 |
-| `gls_fish_char` | Fish, Medium (Arctic Char) | 2 |
-| `gls_fish_climbperch` | Fish, Small (Climbing Perch) | 2 |
-| `gls_fish_clownfish` | Fish, Small (Clownfish) | 2 |
-| `gls_fish_cod` | Fish, Large (Atlantic Cod) | 2 |
-| `gls_fish_coelacanth` | Fish, Large (Coelacanth) | 2 |
-| `gls_fish_coraltrout` | Fish, Medium (Coral Trout) | 2 |
-| `gls_fish_crappie` | Fish, Small (Crappie) | 2 |
-| `gls_fish_dorado` | Fish, Large (Golden Dorado) | 2 |
-| `gls_fish_eel` | Fish, Medium (Freshwater Eel) | 2 |
-| `gls_fish_electriceel` | Fish, Large (Electric Eel) | 2 |
-| `gls_fish_flounder` | Fish, Medium (Flounder) | 2 |
-| `gls_fish_fwstingray` | Fish, Large (Giant Freshwater Stingray) | 2 |
-| `gls_fish_gar` | Fish, Huge (Alligator Gar) | 2 |
-| `gls_fish_goldfish` | Fish, Small (Goldfish) | 2 |
-| `gls_fish_goonch` | Fish, Huge (Goonch Catfish) | 2 |
-| `gls_fish_gourami` | Fish, Medium (Giant Gourami) | 2 |
-| `gls_fish_grasscarp` | Fish, Large (Grass Carp) | 2 |
-| `gls_fish_greenlandshark` | Fish, Huge (Greenland Shark) | 2 |
-| `gls_fish_grouper` | Fish, Large (Grouper) | 2 |
-| `gls_fish_gtrevally` | Fish, Large (Giant Trevally) | 2 |
-| `gls_fish_halibut` | Fish, Large (Halibut) | 2 |
-| `gls_fish_hammerhead` | Fish, Huge (Hammerhead Shark) | 2 |
-| `gls_fish_herring` | Fish, Small (Herring) | 2 |
-| `gls_fish_hilsa` | Fish, Medium (Hilsa) | 2 |
-| `gls_fish_humuhumu` | Fish, Small (Humuhumunukunukuāpua‘a) | 2 |
-| `gls_fish_junk_boot` | Junk: Old Boot | 2 |
-| `gls_fish_junk_branch` | Junk: Waterlogged Branch | 2 |
-| `gls_fish_junk_can` | Junk: Rusted Tin Can | 2 |
-| `gls_fish_junk_line` | Junk: Tangled Fishing Line | 2 |
-| `gls_fish_junk_sandal` | Junk: Sandal | 2 |
-| `gls_fish_junk_weeds` | Junk: Water Weeds | 2 |
-| `gls_fish_koi` | Fish, Medium (Koi) | 2 |
-| `gls_fish_lionfish` | Fish, Small (Lionfish) | 2 |
-| `gls_fish_lmbass` | Fish, Medium (Largemouth Bass) | 2 |
-| `gls_fish_lungfish` | Fish, Large (African Lungfish) | 2 |
-| `gls_fish_mackerel` | Fish, Medium (Mackerel) | 2 |
-| `gls_fish_mahimahi` | Fish, Large (Mahi-Mahi) | 2 |
-| `gls_fish_mahseer` | Fish, Large (Golden Mahseer) | 2 |
-| `gls_fish_marlin` | Fish, Huge (Blue Marlin) | 2 |
-| `gls_fish_mekongcat` | Fish, Huge (Mekong Giant Catfish) | 2 |
-| `gls_fish_milkfish` | Fish, Medium (Milkfish) | 2 |
-| `gls_fish_moray` | Fish, Large (Moray Eel) | 2 |
-| `gls_fish_mudskipper` | Fish, Small (Mudskipper) | 2 |
-| `gls_fish_murraycod` | Fish, Large (Murray Cod) | 2 |
-| `gls_fish_musky` | Fish, Large (Muskellunge) | 2 |
-| `gls_fish_nileperch` | Fish, Huge (Nile Perch) | 2 |
-| `gls_fish_oarfish` | Fish, Huge (Oarfish) | 2 |
-| `gls_fish_pacu` | Fish, Medium (Pacu) | 2 |
-| `gls_fish_pangasius` | Fish, Large (Iridescent Shark) | 2 |
-| `gls_fish_parrotfish` | Fish, Medium (Parrotfish) | 2 |
-| `gls_fish_peacockbass` | Fish, Medium (Peacock Bass) | 2 |
-| `gls_fish_perch` | Fish, Small (Perch) | 2 |
-| `gls_fish_pike` | Fish, Large (Northern Pike) | 2 |
-| `gls_fish_piranha` | Fish, Small (Red-Bellied Piranha) | 2 |
-| `gls_fish_piranha_gold` | Fish, Small (Golden Piranha) | 2 |
-| `gls_fish_pomfret` | Fish, Medium (Pomfret) | 2 |
-| `gls_fish_puffer` | Fish, Small (Pufferfish) | 2 |
-| `gls_fish_rbtrout` | Fish, Medium (Rainbow Trout) | 2 |
-| `gls_fish_redfish` | Fish, Large (Red Drum) | 2 |
-| `gls_fish_redtailcat` | Fish, Large (Redtail Catfish) | 2 |
-| `gls_fish_rod_branch` | Fishing Pole (Branch) | 2 |
-| `gls_fish_rod_fly` | Fishing Rod (Fly Reel) | 2 |
-| `gls_fish_rod_spin` | Fishing Rod (Spincast Reel) | 2 |
-| `gls_fish_rohu` | Fish, Medium (Rohu) | 2 |
-| `gls_fish_salmon` | Fish, Large (Atlantic Salmon) | 2 |
-| `gls_fish_seabass` | Fish, Medium (European Sea Bass) | 2 |
-| `gls_fish_seabream` | Fish, Medium (Sea Bream) | 2 |
-| `gls_fish_snakehead` | Fish, Medium (Snakehead) | 2 |
-| `gls_fish_snapper` | Fish, Medium (Red Snapper) | 2 |
-| `gls_fish_snook` | Fish, Large (Snook) | 2 |
-| `gls_fish_sockeye` | Fish, Large (Sockeye Salmon) | 2 |
-| `gls_fish_stripedbass` | Fish, Large (Striped Bass) | 2 |
-| `gls_fish_sturgeon` | Fish, Large (Sturgeon) | 2 |
-| `gls_fish_sunfish` | Fish, Huge (Ocean Sunfish) | 2 |
-| `gls_fish_tarpon` | Fish, Huge (Tarpon) | 2 |
-| `gls_fish_tigerfish` | Fish, Medium (Tigerfish) | 2 |
-| `gls_fish_tilapia` | Fish, Medium (Tilapia) | 2 |
-| `gls_fish_walkingcat` | Fish, Medium (Walking Catfish) | 2 |
-| `gls_fish_wallago` | Fish, Large (Wallago Catfish) | 2 |
-| `gls_fish_walleye` | Fish, Medium (Walleye) | 2 |
-| `gls_fish_wels` | Fish, Huge (Wels Catfish) | 2 |
-| `gls_fish_yellowfin` | Fish, Huge (Yellowfin Tuna) | 2 |
-| `gls_fish_zander` | Fish, Medium (Zander) | 2 |
+| `gls_fish_calib` |  | `CfgGesturesMale/States` |
+| `gls_fish_hold` |  | `CfgGesturesMale/States` |
+| `gls_fish_hold_out` |  | `CfgGesturesMale/States` |
+
+</details>
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fishing` |  |  |  |  |
+
+
+### CfgSounds
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fish_fuse` |  |  |  |  |
+
+
+### RscTitles (screen layers)
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fish_bar` |  |  |  |  |
+
+<details><summary><strong>Nested / sub-classes (4)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_fish_fill` |  | `RscTitles/gls_fish_bar/controls` |
+| `gls_fish_frame` |  | `RscTitles/gls_fish_bar/controls` |
+| `gls_fish_hint` |  | `RscTitles/gls_fish_bar/controls` |
+| `gls_fish_label` |  | `RscTitles/gls_fish_bar/controls` |
+
+</details>
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgAmmo | `CfgAmmo` |  |
+| CfgEditorCategories | `CfgEditorCategories` |  |
+| CfgEditorSubcategories | `CfgEditorSubcategories` |  |
+| CfgFactionClasses | `CfgFactionClasses` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgGesturesMale | `BlendAnims` |  |
+| CfgGesturesMale | `CfgGesturesMale` |  |
+| CfgGesturesMale | `States` |  |
+| CfgMagazines | `CfgMagazines` |  |
+| CfgMovesBasic | `Actions` |  |
+| CfgMovesBasic | `CfgMovesBasic` |  |
+| CfgMovesBasic | `ManActions` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgSounds | `CfgSounds` |  |
+| CfgVehicles | `CAManBase` | Man |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgVehicles | `Module_F` | Logic |
+| CfgWeapons | `CfgWeapons` |  |
+| CfgWeapons | `Throw` | GrenadeLauncher |
+| RscTitles | `RscTitles` |  |
 
 
 ---
 
 ## gls_sustain
 
-Spawnable classes (scope 1 and 2). Generated from the addon config.
+*GLS Sustain* - 219 classes.
 
-## gls_sustain - CfgVehicles
+### Registered in CfgPatches
 
-| Classname | Display name | Scope |
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 54 entries</summary>
+
+- `gls_sustain_grill`
+- `item_gls_food_fishmeat`
+- `item_gls_food_rice`
+- `item_gls_food_corn`
+- `item_gls_food_banana`
+- `item_gls_food_mango`
+- `item_gls_food_peaches`
+- `item_gls_food_candybar`
+- `item_gls_food_chips`
+- `item_gls_food_cookies`
+- `item_gls_meal_hotchow`
+- `item_gls_meal_square`
+- `gls_sustain_grill_box`
+- `gls_sustain_campfire`
+- `gls_sustain_burner`
+- `gls_sustain_parkgrill`
+- `gls_sustain_cooler`
+- `gls_sustain_cooler_empty`
+- `gls_sustain_listerbag`
+- `gls_sustain_watercan`
+- `item_gls_water_canteen1qt`
+- `item_gls_water_canteen2qt`
+- `item_gls_water_flask`
+- `item_gls_water_bottle20`
+- `item_gls_water_bottle1l`
+- `item_gls_water_camelbak`
+- `item_gls_forage_bamboo`
+- `item_gls_forage_cassava`
+- `item_gls_forage_rambutan`
+- `item_gls_forage_waterspinach`
+- `item_gls_forage_physicnut`
+- `item_gls_forage_blackberries`
+- `item_gls_forage_pokeberries`
+- `item_gls_forage_chanterelle`
+- `item_gls_forage_jackolantern`
+- `item_gls_forage_acorns`
+- `item_gls_forage_wildonion`
+- `item_gls_forage_pricklypear`
+- `item_gls_forage_pinenuts`
+- `item_gls_forage_gourd`
+- `item_gls_book_edibles`
+- `gls_module_forage`
+- `item_gls_bev_drglass`
+- `item_gls_bev_powerthirst`
+- `item_gls_bev_glassweiser`
+- `item_gls_bev_bloodymary`
+- `item_gls_bev_flask`
+- `item_gls_bev_nordicnice`
+- `item_gls_food_meat`
+- `item_gls_hunt_pelt`
+- `item_gls_hunt_hide`
+- `item_gls_hunt_snakeskin`
+- `item_gls_sustain_firesteel`
+- `item_gls_sustain_burner_kit`
+
+</details>
+
+<details><summary><code>weapons[]</code> - 125 entries</summary>
+
+- `gls_sustain_firesteel`
+- `gls_sustain_burner_kit`
+- `gls_food_fishmeat`
+- `gls_food_meat`
+- `gls_hunt_pelt`
+- `gls_hunt_hide`
+- `gls_hunt_snakeskin`
+- `gls_food_rice`
+- `gls_food_corn`
+- `gls_food_banana`
+- `gls_food_mango`
+- `gls_food_peaches`
+- `gls_food_candybar`
+- `gls_food_chips`
+- `gls_food_cookies`
+- `gls_meal_hotchow`
+- `gls_meal_square`
+- `gls_forage_bamboo`
+- `gls_forage_cassava`
+- `gls_forage_rambutan`
+- `gls_forage_waterspinach`
+- `gls_forage_physicnut`
+- `gls_forage_blackberries`
+- `gls_forage_pokeberries`
+- `gls_forage_chanterelle`
+- `gls_forage_jackolantern`
+- `gls_forage_acorns`
+- `gls_forage_wildonion`
+- `gls_forage_pricklypear`
+- `gls_forage_pinenuts`
+- `gls_forage_gourd`
+- `gls_meal_hotchow_x`
+- `gls_meal_square_x`
+- `gls_book_edibles`
+- `gls_bev_drglass`
+- `gls_bev_powerthirst`
+- `gls_bev_glassweiser`
+- `gls_bev_bloodymary`
+- `gls_bev_flask_8`
+- `gls_bev_flask_7`
+- `gls_bev_flask_6`
+- `gls_bev_flask_5`
+- `gls_bev_flask_4`
+- `gls_bev_flask_3`
+- `gls_bev_flask_2`
+- `gls_bev_flask_1`
+- `gls_bev_flask_0`
+- `gls_bev_nordicnice_6`
+- `gls_bev_nordicnice_5`
+- `gls_bev_nordicnice_4`
+- `gls_bev_nordicnice_3`
+- `gls_bev_nordicnice_2`
+- `gls_bev_nordicnice_1`
+- `gls_water_canteen1qt_8`
+- `gls_water_canteen1qt_7`
+- `gls_water_canteen1qt_6`
+- `gls_water_canteen1qt_5`
+- `gls_water_canteen1qt_4`
+- `gls_water_canteen1qt_3`
+- `gls_water_canteen1qt_2`
+- `gls_water_canteen1qt_1`
+- `gls_water_canteen1qt_0`
+- `gls_water_canteen2qt_15`
+- `gls_water_canteen2qt_14`
+- `gls_water_canteen2qt_13`
+- `gls_water_canteen2qt_12`
+- `gls_water_canteen2qt_11`
+- `gls_water_canteen2qt_10`
+- `gls_water_canteen2qt_9`
+- `gls_water_canteen2qt_8`
+- `gls_water_canteen2qt_7`
+- `gls_water_canteen2qt_6`
+- `gls_water_canteen2qt_5`
+- `gls_water_canteen2qt_4`
+- `gls_water_canteen2qt_3`
+- `gls_water_canteen2qt_2`
+- `gls_water_canteen2qt_1`
+- `gls_water_canteen2qt_0`
+- `gls_water_flask_6`
+- `gls_water_flask_5`
+- `gls_water_flask_4`
+- `gls_water_flask_3`
+- `gls_water_flask_2`
+- `gls_water_flask_1`
+- `gls_water_flask_0`
+- `gls_water_bottle20_5`
+- `gls_water_bottle20_4`
+- `gls_water_bottle20_3`
+- `gls_water_bottle20_2`
+- `gls_water_bottle20_1`
+- `gls_water_bottle20_0`
+- `gls_water_bottle1l_8`
+- `gls_water_bottle1l_7`
+- `gls_water_bottle1l_6`
+- `gls_water_bottle1l_5`
+- `gls_water_bottle1l_4`
+- `gls_water_bottle1l_3`
+- `gls_water_bottle1l_2`
+- `gls_water_bottle1l_1`
+- `gls_water_bottle1l_0`
+- `gls_water_camelbak_24`
+- `gls_water_camelbak_23`
+- `gls_water_camelbak_22`
+- `gls_water_camelbak_21`
+- `gls_water_camelbak_20`
+- `gls_water_camelbak_19`
+- `gls_water_camelbak_18`
+- `gls_water_camelbak_17`
+- `gls_water_camelbak_16`
+- `gls_water_camelbak_15`
+- `gls_water_camelbak_14`
+- `gls_water_camelbak_13`
+- `gls_water_camelbak_12`
+- `gls_water_camelbak_11`
+- `gls_water_camelbak_10`
+- `gls_water_camelbak_9`
+- `gls_water_camelbak_8`
+- `gls_water_camelbak_7`
+- `gls_water_camelbak_6`
+- `gls_water_camelbak_5`
+- `gls_water_camelbak_4`
+- `gls_water_camelbak_3`
+- `gls_water_camelbak_2`
+- `gls_water_camelbak_1`
+- `gls_water_camelbak_0`
+
+</details>
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (56)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_module_forage` | Foraging Area | Module_F | 2 |  |
+| `gls_sustain_burner` | Tabletop Propane Grill | gls_sustain_cooker | 2 |  |
+| `gls_sustain_campfire` | Campfire (Spit and Grill) | gls_sustain_cooker | 2 |  |
+| `gls_sustain_cooker` | Cooker | NonStrategic | 0 | gls_subcat_sustain |
+| `gls_sustain_cooler` | Cooler (Provisions) | ReammoBox_F | 2 | gls_subcat_sustain |
+| `gls_sustain_cooler_empty` | Cooler (Empty) | gls_sustain_cooler |  |  |
+| `gls_sustain_grill` | Barrel Grill (55 gal) | gls_sustain_cooker | 2 |  |
+| `gls_sustain_grill_box` | Charcoal Grill (Square, Lid) | gls_sustain_cooker | 2 |  |
+| `gls_sustain_listerbag` | Lister Bag (36 gal) | gls_sustain_watersource | 2 |  |
+| `gls_sustain_parkgrill` | Park Grill (Pedestal) | gls_sustain_cooker | 2 |  |
+| `gls_sustain_watercan` | Water Can (5 gal) | gls_sustain_watersource | 2 |  |
+| `gls_sustain_watersource` | Water Source | NonStrategic | 0 | gls_subcat_sustain |
+| `item_gls_bev_bloodymary` | Bloody Mary | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_bev_drglass` | Dr. Glass PhD | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_bev_flask` | Flask (Hard Liquor) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_bev_glassweiser` | Glassweiser | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_bev_nordicnice` | Nordic Nice Aquavit | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_bev_powerthirst` | POWER THIRST | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_book_edibles` | Wild Food: Eat This, Not That | Item_Base_F | 2 | gls_subcat_books |
+| `item_gls_food_banana` | Banana | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_candybar` | Candy Bar | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_chips` | Potato Chips | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_cookies` | Cookies (Oatmeal) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_corn` | Corn (Ear) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_fishmeat` | Fish Meat (Raw) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_mango` | Mango | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_meat` | Game Meat (Raw) | item_gls_food_fishmeat |  |  |
+| `item_gls_food_peaches` | Peaches (Can) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_food_rice` | Rice (1 lb Bag) | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_acorns` | Acorns | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_bamboo` | Bamboo Shoots | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_blackberries` | Blackberries | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_cassava` | Cassava Root | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_chanterelle` | Chanterelles | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_gourd` | Desert Gourd | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_jackolantern` | Jack-o'-Lantern Mushrooms | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_physicnut` | Physic Nuts | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_pinenuts` | Pine Cone | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_pokeberries` | Pokeberries | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_pricklypear` | Prickly Pears | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_rambutan` | Rambutan | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_waterspinach` | Water Spinach | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_forage_wildonion` | Wild Onions | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_hunt_hide` | Hide (Rolled) | item_gls_food_fishmeat |  |  |
+| `item_gls_hunt_pelt` | Pelt (Small) | item_gls_food_fishmeat |  |  |
+| `item_gls_hunt_snakeskin` | Snakeskin | item_gls_food_fishmeat |  |  |
+| `item_gls_meal_hotchow` | Hot Chow | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_meal_square` | Square Meal | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_sustain_burner_kit` | Tabletop Propane Grill (Packed) | item_gls_food_fishmeat |  |  |
+| `item_gls_sustain_firesteel` | Flint and Steel | item_gls_food_fishmeat |  |  |
+| `item_gls_water_bottle1l` | Water Bottle (1 L) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_water_bottle20` | Water Bottle (20 oz) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_water_camelbak` | Hydration Bladder (3 L) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_water_canteen1qt` | Canteen (1 qt, Plastic) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_water_canteen2qt` | Canteen (2 qt, Collapsible) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+| `item_gls_water_flask` | Flask (Soviet, 0.75 L) [Full] | Item_Base_F | 2 | gls_subcat_sustain |
+
+<details><summary><strong>Nested / sub-classes (28)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
 |---|---|---|
-| `gls_module_forage` | Foraging Area | 2 |
-| `gls_sustain_burner` | Tabletop Propane Grill | 2 |
-| `gls_sustain_campfire` | Campfire (Spit and Grill) | 2 |
-| `gls_sustain_cooler` | Cooler (Provisions) | 2 |
-| `gls_sustain_cooler_empty` | Cooler (Empty) | 2 |
-| `gls_sustain_grill` | Barrel Grill (55 gal) | 2 |
-| `gls_sustain_grill_box` | Charcoal Grill (Square, Lid) | 2 |
-| `gls_sustain_listerbag` | Lister Bag (36 gal) | 2 |
-| `gls_sustain_parkgrill` | Park Grill (Pedestal) | 2 |
-| `gls_sustain_watercan` | Water Can (5 gal) | 2 |
-| `item_gls_bev_bloodymary` | Bloody Mary | 2 |
-| `item_gls_bev_drglass` | Dr. Glass PhD | 2 |
-| `item_gls_bev_flask` | Flask (Hard Liquor) | 2 |
-| `item_gls_bev_glassweiser` | Glassweiser | 2 |
-| `item_gls_bev_nordicnice` | Nordic Nice Aquavit | 2 |
-| `item_gls_bev_powerthirst` | POWER THIRST | 2 |
-| `item_gls_book_edibles` | Wild Food: Eat This, Not That | 2 |
-| `item_gls_food_banana` | Banana | 2 |
-| `item_gls_food_candybar` | Candy Bar | 2 |
-| `item_gls_food_chips` | Potato Chips | 2 |
-| `item_gls_food_cookies` | Cookies (Oatmeal) | 2 |
-| `item_gls_food_corn` | Corn (Ear) | 2 |
-| `item_gls_food_fishmeat` | Fish Meat (Raw) | 2 |
-| `item_gls_food_mango` | Mango | 2 |
-| `item_gls_food_meat` | Game Meat (Raw) | 2 |
-| `item_gls_food_peaches` | Peaches (Can) | 2 |
-| `item_gls_food_rice` | Rice (1 lb Bag) | 2 |
-| `item_gls_forage_acorns` | Acorns | 2 |
-| `item_gls_forage_bamboo` | Bamboo Shoots | 2 |
-| `item_gls_forage_blackberries` | Blackberries | 2 |
-| `item_gls_forage_cassava` | Cassava Root | 2 |
-| `item_gls_forage_chanterelle` | Chanterelles | 2 |
-| `item_gls_forage_gourd` | Desert Gourd | 2 |
-| `item_gls_forage_jackolantern` | Jack-o'-Lantern Mushrooms | 2 |
-| `item_gls_forage_physicnut` | Physic Nuts | 2 |
-| `item_gls_forage_pinenuts` | Pine Cone | 2 |
-| `item_gls_forage_pokeberries` | Pokeberries | 2 |
-| `item_gls_forage_pricklypear` | Prickly Pears | 2 |
-| `item_gls_forage_rambutan` | Rambutan | 2 |
-| `item_gls_forage_waterspinach` | Water Spinach | 2 |
-| `item_gls_forage_wildonion` | Wild Onions | 2 |
-| `item_gls_hunt_hide` | Hide (Rolled) | 2 |
-| `item_gls_hunt_pelt` | Pelt (Small) | 2 |
-| `item_gls_hunt_snakeskin` | Snakeskin | 2 |
-| `item_gls_meal_hotchow` | Hot Chow | 2 |
-| `item_gls_meal_square` | Square Meal | 2 |
-| `item_gls_sustain_burner_kit` | Tabletop Propane Grill (Packed) | 2 |
-| `item_gls_sustain_firesteel` | Flint and Steel | 2 |
-| `item_gls_water_bottle1l` | Water Bottle (1 L) [Full] | 2 |
-| `item_gls_water_bottle20` | Water Bottle (20 oz) [Full] | 2 |
-| `item_gls_water_camelbak` | Hydration Bladder (3 L) [Full] | 2 |
-| `item_gls_water_canteen1qt` | Canteen (1 qt, Plastic) [Full] | 2 |
-| `item_gls_water_canteen2qt` | Canteen (2 qt, Collapsible) [Full] | 2 |
-| `item_gls_water_flask` | Flask (Soviet, 0.75 L) [Full] | 2 |
+| `gls_sustain_bev` | Beverages | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_burner_setup` | Set Up Portable Grill | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_campfire_build` | Build a Campfire | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_clean` | Clean Fish | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_drink` | Drink | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_eat` | Eat | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_forage` | Forage | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_pour` | Pour Water | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_sustain_status` | Food Boost | `CfgVehicles/CAManBase/ACE_SelfActions/ACE_Equipment` |
+| `gls_forage_poison` | Poisonous Plants | `CfgVehicles/gls_module_forage/Attributes` |
+| `gls_forage_region` | Region | `CfgVehicles/gls_module_forage/Attributes` |
+| `gls_forage_whole` | Whole Mission | `CfgVehicles/gls_module_forage/Attributes` |
+| `gls_forage_yield` | Abundance | `CfgVehicles/gls_module_forage/Attributes` |
+| `gls_sustain_grillLight` | Light the Burner | `CfgVehicles/gls_sustain_burner/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_grillOut` | Turn Off the Burner | `CfgVehicles/gls_sustain_burner/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lidClose` | Close the Lid | `CfgVehicles/gls_sustain_burner/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lidOpen` | Open the Lid | `CfgVehicles/gls_sustain_burner/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_pack` | Pack Up the Grill | `CfgVehicles/gls_sustain_burner/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lid` | Lid Open at Start | `CfgVehicles/gls_sustain_burner/Attributes` |
+| `gls_sustain_lit` | Burner On at Start | `CfgVehicles/gls_sustain_burner/Attributes` |
+| `gls_sustain_scatter` | Scatter the Fire | `CfgVehicles/gls_sustain_campfire/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_grillLight` | Light the Fire | `CfgVehicles/gls_sustain_cooker/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_grillOut` | Put Out the Fire | `CfgVehicles/gls_sustain_cooker/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lit` | Lit at Start | `CfgVehicles/gls_sustain_cooker/Attributes` |
+| `gls_sustain_lidClose` | Close the Lid | `CfgVehicles/gls_sustain_grill_box/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lidOpen` | Open the Lid | `CfgVehicles/gls_sustain_grill_box/ACE_Actions/ACE_MainActions` |
+| `gls_sustain_lid` | Lid Open at Start | `CfgVehicles/gls_sustain_grill_box/Attributes` |
+| `gls_book_read` | Read | `CfgVehicles/item_gls_book_edibles/ACE_Actions/ACE_MainActions` |
 
-## gls_sustain - CfgWeapons
+</details>
 
-| Classname | Display name | Scope |
+
+### CfgWeapons (weapons, items, headgear)
+
+**Top-level (129)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_bev_base` | Beverage | CBA_MiscItem | 0 |  |
+| `gls_bev_bloodymary` | Bloody Mary | gls_bev_base | 2 |  |
+| `gls_bev_drglass` | Dr. Glass PhD | gls_bev_base | 2 |  |
+| `gls_bev_flask_0` | Flask, Empty | gls_bev_base | 2 |  |
+| `gls_bev_flask_1` | Flask (Hard Liquor) (1 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_2` | Flask (Hard Liquor) (2 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_3` | Flask (Hard Liquor) (3 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_4` | Flask (Hard Liquor) (4 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_5` | Flask (Hard Liquor) (5 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_6` | Flask (Hard Liquor) (6 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_7` | Flask (Hard Liquor) (7 of 8 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_flask_8` | Flask (Hard Liquor) | gls_bev_base | 2 |  |
+| `gls_bev_glassweiser` | Glassweiser | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_1` | Nordic Nice Aquavit (1 of 6 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_2` | Nordic Nice Aquavit (2 of 6 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_3` | Nordic Nice Aquavit (3 of 6 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_4` | Nordic Nice Aquavit (4 of 6 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_5` | Nordic Nice Aquavit (5 of 6 swigs) | gls_bev_base | 2 |  |
+| `gls_bev_nordicnice_6` | Nordic Nice Aquavit | gls_bev_base | 2 |  |
+| `gls_bev_powerthirst` | POWER THIRST | gls_bev_base | 2 |  |
+| `gls_book_edibles` | Wild Food: Eat This, Not That | CBA_MiscItem | 2 |  |
+| `gls_food_banana` | Banana | gls_food_base | 2 |  |
+| `gls_food_base` | Food | CBA_MiscItem | 0 |  |
+| `gls_food_candybar` | Candy Bar | gls_food_base | 2 |  |
+| `gls_food_chips` | Potato Chips | gls_food_base | 2 |  |
+| `gls_food_cookies` | Cookies (Oatmeal) | gls_food_base | 2 |  |
+| `gls_food_corn` | Corn (Ear) | gls_food_base | 2 |  |
+| `gls_food_fishmeat` | Fish Meat (Raw) | gls_food_base | 2 |  |
+| `gls_food_mango` | Mango | gls_food_base | 2 |  |
+| `gls_food_meat` | Game Meat (Raw) | gls_food_base | 2 |  |
+| `gls_food_peaches` | Peaches (Can) | gls_food_base | 2 |  |
+| `gls_food_rice` | Rice (1 lb Bag) | gls_food_base | 2 |  |
+| `gls_forage_acorns` | Acorns | gls_food_base | 2 |  |
+| `gls_forage_bamboo` | Bamboo Shoots | gls_food_base | 2 |  |
+| `gls_forage_blackberries` | Blackberries | gls_food_base | 2 |  |
+| `gls_forage_cassava` | Cassava Root | gls_food_base | 2 |  |
+| `gls_forage_chanterelle` | Chanterelles | gls_food_base | 2 |  |
+| `gls_forage_gourd` | Desert Gourd | gls_food_base | 2 |  |
+| `gls_forage_jackolantern` | Jack-o'-Lantern Mushrooms | gls_food_base | 2 |  |
+| `gls_forage_physicnut` | Physic Nuts | gls_food_base | 2 |  |
+| `gls_forage_pinenuts` | Pine Cone | gls_food_base | 2 |  |
+| `gls_forage_pokeberries` | Pokeberries | gls_food_base | 2 |  |
+| `gls_forage_pricklypear` | Prickly Pears | gls_food_base | 2 |  |
+| `gls_forage_rambutan` | Rambutan | gls_food_base | 2 |  |
+| `gls_forage_waterspinach` | Water Spinach | gls_food_base | 2 |  |
+| `gls_forage_wildonion` | Wild Onions | gls_food_base | 2 |  |
+| `gls_hunt_base` | Skin | CBA_MiscItem | 0 |  |
+| `gls_hunt_hide` | Hide (Rolled) | gls_hunt_base | 2 |  |
+| `gls_hunt_pelt` | Pelt (Small) | gls_hunt_base | 2 |  |
+| `gls_hunt_snakeskin` | Snakeskin | gls_hunt_base | 2 |  |
+| `gls_meal_hotchow` | Hot Chow | gls_food_base | 2 |  |
+| `gls_meal_hotchow_x` |  | gls_meal_hotchow |  |  |
+| `gls_meal_square` | Square Meal | gls_food_base | 2 |  |
+| `gls_meal_square_x` |  | gls_meal_square |  |  |
+| `gls_sustain_burner_kit` | Tabletop Propane Grill (Packed) | CBA_MiscItem | 2 |  |
+| `gls_sustain_firesteel` | Flint and Steel | CBA_MiscItem | 2 |  |
+| `gls_water_base` | Water | CBA_MiscItem | 0 |  |
+| `gls_water_bottle1l_0` | Water Bottle (1 L) [Empty] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_1` | Water Bottle (1 L) [1/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_2` | Water Bottle (1 L) [2/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_3` | Water Bottle (1 L) [3/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_4` | Water Bottle (1 L) [4/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_5` | Water Bottle (1 L) [5/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_6` | Water Bottle (1 L) [6/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_7` | Water Bottle (1 L) [7/8] | gls_water_base | 2 |  |
+| `gls_water_bottle1l_8` | Water Bottle (1 L) [Full] | gls_water_base | 2 |  |
+| `gls_water_bottle20_0` | Water Bottle (20 oz) [Empty] | gls_water_base | 2 |  |
+| `gls_water_bottle20_1` | Water Bottle (20 oz) [1/5] | gls_water_base | 2 |  |
+| `gls_water_bottle20_2` | Water Bottle (20 oz) [2/5] | gls_water_base | 2 |  |
+| `gls_water_bottle20_3` | Water Bottle (20 oz) [3/5] | gls_water_base | 2 |  |
+| `gls_water_bottle20_4` | Water Bottle (20 oz) [4/5] | gls_water_base | 2 |  |
+| `gls_water_bottle20_5` | Water Bottle (20 oz) [Full] | gls_water_base | 2 |  |
+| `gls_water_camelbak_0` | Hydration Bladder (3 L) [Empty] | gls_water_base | 2 |  |
+| `gls_water_camelbak_1` | Hydration Bladder (3 L) [1/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_10` | Hydration Bladder (3 L) [10/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_11` | Hydration Bladder (3 L) [11/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_12` | Hydration Bladder (3 L) [12/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_13` | Hydration Bladder (3 L) [13/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_14` | Hydration Bladder (3 L) [14/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_15` | Hydration Bladder (3 L) [15/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_16` | Hydration Bladder (3 L) [16/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_17` | Hydration Bladder (3 L) [17/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_18` | Hydration Bladder (3 L) [18/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_19` | Hydration Bladder (3 L) [19/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_2` | Hydration Bladder (3 L) [2/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_20` | Hydration Bladder (3 L) [20/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_21` | Hydration Bladder (3 L) [21/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_22` | Hydration Bladder (3 L) [22/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_23` | Hydration Bladder (3 L) [23/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_24` | Hydration Bladder (3 L) [Full] | gls_water_base | 2 |  |
+| `gls_water_camelbak_3` | Hydration Bladder (3 L) [3/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_4` | Hydration Bladder (3 L) [4/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_5` | Hydration Bladder (3 L) [5/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_6` | Hydration Bladder (3 L) [6/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_7` | Hydration Bladder (3 L) [7/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_8` | Hydration Bladder (3 L) [8/24] | gls_water_base | 2 |  |
+| `gls_water_camelbak_9` | Hydration Bladder (3 L) [9/24] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_0` | Canteen (1 qt, Plastic) [Empty] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_1` | Canteen (1 qt, Plastic) [1/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_2` | Canteen (1 qt, Plastic) [2/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_3` | Canteen (1 qt, Plastic) [3/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_4` | Canteen (1 qt, Plastic) [4/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_5` | Canteen (1 qt, Plastic) [5/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_6` | Canteen (1 qt, Plastic) [6/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_7` | Canteen (1 qt, Plastic) [7/8] | gls_water_base | 2 |  |
+| `gls_water_canteen1qt_8` | Canteen (1 qt, Plastic) [Full] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_0` | Canteen (2 qt, Collapsible) [Empty] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_1` | Canteen (2 qt, Collapsible) [1/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_10` | Canteen (2 qt, Collapsible) [10/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_11` | Canteen (2 qt, Collapsible) [11/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_12` | Canteen (2 qt, Collapsible) [12/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_13` | Canteen (2 qt, Collapsible) [13/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_14` | Canteen (2 qt, Collapsible) [14/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_15` | Canteen (2 qt, Collapsible) [Full] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_2` | Canteen (2 qt, Collapsible) [2/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_3` | Canteen (2 qt, Collapsible) [3/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_4` | Canteen (2 qt, Collapsible) [4/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_5` | Canteen (2 qt, Collapsible) [5/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_6` | Canteen (2 qt, Collapsible) [6/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_7` | Canteen (2 qt, Collapsible) [7/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_8` | Canteen (2 qt, Collapsible) [8/15] | gls_water_base | 2 |  |
+| `gls_water_canteen2qt_9` | Canteen (2 qt, Collapsible) [9/15] | gls_water_base | 2 |  |
+| `gls_water_flask_0` | Flask (Soviet, 0.75 L) [Empty] | gls_water_base | 2 |  |
+| `gls_water_flask_1` | Flask (Soviet, 0.75 L) [1/6] | gls_water_base | 2 |  |
+| `gls_water_flask_2` | Flask (Soviet, 0.75 L) [2/6] | gls_water_base | 2 |  |
+| `gls_water_flask_3` | Flask (Soviet, 0.75 L) [3/6] | gls_water_base | 2 |  |
+| `gls_water_flask_4` | Flask (Soviet, 0.75 L) [4/6] | gls_water_base | 2 |  |
+| `gls_water_flask_5` | Flask (Soviet, 0.75 L) [5/6] | gls_water_base | 2 |  |
+| `gls_water_flask_6` | Flask (Soviet, 0.75 L) [Full] | gls_water_base | 2 |  |
+
+
+### CfgEditorCategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_cat_assets` | Glass Assets |  |  |  |
+
+
+### CfgEditorSubcategories
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_subcat_books` | Documents & Books |  |  |  |
+| `gls_subcat_sustain` | Food and Cooking |  |  |  |
+
+
+### CfgFactionClasses
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `GLS_ZeusModules` | Glass Modules |  |  |  |
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_sustain` |  |  |  |  |
+
+
+### RscTitles (screen layers)
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_sustain_hud` |  |  |  |  |
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
 |---|---|---|
-| `gls_bev_bloodymary` | Bloody Mary | 2 |
-| `gls_bev_drglass` | Dr. Glass PhD | 2 |
-| `gls_bev_flask_0` | Flask, Empty | 2 |
-| `gls_bev_flask_1` | Flask (Hard Liquor) (1 of 8 swigs) | 2 |
-| `gls_bev_flask_2` | Flask (Hard Liquor) (2 of 8 swigs) | 2 |
-| `gls_bev_flask_3` | Flask (Hard Liquor) (3 of 8 swigs) | 2 |
-| `gls_bev_flask_4` | Flask (Hard Liquor) (4 of 8 swigs) | 2 |
-| `gls_bev_flask_5` | Flask (Hard Liquor) (5 of 8 swigs) | 2 |
-| `gls_bev_flask_6` | Flask (Hard Liquor) (6 of 8 swigs) | 2 |
-| `gls_bev_flask_7` | Flask (Hard Liquor) (7 of 8 swigs) | 2 |
-| `gls_bev_flask_8` | Flask (Hard Liquor) | 2 |
-| `gls_bev_glassweiser` | Glassweiser | 2 |
-| `gls_bev_nordicnice_1` | Nordic Nice Aquavit (1 of 6 swigs) | 2 |
-| `gls_bev_nordicnice_2` | Nordic Nice Aquavit (2 of 6 swigs) | 2 |
-| `gls_bev_nordicnice_3` | Nordic Nice Aquavit (3 of 6 swigs) | 2 |
-| `gls_bev_nordicnice_4` | Nordic Nice Aquavit (4 of 6 swigs) | 2 |
-| `gls_bev_nordicnice_5` | Nordic Nice Aquavit (5 of 6 swigs) | 2 |
-| `gls_bev_nordicnice_6` | Nordic Nice Aquavit | 2 |
-| `gls_bev_powerthirst` | POWER THIRST | 2 |
-| `gls_book_edibles` | Wild Food: Eat This, Not That | 2 |
-| `gls_food_banana` | Banana | 2 |
-| `gls_food_candybar` | Candy Bar | 2 |
-| `gls_food_chips` | Potato Chips | 2 |
-| `gls_food_cookies` | Cookies (Oatmeal) | 2 |
-| `gls_food_corn` | Corn (Ear) | 2 |
-| `gls_food_fishmeat` | Fish Meat (Raw) | 2 |
-| `gls_food_mango` | Mango | 2 |
-| `gls_food_meat` | Game Meat (Raw) | 2 |
-| `gls_food_peaches` | Peaches (Can) | 2 |
-| `gls_food_rice` | Rice (1 lb Bag) | 2 |
-| `gls_forage_acorns` | Acorns | 2 |
-| `gls_forage_bamboo` | Bamboo Shoots | 2 |
-| `gls_forage_blackberries` | Blackberries | 2 |
-| `gls_forage_cassava` | Cassava Root | 2 |
-| `gls_forage_chanterelle` | Chanterelles | 2 |
-| `gls_forage_gourd` | Desert Gourd | 2 |
-| `gls_forage_jackolantern` | Jack-o'-Lantern Mushrooms | 2 |
-| `gls_forage_physicnut` | Physic Nuts | 2 |
-| `gls_forage_pinenuts` | Pine Cone | 2 |
-| `gls_forage_pokeberries` | Pokeberries | 2 |
-| `gls_forage_pricklypear` | Prickly Pears | 2 |
-| `gls_forage_rambutan` | Rambutan | 2 |
-| `gls_forage_waterspinach` | Water Spinach | 2 |
-| `gls_forage_wildonion` | Wild Onions | 2 |
-| `gls_hunt_hide` | Hide (Rolled) | 2 |
-| `gls_hunt_pelt` | Pelt (Small) | 2 |
-| `gls_hunt_snakeskin` | Snakeskin | 2 |
-| `gls_meal_hotchow` | Hot Chow | 2 |
-| `gls_meal_hotchow_x` | Hot Chow | 2 |
-| `gls_meal_square` | Square Meal | 2 |
-| `gls_meal_square_x` | Square Meal | 2 |
-| `gls_sustain_burner_kit` | Tabletop Propane Grill (Packed) | 2 |
-| `gls_sustain_firesteel` | Flint and Steel | 2 |
-| `gls_water_bottle1l_0` | Water Bottle (1 L) [Empty] | 2 |
-| `gls_water_bottle1l_1` | Water Bottle (1 L) [1/8] | 2 |
-| `gls_water_bottle1l_2` | Water Bottle (1 L) [2/8] | 2 |
-| `gls_water_bottle1l_3` | Water Bottle (1 L) [3/8] | 2 |
-| `gls_water_bottle1l_4` | Water Bottle (1 L) [4/8] | 2 |
-| `gls_water_bottle1l_5` | Water Bottle (1 L) [5/8] | 2 |
-| `gls_water_bottle1l_6` | Water Bottle (1 L) [6/8] | 2 |
-| `gls_water_bottle1l_7` | Water Bottle (1 L) [7/8] | 2 |
-| `gls_water_bottle1l_8` | Water Bottle (1 L) [Full] | 2 |
-| `gls_water_bottle20_0` | Water Bottle (20 oz) [Empty] | 2 |
-| `gls_water_bottle20_1` | Water Bottle (20 oz) [1/5] | 2 |
-| `gls_water_bottle20_2` | Water Bottle (20 oz) [2/5] | 2 |
-| `gls_water_bottle20_3` | Water Bottle (20 oz) [3/5] | 2 |
-| `gls_water_bottle20_4` | Water Bottle (20 oz) [4/5] | 2 |
-| `gls_water_bottle20_5` | Water Bottle (20 oz) [Full] | 2 |
-| `gls_water_camelbak_0` | Hydration Bladder (3 L) [Empty] | 2 |
-| `gls_water_camelbak_1` | Hydration Bladder (3 L) [1/24] | 2 |
-| `gls_water_camelbak_10` | Hydration Bladder (3 L) [10/24] | 2 |
-| `gls_water_camelbak_11` | Hydration Bladder (3 L) [11/24] | 2 |
-| `gls_water_camelbak_12` | Hydration Bladder (3 L) [12/24] | 2 |
-| `gls_water_camelbak_13` | Hydration Bladder (3 L) [13/24] | 2 |
-| `gls_water_camelbak_14` | Hydration Bladder (3 L) [14/24] | 2 |
-| `gls_water_camelbak_15` | Hydration Bladder (3 L) [15/24] | 2 |
-| `gls_water_camelbak_16` | Hydration Bladder (3 L) [16/24] | 2 |
-| `gls_water_camelbak_17` | Hydration Bladder (3 L) [17/24] | 2 |
-| `gls_water_camelbak_18` | Hydration Bladder (3 L) [18/24] | 2 |
-| `gls_water_camelbak_19` | Hydration Bladder (3 L) [19/24] | 2 |
-| `gls_water_camelbak_2` | Hydration Bladder (3 L) [2/24] | 2 |
-| `gls_water_camelbak_20` | Hydration Bladder (3 L) [20/24] | 2 |
-| `gls_water_camelbak_21` | Hydration Bladder (3 L) [21/24] | 2 |
-| `gls_water_camelbak_22` | Hydration Bladder (3 L) [22/24] | 2 |
-| `gls_water_camelbak_23` | Hydration Bladder (3 L) [23/24] | 2 |
-| `gls_water_camelbak_24` | Hydration Bladder (3 L) [Full] | 2 |
-| `gls_water_camelbak_3` | Hydration Bladder (3 L) [3/24] | 2 |
-| `gls_water_camelbak_4` | Hydration Bladder (3 L) [4/24] | 2 |
-| `gls_water_camelbak_5` | Hydration Bladder (3 L) [5/24] | 2 |
-| `gls_water_camelbak_6` | Hydration Bladder (3 L) [6/24] | 2 |
-| `gls_water_camelbak_7` | Hydration Bladder (3 L) [7/24] | 2 |
-| `gls_water_camelbak_8` | Hydration Bladder (3 L) [8/24] | 2 |
-| `gls_water_camelbak_9` | Hydration Bladder (3 L) [9/24] | 2 |
-| `gls_water_canteen1qt_0` | Canteen (1 qt, Plastic) [Empty] | 2 |
-| `gls_water_canteen1qt_1` | Canteen (1 qt, Plastic) [1/8] | 2 |
-| `gls_water_canteen1qt_2` | Canteen (1 qt, Plastic) [2/8] | 2 |
-| `gls_water_canteen1qt_3` | Canteen (1 qt, Plastic) [3/8] | 2 |
-| `gls_water_canteen1qt_4` | Canteen (1 qt, Plastic) [4/8] | 2 |
-| `gls_water_canteen1qt_5` | Canteen (1 qt, Plastic) [5/8] | 2 |
-| `gls_water_canteen1qt_6` | Canteen (1 qt, Plastic) [6/8] | 2 |
-| `gls_water_canteen1qt_7` | Canteen (1 qt, Plastic) [7/8] | 2 |
-| `gls_water_canteen1qt_8` | Canteen (1 qt, Plastic) [Full] | 2 |
-| `gls_water_canteen2qt_0` | Canteen (2 qt, Collapsible) [Empty] | 2 |
-| `gls_water_canteen2qt_1` | Canteen (2 qt, Collapsible) [1/15] | 2 |
-| `gls_water_canteen2qt_10` | Canteen (2 qt, Collapsible) [10/15] | 2 |
-| `gls_water_canteen2qt_11` | Canteen (2 qt, Collapsible) [11/15] | 2 |
-| `gls_water_canteen2qt_12` | Canteen (2 qt, Collapsible) [12/15] | 2 |
-| `gls_water_canteen2qt_13` | Canteen (2 qt, Collapsible) [13/15] | 2 |
-| `gls_water_canteen2qt_14` | Canteen (2 qt, Collapsible) [14/15] | 2 |
-| `gls_water_canteen2qt_15` | Canteen (2 qt, Collapsible) [Full] | 2 |
-| `gls_water_canteen2qt_2` | Canteen (2 qt, Collapsible) [2/15] | 2 |
-| `gls_water_canteen2qt_3` | Canteen (2 qt, Collapsible) [3/15] | 2 |
-| `gls_water_canteen2qt_4` | Canteen (2 qt, Collapsible) [4/15] | 2 |
-| `gls_water_canteen2qt_5` | Canteen (2 qt, Collapsible) [5/15] | 2 |
-| `gls_water_canteen2qt_6` | Canteen (2 qt, Collapsible) [6/15] | 2 |
-| `gls_water_canteen2qt_7` | Canteen (2 qt, Collapsible) [7/15] | 2 |
-| `gls_water_canteen2qt_8` | Canteen (2 qt, Collapsible) [8/15] | 2 |
-| `gls_water_canteen2qt_9` | Canteen (2 qt, Collapsible) [9/15] | 2 |
-| `gls_water_flask_0` | Flask (Soviet, 0.75 L) [Empty] | 2 |
-| `gls_water_flask_1` | Flask (Soviet, 0.75 L) [1/6] | 2 |
-| `gls_water_flask_2` | Flask (Soviet, 0.75 L) [2/6] | 2 |
-| `gls_water_flask_3` | Flask (Soviet, 0.75 L) [3/6] | 2 |
-| `gls_water_flask_4` | Flask (Soviet, 0.75 L) [4/6] | 2 |
-| `gls_water_flask_5` | Flask (Soviet, 0.75 L) [5/6] | 2 |
-| `gls_water_flask_6` | Flask (Soviet, 0.75 L) [Full] | 2 |
+| CfgEditorCategories | `CfgEditorCategories` |  |
+| CfgEditorSubcategories | `CfgEditorSubcategories` |  |
+| CfgFactionClasses | `CfgFactionClasses` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgVehicles | `CAManBase` | Man |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgVehicles | `Module_F` | Logic |
+| CfgWeapons | `CfgWeapons` |  |
+| RscTitles | `RscTitles` |  |
+
+
+---
+
+## gls_fauna
+
+*GLS Fauna* - 60 classes.
+
+### Registered in CfgPatches
+
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 22 entries</summary>
+
+- `weapon_gls_crossbow`
+- `gls_xb_quiver_holder`
+- `gls_module_wildlife`
+- `gls_tiger_b`
+- `gls_tiger_o`
+- `gls_tiger_i`
+- `gls_tiger_c`
+- `gls_deer_whitetail`
+- `gls_deer_whitetail_doe`
+- `gls_deer_sambar`
+- `gls_deer_sambar_doe`
+- `gls_gazelle`
+- `gls_boar`
+- `gls_ibex`
+- `gls_cougar_b`
+- `gls_cougar_o`
+- `gls_cougar_i`
+- `gls_cougar_c`
+- `gls_panther_b`
+- `gls_panther_o`
+- `gls_panther_i`
+- `gls_panther_c`
+
+</details>
+
+<details><summary><code>weapons[]</code> - 1 entries</summary>
+
+- `gls_crossbow`
+
+</details>
+
+
+### CfgMagazines (magazines, carried items)
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_xb_bolt` | Crossbow Bolt (Bamboo) | CA_Magazine | 2 |  |
+| `gls_xb_bolt_poison` | Crossbow Bolt (Poisoned) | gls_xb_bolt |  |  |
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (28)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_boar` | Wild Boar | gls_game_base | 2 |  |
+| `gls_cougar_b` |  | gls_cougar_base | 2 |  |
+| `gls_cougar_base` | Cougar | gls_tiger_base |  |  |
+| `gls_cougar_c` |  | gls_cougar_base | 2 |  |
+| `gls_cougar_i` |  | gls_cougar_base | 2 |  |
+| `gls_cougar_o` |  | gls_cougar_base | 2 |  |
+| `gls_deer_sambar` | Sambar Deer (Stag) | gls_game_base | 2 |  |
+| `gls_deer_sambar_doe` | Sambar Deer (Hind) | gls_game_base | 2 |  |
+| `gls_deer_whitetail` | White-tailed Deer (Buck) | gls_game_base | 2 |  |
+| `gls_deer_whitetail_doe` | White-tailed Deer (Doe) | gls_game_base | 2 |  |
+| `gls_fauna_base` | Animal | CAManBase | 0 | gls_subcat_wildlife |
+| `gls_game_base` | Wildlife | gls_fauna_base | 0 |  |
+| `gls_gazelle` | Thomson's Gazelle | gls_game_base | 2 |  |
+| `gls_ibex` | Alpine Ibex | gls_game_base | 2 |  |
+| `gls_module_wildlife` | Wildlife - Animal Population | Module_F | 2 |  |
+| `gls_panther_b` |  | gls_panther_base | 2 |  |
+| `gls_panther_base` | Black Panther | gls_tiger_base |  |  |
+| `gls_panther_c` |  | gls_panther_base | 2 |  |
+| `gls_panther_i` |  | gls_panther_base | 2 |  |
+| `gls_panther_o` |  | gls_panther_base | 2 |  |
+| `gls_tiger_b` |  | gls_tiger_base | 2 |  |
+| `gls_tiger_base` | Tiger | gls_fauna_base | 0 |  |
+| `gls_tiger_c` |  | gls_tiger_base | 2 |  |
+| `gls_tiger_i` |  | gls_tiger_base | 2 |  |
+| `gls_tiger_o` |  | gls_tiger_base | 2 |  |
+| `gls_xb_bolt_stuck` | Crossbow Bolt | NonStrategic | 1 |  |
+| `gls_xb_quiver_holder` | Crossbow Supply (Bolts) | Box_FIA_Ammo_F | 2 | gls_subcat_logistics |
+| `weapon_gls_crossbow` | Crossbow (Montagnard) | Weapon_Base_F | 2 | EdSubcat_AssaultRifles |
+
+<details><summary><strong>Nested / sub-classes (12)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_wild_clear` | Keep Clear of Players (m) | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_wild_herds` | Herds | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_wild_predators` | Predators | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_wild_region` | Region | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_wild_size` | Herd Size | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_wild_wild` | Wild Predators | `CfgVehicles/gls_module_wildlife/Attributes` |
+| `gls_xb_recover_one` | Recover Bolt | `CfgVehicles/gls_xb_bolt_stuck/ACE_Actions/ACE_MainActions` |
+| `gls_xb_bolt` |  | `CfgVehicles/gls_xb_quiver_holder/TransportMagazines` |
+| `gls_xb_bolt_poison` |  | `CfgVehicles/gls_xb_quiver_holder/TransportMagazines` |
+| `gls_crossbow` |  | `CfgVehicles/gls_xb_quiver_holder/TransportWeapons` |
+| `gls_xb_bolt` |  | `CfgVehicles/weapon_gls_crossbow/TransportMagazines` |
+| `gls_crossbow` |  | `CfgVehicles/weapon_gls_crossbow/TransportWeapons` |
+
+</details>
+
+
+### CfgWeapons (weapons, items, headgear)
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_crossbow` | Crossbow (Montagnard) | Rifle_Base_F | 2 |  |
+| `gls_crossbow_slung` |  | gls_crossbow | 1 |  |
+
+
+### CfgAmmo
+
+**Top-level (2)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_xb_bolt_ammo` |  | BulletBase |  |  |
+| `gls_xb_bolt_poison_ammo` |  | gls_xb_bolt_ammo |  |  |
+
+
+### CfgEditorSubcategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_subcat_wildlife` | Wildlife |  |  |  |
+
+
+### CfgFactionClasses
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `GLS_ZeusModules` | Glass Modules |  |  |  |
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fauna` |  |  |  |  |
+
+
+### CfgRecoils
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_xb_recoil` |  |  |  |  |
+
+
+### CfgSoundSets
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_xb_shot_soundset` |  |  |  |  |
+
+
+### CfgSoundShaders
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_xb_shot_shader` |  |  |  |  |
+
+
+### CfgWorlds
+
+<details><summary><strong>Nested / sub-classes (8)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_names_boar` |  | `CfgWorlds/GenericNames` |
+| `gls_names_cougar` |  | `CfgWorlds/GenericNames` |
+| `gls_names_gazelle` |  | `CfgWorlds/GenericNames` |
+| `gls_names_ibex` |  | `CfgWorlds/GenericNames` |
+| `gls_names_panther` |  | `CfgWorlds/GenericNames` |
+| `gls_names_sambar` |  | `CfgWorlds/GenericNames` |
+| `gls_names_tiger` |  | `CfgWorlds/GenericNames` |
+| `gls_names_whitetail` |  | `CfgWorlds/GenericNames` |
+
+</details>
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgAmmo | `CfgAmmo` |  |
+| CfgEditorSubcategories | `CfgEditorSubcategories` |  |
+| CfgFactionClasses | `CfgFactionClasses` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgMagazines | `CfgMagazines` |  |
+| CfgMovesAnimal_Base_F | `CfgMovesAnimal_Base_F` |  |
+| CfgMovesDog_F | `Actions` | Actions |
+| CfgMovesDog_F | `CfgMovesDog_F` |  |
+| CfgMovesDog_F | `States` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgRecoils | `CfgRecoils` |  |
+| CfgSoundSets | `CfgSoundSets` |  |
+| CfgSoundShaders | `CfgSoundShaders` |  |
+| CfgVehicles | `Alsatian_Base_F` | Dog_Base_F |
+| CfgVehicles | `Alsatian_Black_F` | Alsatian_Base_F |
+| CfgVehicles | `Alsatian_Random_F` | Alsatian_Base_F |
+| CfgVehicles | `Alsatian_Sand_F` | Alsatian_Base_F |
+| CfgVehicles | `Alsatian_Sandblack_F` | Alsatian_Base_F |
+| CfgVehicles | `CatShark_F` | Fish_Base_F |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgVehicles | `Cock_random_F` | Fowl_Base_F |
+| CfgVehicles | `Cock_white_F` | Cock_random_F |
+| CfgVehicles | `Dog_Base_F` | Animal_Base_F |
+| CfgVehicles | `Fin_Base_F` | Dog_Base_F |
+| CfgVehicles | `Fin_blackwhite_F` | Fin_Base_F |
+| CfgVehicles | `Fin_ocherwhite_F` | Fin_Base_F |
+| CfgVehicles | `Fin_random_F` | Fin_Base_F |
+| CfgVehicles | `Fin_sand_F` | Fin_Base_F |
+| CfgVehicles | `Fin_tricolour_F` | Fin_Base_F |
+| CfgVehicles | `Fish_Base_F` | Animal_Base_F |
+| CfgVehicles | `Fowl_Base_F` | Animal_Base_F |
+| CfgVehicles | `Goat_Base_F` | Animal_Base_F |
+| CfgVehicles | `Goat_random_F` | Goat_Base_F |
+| CfgVehicles | `Hen_random_F` | Fowl_Base_F |
+| CfgVehicles | `Mackerel_F` | Fish_Base_F |
+| CfgVehicles | `Module_F` | Logic |
+| CfgVehicles | `Mullet_F` | Fish_Base_F |
+| CfgVehicles | `Ornate_random_F` | Fish_Base_F |
+| CfgVehicles | `Rabbit_F` | Animal_Base_F |
+| CfgVehicles | `Salema_F` | Fish_Base_F |
+| CfgVehicles | `Sheep_random_F` | Animal_Base_F |
+| CfgVehicles | `Snake_random_F` | Animal_Base_F |
+| CfgVehicles | `Snake_vipera_random_F` | Snake_random_F |
+| CfgVehicles | `Tuna_F` | Fish_Base_F |
+| CfgVehicles | `Turtle_F` | Animal_Base_F |
+| CfgWeapons | `CfgWeapons` |  |
+| CfgWeapons | `Rifle_Base_F` | Rifle |
+| CfgWorlds | `CfgWorlds` |  |
+| CfgWorlds | `GenericNames` |  |
+
+
+---
+
+## gls_fauna_ace
+
+*GLS Fauna - ACE* - 2 classes.
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fauna_base` |  | CAManBase |  |  |
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_fauna_ace` |  |  |  |  |
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgPatches | `CfgPatches` |  |
+| CfgVehicles | `CAManBase` | Man |
+| CfgVehicles | `CfgVehicles` |  |
+
+
+---
+
+## gls_tracker
+
+*GLS Tracker* - 15 classes.
+
+### Registered in CfgPatches
+
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 1 entries</summary>
+
+- `gls_module_tracker`
+
+</details>
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_module_tracker` | Tracker Area | Module_F | 2 |  |
+
+<details><summary><strong>Nested / sub-classes (12)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_trk_alert0` | Starting Alert | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_classes` | Unit Classes (if nothing synced) | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_condition` | Spawn Condition | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_delay` | Spawn Delay (s) | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_despawn` | Despawn Distance (m) | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_dogClass` | Dog Classes | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_dogPct` | Tracker Dogs | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_groupSet` | Group Numbers | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_maxUnits` | Unit Cap | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_side` | Hunters' Side | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_spawnMax` | Spawn Distance: Farthest | `CfgVehicles/gls_module_tracker/Attributes` |
+| `gls_trk_spawnMin` | Spawn Distance: Closest | `CfgVehicles/gls_module_tracker/Attributes` |
+
+</details>
+
+
+### CfgFactionClasses
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `GLS_ZeusModules` | Glass Modules |  |  |  |
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_tracker` |  |  |  |  |
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgFactionClasses | `CfgFactionClasses` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgVehicles | `Module_F` | Logic |
+
+
+---
+
+## gls_trade
+
+*GLS Trade* - 53 classes.
+
+### Registered in CfgPatches
+
+These are the classes the engine advertises to Zeus and the editor.
+
+<details><summary><code>units[]</code> - 4 entries</summary>
+
+- `gls_module_trade`
+- `gls_trade_stall`
+- `gls_trade_cart`
+- `gls_trade_vending`
+
+</details>
+
+
+### CfgVehicles (objects, items, modules, ACE actions)
+
+**Top-level (5)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_module_trade` | Trade - Trader | Module_F | 2 |  |
+| `gls_trade_base` |  | NonStrategic | 0 | gls_subcat_trade |
+| `gls_trade_cart` | Trade: Handcart (Tobacco and Liquor) | gls_trade_base | 2 |  |
+| `gls_trade_stall` | Trade: Market Stall (General Store) | gls_trade_base | 2 |  |
+| `gls_trade_vending` | Trade: Vending Machine (Drinks and Smokes) | gls_trade_base | 2 |  |
+
+<details><summary><strong>Nested / sub-classes (44)</strong> - ACE action entries, UI controls, inherited variants</summary>
+
+| Classname | Display name | Defined under |
+|---|---|---|
+| `gls_trade_amount` | Stock Amount | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_cond` | Condition (custom) | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_glut` | Has Too Much Of | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_intel` | Sells Intel | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_mood` | Mood | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_name` | Trader Name | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_preset` | Trader Type | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_restock` | Restock | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_side` | Trades With | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_stockCustom` | Stock (custom) | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_want` | Wants | `CfgVehicles/gls_module_trade/Attributes` |
+| `gls_trade_amount` | Stock Amount | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_cond` | Condition (custom) | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_glut` | Has Too Much Of | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_intel` | Sells Intel | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_mood` | Mood | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_name` | Trader Name | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_preset` | Trader Type | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_restock` | Restock | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_side` | Trades With | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_stockCustom` | Stock (custom) | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_want` | Wants | `CfgVehicles/gls_trade_cart/Attributes` |
+| `gls_trade_amount` | Stock Amount | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_cond` | Condition (custom) | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_glut` | Has Too Much Of | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_intel` | Sells Intel | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_mood` | Mood | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_name` | Trader Name | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_preset` | Trader Type | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_restock` | Restock | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_side` | Trades With | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_stockCustom` | Stock (custom) | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_want` | Wants | `CfgVehicles/gls_trade_stall/Attributes` |
+| `gls_trade_amount` | Stock Amount | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_cond` | Condition (custom) | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_glut` | Has Too Much Of | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_intel` | Sells Intel | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_mood` | Mood | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_name` | Trader Name | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_preset` | Trader Type | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_restock` | Restock | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_side` | Trades With | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_stockCustom` | Stock (custom) | `CfgVehicles/gls_trade_vending/Attributes` |
+| `gls_trade_want` | Wants | `CfgVehicles/gls_trade_vending/Attributes` |
+
+</details>
+
+
+### CfgEditorCategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_cat_assets` | Glass Assets |  |  |  |
+
+
+### CfgEditorSubcategories
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_subcat_trade` | Trade |  |  |  |
+
+
+### CfgFactionClasses
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `GLS_ZeusModules` | Glass Modules |  |  |  |
+
+
+### CfgPatches
+
+**Top-level (1)**
+
+| Classname | Display name | Parent | Scope | Editor subcategory |
+|---|---|---|---|---|
+| `gls_trade` |  |  |  |  |
+
+
+### Base classes this addon extends
+
+Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
+
+| Config root | Class | Parent |
+|---|---|---|
+| CfgEditorCategories | `CfgEditorCategories` |  |
+| CfgEditorSubcategories | `CfgEditorSubcategories` |  |
+| CfgFactionClasses | `CfgFactionClasses` |  |
+| CfgFunctions | `CfgFunctions` |  |
+| CfgFunctions | `GLS` |  |
+| CfgPatches | `CfgPatches` |  |
+| CfgVehicles | `CfgVehicles` |  |
+| CfgVehicles | `Module_F` | Logic |
+
+
+---
+

@@ -337,3 +337,16 @@ when an opening with a floor behind it is found (`GLS_fnc_mountainOpening`).
 | Clean Fish | object (fish lying on the ground, gls_fishing) | always | `GLS_fnc_fishCleanObj` |
 | Skin and Butcher / Pluck and Butcher | object (dead animal, added when the ACE menu opens) | dead game animal not yet butchered, Hunting on | `GLS_fnc_huntSkin` |
 | Water > Fill Canteens / Drink / Check Water | object (ACE water sources, Lister bag, water can, map wells; added when the ACE menu opens) | a water source with water | `GLS_fnc_waterFill`, `GLS_fnc_waterDrinkSource` |
+
+---
+
+## gls_headlamp
+
+| Entry | Menu | Shown when | Runs |
+|---|---|---|---|
+| Light: Turn On (`gls_headlamp_on`) | self > Equipment | a headlamp or chest flashlight worn (face or NVG slot), off | `[_player, 'toggle'] call GLS_fnc_headlampSwitch` |
+| Light: Turn Off (`gls_headlamp_off`) | self > Equipment | lit | `[_player, 'off'] call GLS_fnc_headlampSwitch` |
+| Light: Switch to White (`gls_headlamp_white`) | self > Equipment | lit red | `[_player, 'color'] call GLS_fnc_headlampSwitch` |
+| Light: Switch to Red (`gls_headlamp_red`) | self > Equipment | lit white | `[_player, 'color'] call GLS_fnc_headlampSwitch` |
+
+Keybinds (Configure Addons > GLS Headlamp): **N** on / off (shared with night vision), **Shift+N** red / white.

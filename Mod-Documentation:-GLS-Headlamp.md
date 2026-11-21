@@ -2,7 +2,7 @@
 
 Three lights that actually light: a modern headlamp and two period chest flashlights. Each one is red by default (white for the Soviet light), switches to the other color on a key, lights the ACE map, and gets you spotted by enemy AI who can see it. AI wear and use them too, and Zeus can issue them to a unit or a whole group.
 
-- 9 item classes (each light off / red / white) in the face slot, the same 9 in the NVG slot, 1 Zeus module, 16 functions, 33 CBA settings
+- 9 item classes (each light off / red / white) in the face slot, the same 9 in the NVG slot, 1 Zeus module, 15 functions, 33 CBA settings
 - Needs CBA and ACE (`ace_common`, `ace_interact_menu`, `ace_arsenal`)
 - Trade values in `gls_trade` (headlamp 25, MX-991/U 18, Soviet 12 cigarettes)
 
@@ -42,18 +42,19 @@ If you wear a light in each slot, the face slot one is the one the keys control.
 - **Enemy AI** notice it. Every 2 seconds the server checks every lit light: enemy AI within range (white 300 m, red 40 m), in front of the light (within 80 degrees of where the wearer looks, or faces for a chest light) and with a clear line of sight learn where the wearer is, faster the closer they are. Only after dark by default. The engine's own AI spotting only knows weapon and vehicle lights, so this is scripted.
 - **AI wearers**: AI with a light in either slot switch it on after dark and off at daylight, in their color: what Zeus gave them, else AI Default Color (each light's own by default).
 
-## Zeus: Lights - AI Setup
+## Zeus: Lights - Issue to Squad
 
-Glass Modules > **Lights - AI Setup** (`gls_module_headlamp_color`). Place it on an AI, or within 15 m of one, and a dialog opens:
+Glass Modules > **Lights - Issue to Squad** (`gls_module_headlamp_color`). Drop it on any AI soldier and pick:
 
 | Field | Choices |
 |---|---|
-| Apply To | This Unit, Whole Group |
-| Light | Keep Current, Headlamp, MX-991/U, Soviet, Remove Light |
-| Color | Keep, Flip Red / White, Red, White |
-| Strip Night Vision | takes their goggles away |
+| Light | Headlamp, MX-991/U, Soviet, Remove Light |
+| Color | Its Default (Soviet white, others red), Red, White |
+| Rest of Squad | 0-100 %: how many of the other AI in his squad get one too, picked at random (100 everyone, 0 only him) |
+| Only This Soldier | just him, not his squad |
+| Remove Night Vision | on by default: takes the goggles of everyone who gets a light |
 
-An issued light goes in the face slot if it is free, else the NVG slot, else it replaces the facewear. If it is dark it comes on at once in their color. Players are never re-equipped, even with Whole Group. If the dialog does not open, the module flips the color of the AI it was placed on.
+The light goes in the face slot if it is free, else the NVG slot, else it replaces the facewear. They switch it on after dark in that color (at once if it is already dark). Players are never re-equipped.
 
 ## Settings
 
@@ -104,8 +105,8 @@ Addon Options > GLS Headlamp. Light and AI settings are global (the mission's va
 | `GLS_fnc_headlampAI` | server | enemy AI notice lit lights |
 | `GLS_fnc_headlampAIUse` | server | AI wearers switch on after dark |
 | `GLS_fnc_headlampDefColor` | any | `[unit]` -> the color an AI uses by default |
-| `GLS_fnc_headlampModule` | server | Zeus module (fallback: flip color) |
-| `GLS_fnc_headlampZeusOpen`, `GLS_fnc_headlampZeusDialog` | Zeus player | the Lights - AI Setup dialog |
+| `GLS_fnc_headlampModule` | Zeus player | Zeus module: runs where the module is local (the Zeus player), opens the dialog |
+| `GLS_fnc_headlampZeusDialog` | Zeus player | the Lights - Issue to Squad dialog |
 | `GLS_fnc_headlampEquip` | AI's machine | issue / strip / color |
 
 Build: `gls_model_kit/src/gls_headlamp_src/build.py` (models, textures, sound, generated config).

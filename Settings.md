@@ -7,7 +7,7 @@ so they show up in the editor too.
 `Scope` is CBA's `isGlobal` flag: **global** means the server/admin value is pushed to every client and
 a client cannot override it; **client** means each player sets it for himself.
 
-**653 settings across 16 addons.**
+**686 settings across 17 addons.**
 
 ## Master switches
 
@@ -25,6 +25,7 @@ while the master is on.
 | `gls_fauna` | `GLS_fauna_master` | GLS Fauna |
 | `gls_fauna` | `GLS_xb_master` | GLS Crossbow |
 | `gls_fishing` | `GLS_fishing_master` | GLS Fishing |
+| `gls_headlamp` | `GLS_headlamp_master` | GLS Headlamp |
 | `gls_landnav` | `GLS_landnav_master` | GLS Land Nav |
 | `gls_medical` | `GLS_medical_master` | GLS Medical |
 | `gls_mountain` | `GLS_mountain_master` | GLS Mountaineering |
@@ -58,6 +59,7 @@ while the master is on.
 | `gls_fauna` | 41 | Wildlife: Behavior, Senses, Toughness, Dogs; Tiger: Behavior, Hunting, Attack, Toughness; Crossbow: Bolts, Poison |
 | `gls_tracker` | 33 | Sign, Reading, Hunters |
 | `gls_trade` | 13 | Prices, Traders, Players, Intel |
+| `gls_headlamp` | 33 | Light, Performance, Switching, AI Spotting, AI Wearers |
 | `gls_travel` | 43 | Air Shuttle, Air Shuttle: Presentation, Fast Travel (On Foot), Fast Travel (On Foot): Encounters, Fast Travel (On Foot): Presentation, Fast Travel (On Foot): Time, Light Insertion |
 
 
@@ -1237,3 +1239,71 @@ while the master is on.
 | `GLS_trade_intelLife` | Intel Lasts (min) | SLIDER | `[1, 60, 10, 0]` | global | The map marks fade after this many minutes (real time): the enemy moves on. |
 | `GLS_trade_buyIntel` | Traders Buy Intel | CHECKBOX | `false` | global | Off: traders sell intel items but never pay for them, so recon can't be sold for mangos. On: the Black Market and Fence buy them. |
 | `GLS_trade_intelPlayers` | Intel Reports Enemy Players | CHECKBOX | `false` | global | Off: only AI groups are reported (PvP missions may want this off). |
+
+---
+
+## gls_headlamp
+
+
+### GLS Headlamp
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_master` | Master Switch | CHECKBOX | `true` | global | Everything in GLS Headlamp on or off. Off: no keybinds, actions or light; the headlamp is still in the arsenal but is only a hat. Takes effect at mission start. |
+
+### GLS Headlamp > Light
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_whiteBright` | White Spot Brightness | SLIDER | `[1000, 100000, 20000, 0]` | global | Strength of the white spot: the beam on whatever you look at. A rifle's weapon light is about 10000. |
+| `GLS_headlamp_whiteCone` | White Spot Width (deg) | SLIDER | `[10, 120, 40, 0]` | global | Full width of the white spot. Its bright core is about 40 percent of it. |
+| `GLS_headlamp_whiteRange` | White Spot Reach (m) | SLIDER | `[10, 200, 80, 0]` | global | Where the white spot is cut off completely. |
+| `GLS_headlamp_whiteFalloff` | White Spot Falloff | SLIDER | `[0.01, 1, 0.15, 2]` | global | How fast the spot fades with distance. Lower throws it farther; 1 is a plain bulb. |
+| `GLS_headlamp_floodBright` | White Flood Brightness | SLIDER | `[0, 20000, 2500, 0]` | global | Strength of the wide, soft white light around you (hands, ground, nearby brush). |
+| `GLS_headlamp_floodCone` | White Flood Width (deg) | SLIDER | `[60, 179, 170, 0]` | global | Full width of the white flood. |
+| `GLS_headlamp_floodRange` | White Flood Reach (m) | SLIDER | `[2, 40, 12, 0]` | global | Where the white flood is cut off completely. |
+| `GLS_headlamp_redBright` | Red Brightness | SLIDER | `[20, 3000, 400, 0]` | global | Strength of the red LED: enough to read a map and see your hands. |
+| `GLS_headlamp_redRange` | Red Reach (m) | SLIDER | `[2, 30, 8, 0]` | global | How far the red light reaches before it fades out completely. |
+| `GLS_headlamp_redCone` | Red Beam Width (deg) | SLIDER | `[30, 175, 120, 0]` | global | Full width of the red light. The bright center is about half of it. |
+| `GLS_headlamp_redSpotBright` | Red Spot Brightness | SLIDER | `[0, 20000, 1500, 0]` | global | A red beam thrown ahead of the red flood, as the real LED does. 0: red lights only your hands and feet. |
+| `GLS_headlamp_redSpotCone` | Red Spot Width (deg) | SLIDER | `[10, 120, 35, 0]` | global | Full width of the red spot. |
+| `GLS_headlamp_redSpotRange` | Red Spot Reach (m) | SLIDER | `[3, 100, 25, 0]` | global | Where the red spot is cut off completely. |
+| `GLS_headlamp_redSpotFalloff` | Red Spot Falloff | SLIDER | `[0.01, 1, 0.35, 2]` | global | How fast the red spot fades with distance. Lower throws it farther; 1 is a plain bulb. |
+| `GLS_headlamp_mulMx991` | MX-991/U Brightness (x headlamp) | SLIDER | `[0.05, 2, 0.55, 2]` | global | The MX-991/U chest flashlight's bulb against the LED headlamp, for every beam and color. |
+| `GLS_headlamp_mulSoviet` | Soviet Flashlight Brightness (x headlamp) | SLIDER | `[0.05, 2, 0.4, 2]` | global | The Soviet army chest flashlight's bulb against the LED headlamp, for every beam and color. |
+| `GLS_headlamp_aim` | Beam Aim (deg) | SLIDER | `[-20, 30, 0, 0]` | global | Raises (+) or lowers (-) every beam. 0 puts a headlamp's spot where you look: the middle of your screen in first person, lowered, at the ready or aiming. Chest lights aim a little down from where the chest faces. |
+| `GLS_headlamp_flareDist` | Glow Seen From (m) | SLIDER | `[0, 2000, 400, 0]` | global | How far away other players see the lamp itself glow when they are inside its beam. 0: no glow. |
+| `GLS_headlamp_daylight` | Light in Daylight | CHECKBOX | `false` | global | Draw the light in full daylight too (costs a little performance for nothing anyone notices). |
+
+### GLS Headlamp > Performance
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_maxLights` | Most Headlamps Drawn | SLIDER | `[1, 32, 12, 0]` | client | How many lit headlamps (nearest first) this computer draws light for. Each lit lamp is two lights (one for red with Red Spot Brightness at 0). The engine limits dynamic lights; lower this if lights flicker out. |
+| `GLS_headlamp_drawDist` | Draw Distance (m) | SLIDER | `[50, 2000, 600, 0]` | client | Headlamps farther than this from your camera give no light on this computer. |
+
+### GLS Headlamp > Switching
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_onColor` | Turns On In | LIST | `[[0, 1], ["Its Default Color", "Last Color Used"], 0]` | client | Color when you switch your light on. Its Default: red for the headlamp and MX-991/U, white for the Soviet flashlight. |
+| `GLS_headlamp_click` | Click Sound | CHECKBOX | `true` | global | The switch clicks, audible a few meters away. |
+
+### GLS Headlamp > AI Spotting
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_aiEnabled` | AI Notice Headlamps | CHECKBOX | `true` | global | Enemy AI that can see a lit headlamp learn where its wearer is. |
+| `GLS_headlamp_aiDarkOnly` | Only After Dark | CHECKBOX | `true` | global | AI only notice headlamps from dusk to dawn. |
+| `GLS_headlamp_aiRangeWhite` | White Seen From (m) | SLIDER | `[25, 1500, 300, 0]` | global | How far enemy AI notice a white headlamp. |
+| `GLS_headlamp_aiRangeRed` | Red Seen From (m) | SLIDER | `[5, 500, 40, 0]` | global | How far enemy AI notice a red headlamp. |
+| `GLS_headlamp_aiCone` | Seen Within (deg) | SLIDER | `[30, 180, 80, 0]` | global | AI notice the lamp when they are within this angle of where the wearer is looking. From behind it is just a dark strap. |
+| `GLS_headlamp_aiGain` | How Fast They Notice | SLIDER | `[0.1, 4, 1.5, 1]` | global | Knowledge an AI group gains per check at point-blank range (scales down to 0 at the edge of the range). 4 is full knowledge. |
+| `GLS_headlamp_aiInterval` | Check Every (s) | SLIDER | `[0.5, 10, 2, 1]` | global | How often the server checks who can see a headlamp. Takes effect at mission start. |
+
+### GLS Headlamp > AI Wearers
+
+| Variable | Title | Type | Default | Scope | Notes |
+|---|---|---|---|---|---|
+| `GLS_headlamp_aiUse` | AI Use Headlamps | CHECKBOX | `true` | global | AI wearing a headlamp or chest flashlight (face or NVG slot) switch it on after dark and off at daylight. |
+| `GLS_headlamp_aiColor` | AI Default Color | LIST | `[[0, 1, 2], ["Each Light's Own", "Red", "White"], 0]` | global | Color AI use unless Zeus set that unit with the Lights - AI Setup module. Each Light's Own: red for the headlamp and MX-991/U, white for the Soviet flashlight. |

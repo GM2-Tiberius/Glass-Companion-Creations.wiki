@@ -5760,4 +5760,4 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 | Classname | Display name | Parent | Scope |
 |---|---|---|---|
-| `gls_module_headlamp_color` | Lights - AI Setup | Module_F | 1 (Zeus 2) |
+| `gls_module_headlamp_color` | Lights - Issue to Squad | Module_F | 1 (Zeus 2) |

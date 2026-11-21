@@ -2,7 +2,7 @@
 
 Campaign items for Project Samurai, furniture, contraband, and three scripted devices that do more than sit there.
 
-- 424 classes, 82 functions, 27 CBA settings, 2 modules
+- 470 classes, 82 functions, 27 CBA settings, 2 modules
 - Needs CBA and ACE (`ace_common`, `ace_interact_menu`, `ace_interaction`, `ace_explosives`, `ace_captives`)
 
 This is the catch-all addon for campaign content, so it is organized by subsystem rather than as one coherent feature.
@@ -50,6 +50,39 @@ Other addons ship books that open in this reader: the fish field guide in `gls_f
 
 How to write a book: [making-a-book.md](How-to-Write-a-Book-in-my-Framework).
 
+### Books in gls_props
+
+Carried items (Personal Effects folder), each also a ground item (`item_gls_book_*`, **Glass Assets > Documents & Books**) and a choice in the **Document** dropdown of the placeable document props (`gls_doc_prop_sheet`, `_notebook`, `_folder`). Every one remembers your page and takes pencil notes; **T** opens the contents.
+
+| Classname | Book | Weight |
+|---|---|---|
+| `gls_book_rtlh` | Recon Team Leader's Handbook (One-Zero course, Long Thanh, 1969) | 4 |
+| `gls_book_bible` | Religious Book, Bible: King James Version, all 66 books, words of Christ in red | 20 |
+| `gls_book_testament` | Religious Book, New Testament: the pocket New Testament and Psalms (KJV) issued in basic training, complete in one book, words of Christ in red | 3 |
+| `gls_book_quran` | Religious Book, Quran: *The Clear Quran* (Talal Itani), all 114 surahs | 15 |
+| `gls_book_tanakh` | Religious Book, Tanakh: the 1917 Jewish Publication Society translation | 18 |
+| `gls_book_constitution` | The United States Constitution and Selected Writings of the Framers and Founders: the Constitution and every amendment, the Declaration, Common Sense, 25 Federalist papers and the first Presidents in their own words | 16 |
+
+The book texts live in `books/` inside the addon (`gls_book_<name>.txt`).
+
+## Religious symbols
+
+Weightless silver necklaces in the Personal Effects folder, named "Religious Symbol, ..." (the rosary "Religious Item, Rosary") so they sort together in the arsenal. No game effect: carried for what they mean. Each has a ground item (`item_gls_relsym_*`, **Glass Assets > Special Equipment**).
+
+| Classname | Symbol |
+|---|---|
+| `gls_relsym_cross` | Cross |
+| `gls_relsym_crescent` | Crescent and Star |
+| `gls_relsym_om` | Om |
+| `gls_relsym_dharma` | Dharma Wheel |
+| `gls_relsym_yinyang` | Yin and Yang |
+| `gls_relsym_khanda` | Khanda |
+| `gls_relsym_david` | Star of David |
+| `gls_relsym_hammer` | Hammer and Sickle |
+| `gls_relsym_dollar` | Dollar Sign |
+| `gls_relsym_glass` | Glass (the skull in the pith helmet) |
+| `gls_relsym_rosary` | Rosary (wooden beads, silver crucifix) |
+
 ## Contraband
 
 Single cash notes (`gls_cash_note_*`: US $1, MPC $1, EUR 5, CHF 10, RUB 100, CNY 10, COP 5,000; weightless, each about a pack of cigarettes in trade; models and textures from `gls_props_src/build_notes.py`), each also placeable on the ground (`item_gls_cash_note_*`).
@@ -89,8 +122,8 @@ GLS folders on the ACE Arsenal right panel (`gls_arsenalTab`; magazines carry `A
 | Folder | Items |
 |---|---|
 | Intel and Contraband (`gls_intel`) | every intel item (`gls_intel_*`), documents (`gls_doc_*`), drugs (`gls_drug_*`), cash stacks and bricks (`gls_cash_stack_*`, `gls_cash_brick_*`), valuables (`gls_val_*`), forged documents (`gls_bm_documents`) |
-| Personal Effects (`gls_personal`) | every lighter (`gls_lighter_*`), Glass cigarettes (`gls_cigs_glass_20`, `gls_cigs_glass_5`), the "Love, Dad" photo (`gls_photo_dad`), the Recon Team Leader's Handbook (`gls_book_rtlh`), the Sedang bracelet (`gls_bracelet`) |
+| Personal Effects (`gls_personal`) | every lighter (`gls_lighter_*`), Glass cigarettes (`gls_cigs_glass_20`, `gls_cigs_glass_5`), the "Love, Dad" photo (`gls_photo_dad`), every book (`gls_book_*`, including the fish guide from `gls_fishing` and the wild edibles guide from `gls_sustain`), every religious symbol and the rosary (`gls_relsym_*`), the Sedang bracelet (`gls_bracelet`) |
 | Provisions and Barter (`gls_barter`) | cigarette brands (`gls_cigs_<brand>_20`, `_5`), the carton (`gls_bm_cigs`), black-market liquor (`gls_bm_gin`, `gls_bm_whisky`, `gls_bm_rum`, `gls_bm_vodka`), single cash notes (`gls_cash_note_<usd|mpc|eur|chf|rub|cny|cop>`) |
 | Fieldcraft (`gls_fieldcraft`) | sensors and the receiver (`gls_sensor_turd`, `gls_sensor_minisid`, `gls_sensor_relay`, `gls_sensor_receiver`) |
 
-`gls_props_src/build_items.py` writes these tags for the lighters and packs; the bracelet, book, sensors, intel, documents and contraband are tagged in the hand-written configs.
+`gls_props_src/build_items.py` writes these tags for the lighters and packs; the bracelet, books, religious symbols, sensors, intel, documents and contraband are tagged in the hand-written configs.

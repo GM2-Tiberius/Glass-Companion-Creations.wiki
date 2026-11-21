@@ -1474,7 +1474,7 @@ Use this when you want a classname to paste into `createVehicle`, an arsenal whi
 
 | Classname | Display name | Scope |
 |---|---|---|
-| `gls_module_headlamp_color` | Lights - AI Setup | 1 (Zeus 2) |
+| `gls_module_headlamp_color` | Lights - Issue to Squad | 1 (Zeus 2) |
 
 Items (face slot `CfgGlasses` / NVG slot `CfgWeapons` with `_nv`): `gls_headlamp`, `gls_flashlight_mx991`, `gls_flashlight_soviet`, each also `_red` and `_white`. See [GLS Headlamp](Mod-Documentation:-GLS-Headlamp).
 

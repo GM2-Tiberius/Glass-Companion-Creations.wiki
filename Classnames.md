@@ -5,7 +5,7 @@ shipped `config.cpp` files, so it matches what the game actually loads.
 
 Arma is case sensitive. Classnames are lowercase unless the table says otherwise - copy them verbatim.
 
-**2816 classes across 19 addons.**
+**2835 classes across 20 addons.**
 
 | Addon | Classes | Jump |
 |---|---:|---|
@@ -28,6 +28,7 @@ Arma is case sensitive. Classnames are lowercase unless the table says otherwise
 | `gls_fauna_ace` | 2 | [inventory](#gls_fauna_ace) |
 | `gls_tracker` | 15 | [inventory](#gls_tracker) |
 | `gls_trade` | 53 | [inventory](#gls_trade) |
+| `gls_headlamp` | 19 | [inventory](#gls_headlamp) |
 
 
 ---
@@ -5699,3 +5700,64 @@ Existing vanilla/ACE/SOG classes reopened to add content. Not new classnames.
 
 ---
 
+---
+
+## gls_headlamp
+
+*GLS Headlamp* - 19 classes.
+
+### Registered in CfgPatches
+
+<details><summary><code>units[]</code> - 1 entry</summary>
+
+- `gls_module_headlamp_color`
+
+</details>
+
+<details><summary><code>weapons[]</code> - 9 entries</summary>
+
+- `gls_headlamp_nv`
+- `gls_headlamp_red_nv`
+- `gls_headlamp_white_nv`
+- `gls_flashlight_mx991_nv`
+- `gls_flashlight_mx991_red_nv`
+- `gls_flashlight_mx991_white_nv`
+- `gls_flashlight_soviet_nv`
+- `gls_flashlight_soviet_red_nv`
+- `gls_flashlight_soviet_white_nv`
+
+</details>
+
+### CfgGlasses (face slot)
+
+| Classname | Display name | Parent | Scope |
+|---|---|---|---|
+| `gls_headlamp` | Headlamp, Glass Werks (Off) | None | 2 |
+| `gls_headlamp_red` | Headlamp, Glass Werks (Red On) | None | 2 (hidden in the arsenal) |
+| `gls_headlamp_white` | Headlamp, Glass Werks (White On) | None | 2 (hidden in the arsenal) |
+| `gls_flashlight_mx991` | Flashlight, MX-991/U Angle Head (Off) | None | 2 |
+| `gls_flashlight_mx991_red` | Flashlight, MX-991/U Angle Head (Red On) | None | 2 (hidden in the arsenal) |
+| `gls_flashlight_mx991_white` | Flashlight, MX-991/U Angle Head (White On) | None | 2 (hidden in the arsenal) |
+| `gls_flashlight_soviet` | Flashlight, Soviet Army (Off) | None | 2 |
+| `gls_flashlight_soviet_red` | Flashlight, Soviet Army (Red On) | None | 2 (hidden in the arsenal) |
+| `gls_flashlight_soviet_white` | Flashlight, Soviet Army (White On) | None | 2 (hidden in the arsenal) |
+
+### CfgWeapons (NVG slot)
+
+| Classname | Display name | Parent | Scope |
+|---|---|---|---|
+| `gls_headlamp_nv` | Headlamp, Glass Werks (Off, NVG Slot) | NVGoggles | 2 |
+| `gls_headlamp_red_nv` | Headlamp, Glass Werks (Red On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+| `gls_headlamp_white_nv` | Headlamp, Glass Werks (White On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+| `gls_flashlight_mx991_nv` | Flashlight, MX-991/U Angle Head (Off, NVG Slot) | NVGoggles | 2 |
+| `gls_flashlight_mx991_red_nv` | Flashlight, MX-991/U Angle Head (Red On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+| `gls_flashlight_mx991_white_nv` | Flashlight, MX-991/U Angle Head (White On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+| `gls_flashlight_soviet_nv` | Flashlight, Soviet Army (Off, NVG Slot) | NVGoggles | 2 |
+| `gls_flashlight_soviet_red_nv` | Flashlight, Soviet Army (Red On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+| `gls_flashlight_soviet_white_nv` | Flashlight, Soviet Army (White On, NVG Slot) | NVGoggles | 2 (hidden in the arsenal) |
+
+### CfgVehicles
+
+| Classname | Display name | Parent | Scope |
+|---|---|---|---|
+| `gls_module_headlamp_color` | Lights - AI Setup | Module_F | 1 (Zeus 2) |

@@ -8,6 +8,12 @@ Glass Companion Creations is made by **GM² Glass** and released under the [Arma
 |---|---|---|
 | `gls_fauna` | Dog textures: the wounded and bloodied looks for the vanilla Alsatian and Fin (`data\dog\`) | **johhnnyjboy** |
 
+## Reference models
+
+| Used in | What | By | License |
+|---|---|---|---|
+| `gls_headlamp` | Head, chest and vest shape and memory points the headlamp band and chest lights were fitted to: the sample character and vest from Arma 3 Samples (`Test_Character_01`) | Bohemia Interactive | Arma 3 Samples license (Arma 3 only) |
+
 ## Animations
 
 | Used in | What | By | License |

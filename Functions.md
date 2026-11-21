@@ -1101,6 +1101,6 @@ server function on a client (or the reverse) is the usual cause of "it works in 
 | `GLS_fnc_headlampAI` | server | enemy AI in range, in front of a lit light and with a line of sight learn where the wearer is | `functions/headlamp/fn_headlampAI.sqf` |
 | `GLS_fnc_headlampAIUse` | server | AI wearers switch their light on after dark and off at daylight, in their color | `functions/headlamp/fn_headlampAIUse.sqf` |
 | `GLS_fnc_headlampDefColor` | any | [unit] -> the color an AI uses when Zeus never set one | `functions/headlamp/fn_headlampDefColor.sqf` |
-| `GLS_fnc_headlampModule` | Zeus player | Zeus module Lights - Issue to Squad: runs where the module is local, finds the soldier, opens the dialog | `functions/headlamp/fn_headlampModule.sqf` |
-| `GLS_fnc_headlampZeusDialog` | Zeus player | fill the dialog; OK picks who gets one and sends the list to the server | `functions/headlamp/fn_headlampZeusDialog.sqf` |
+| `GLS_fnc_headlampModule` | Zeus player | Zeus module Lights - Issue: runs where the module is local, finds the soldier, opens the dialog | `functions/headlamp/fn_headlampModule.sqf` |
+| `GLS_fnc_headlampZeusDialog` | Zeus player | fill the dialog; OK sends the soldier, light and color to the server | `functions/headlamp/fn_headlampZeusDialog.sqf` |
 | `GLS_fnc_headlampEquip` | AI's machine | issue a light, strip night vision, set the color, switch on if dark | `functions/headlamp/fn_headlampEquip.sqf` |

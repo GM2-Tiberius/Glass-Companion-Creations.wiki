@@ -129,6 +129,7 @@ wrapped lines become two separate blocks with a gap between them.
 | `\| text` | tight line — a list line with no paragraph gap after it |
 | `- text` | bullet |
 | `> text` | indented block, for quotations, stories, marginal notes |
+| `~ N text` | verse: a small number N in faint ink, then the text, no paragraph gap. `{r}...{/r}` inside it prints those words in the style's red ink (red-letter Bibles) |
 | `[[img:path\|WxH]]` | image, centered, in its own colors. Mission-relative path, `.jpg` or `.paa`. H sets the height (H / 22 text lines: 300 is about 40 % of a page); the width follows the picture's own shape, W is kept for older files |
 | `[[field:Label]]` | a line the reader can write on and keep. Labels over 26 characters put the line on its own row under the label, full width |
 | `[[box:Label\|N]]` | a large box the reader can write in, N rows tall, full width; Enter starts a new line. The label is optional: `[[box:\|12]]`. About 13 rows fit under a section heading on one page |

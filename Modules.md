@@ -3,7 +3,7 @@
 Modules live under **Glass Modules** in the Eden module list (F5) and in the Zeus module tree.
 Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge into one folder.
 
-**22 modules.**
+**23 modules.**
 
 | Module class | Display name | Addon |
 |---|---|---|
@@ -29,6 +29,7 @@ Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge i
 | `gls_module_wildlife` | Wildlife - Animal Population | `gls_fauna` |
 | `gls_module_tracker` | Tracker Area | `gls_tracker` |
 | `gls_module_trade` | Trade - Trader | `gls_trade` |
+| `gls_module_headlamp_color` | Lights - AI Setup | `gls_headlamp` |
 
 
 ---
@@ -179,3 +180,12 @@ What players find when they forage (ACE Self > Equipment > Forage): pick a regio
 | `gls_forage_yield` | Abundance | NUMBER | `1` | How often a search turns something up, on top of the CBA setting. |
 | `gls_forage_poison` | Poisonous Plants | NUMBER | `1` | How common the always-poisonous finds are, against the CBA setting Poisonous Share. |
 | `gls_forage_whole` | Whole Mission | BOOL | `true` | On: applies everywhere not covered by an area module. Off: applies only inside this module's area. |
+
+---
+
+## gls_headlamp
+
+
+### `gls_module_headlamp_color` - Lights - AI Setup
+
+Zeus only. Place it on an AI, or within 15 m of one, and a dialog opens: Apply To (This Unit / Whole Group), Light (Keep Current, Headlamp, MX-991/U, Soviet, Remove Light), Color (Keep, Flip Red / White, Red, White) and Strip Night Vision. Players are never re-equipped. If the dialog does not open, it flips the color of the AI it was placed on. See [GLS Headlamp](Mod-Documentation:-GLS-Headlamp).

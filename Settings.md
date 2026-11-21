@@ -1306,4 +1306,4 @@ while the master is on.
 | Variable | Title | Type | Default | Scope | Notes |
 |---|---|---|---|---|---|
 | `GLS_headlamp_aiUse` | AI Use Headlamps | CHECKBOX | `true` | global | AI wearing a headlamp or chest flashlight (face or NVG slot) switch it on after dark and off at daylight. |
-| `GLS_headlamp_aiColor` | AI Default Color | LIST | `[[0, 1, 2], ["Each Light's Own", "Red", "White"], 0]` | global | Color AI use unless Zeus set that unit with the Lights - AI Setup module. Each Light's Own: red for the headlamp and MX-991/U, white for the Soviet flashlight. |
+| `GLS_headlamp_aiColor` | AI Default Color | LIST | `[[0, 1, 2], ["Each Light's Own", "Red", "White"], 0]` | global | Color AI use unless Zeus set that unit with the Lights - Issue to Squad module. Each Light's Own: red for the headlamp and MX-991/U, white for the Soviet flashlight. |

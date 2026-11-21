@@ -29,7 +29,7 @@ Every GLS addon declares the same `CfgFactionClasses` entry, so they all merge i
 | `gls_module_wildlife` | Wildlife - Animal Population | `gls_fauna` |
 | `gls_module_tracker` | Tracker Area | `gls_tracker` |
 | `gls_module_trade` | Trade - Trader | `gls_trade` |
-| `gls_module_headlamp_color` | Lights - AI Setup | `gls_headlamp` |
+| `gls_module_headlamp_color` | Lights - Issue to Squad | `gls_headlamp` |
 
 
 ---
@@ -186,6 +186,6 @@ What players find when they forage (ACE Self > Equipment > Forage): pick a regio
 ## gls_headlamp
 
 
-### `gls_module_headlamp_color` - Lights - AI Setup
+### `gls_module_headlamp_color` - Lights - Issue to Squad
 
-Zeus only. Place it on an AI, or within 15 m of one, and a dialog opens: Apply To (This Unit / Whole Group), Light (Keep Current, Headlamp, MX-991/U, Soviet, Remove Light), Color (Keep, Flip Red / White, Red, White) and Strip Night Vision. Players are never re-equipped. If the dialog does not open, it flips the color of the AI it was placed on. See [GLS Headlamp](Mod-Documentation:-GLS-Headlamp).
+Zeus only. Drop it on an AI soldier: choose the light, its color, how much of the rest of his squad (0-100 %) gets one or only him, and whether to remove their night vision (on by default). Players are never re-equipped. See [GLS Headlamp](Mod-Documentation:-GLS-Headlamp).
